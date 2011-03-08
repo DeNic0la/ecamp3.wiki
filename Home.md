@@ -1,7 +1,5 @@
 Willkommen beim Projekt eCamp!
 
-Das ist die Entwicklungsseite von eCamp2. Diese Version wird nicht mehr weiterentwickelt. Für eCamp3 siehe [[http://github.com/ecamp/ecamp3]]
-
 ## About
 eCamp ist ein Online-Kollaborationstool zum Planen von Pfadilagern und -Kursen. Es vereinfacht das Erstellen, Bearbeiten und Zusammenstellen eines Lager-/Kursprogramms, und ist darauf spezialisiert, formale Vorgaben von PBS und J+S zu erfüllen.
 
