@@ -29,8 +29,8 @@ git branch NEWBRANCHNAME
 
 Neue Files hinzufügen:
 ```
-git add FILENAME   # für einzelne files
-git add .      # für alle files
+git add FILENAME   # einzelne files
+git add .          # alle files
 ```
 
 Änderungen commiten:
