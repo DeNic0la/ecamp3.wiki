@@ -1,4 +1,4 @@
-# Start
+## Start
 
 SSH-Key eintragen: http://github.com/guides/providing-your-ssh-key
 
@@ -14,7 +14,7 @@ Hauptrepo als Remote eintragen:
 git remote add ecamp git://github.com/ecamp/ecamp3.git
 ```
 
-# Local
+## Local
 
 Pull vom Hauptrepo:
 ```
@@ -44,7 +44,7 @@ git add .          # alle files
 git commit -am 'Some message'
 ```
 
-# Push
+## Push
 
 Neuen Branch auf mein github-repo pushen:
 ```
@@ -56,7 +56,7 @@ Hängige Commits von publizierten Branches auf github pushen:
 git push
 ```
 
-# Pull Request
+## Pull Request
 
 * Branch auf dem github-repo auswählen (rechts).
 * Pull Request oben rechts stellen.
