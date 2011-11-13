@@ -18,7 +18,7 @@ git remote add ecamp git://github.com/ecamp/ecamp3.git
 
 Pull vom Hauptrepo:
 ```
-git pull ecamp devel -ff
+git pull -ff ecamp devel
 ```
 
 Neuen Branch anlegen von BRANCH: (ev. 
