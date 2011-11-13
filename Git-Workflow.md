@@ -22,7 +22,7 @@ Pull vom Hauptrepo:
 git pull -ff ecamp devel
 ```
 
-Neuen Branch anlegen von BRANCH: (ev. nach ["git flow"](http://nvie.com/posts/a-successful-git-branching-model/))
+Neuen Branch anlegen von BRANCH: (ev. nach "[git flow](http://nvie.com/posts/a-successful-git-branching-model/)")
 ```
 git checkout BRANCH
 git branch NEWBRANCHNAME
