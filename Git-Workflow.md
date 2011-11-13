@@ -25,6 +25,12 @@ Neuen Branch anlegen von BRANCH: (ev.
 ```
 git checkout BRANCH
 git branch NEWBRANCHNAME
+git checkout NEWBRANCHNAME
+```
+Alternative:
+```
+git checkout BRANCH
+git checkout -b NEWBRANCHNAME
 ```
 
 Neue Files hinzufügen:
@@ -38,6 +44,19 @@ git add .          # alle files
 git commit -am 'Some message'
 ```
 
-# Push & Pull Request
+# Push
 
-# Pull
+Neuen Branch auf mein github-repo pushen:
+```
+git push origin BRANCHNAME
+```
+
+Hängige Commits von publizierten Branches auf github pushen:
+```
+git push
+```
+
+# Pull Request
+
+* Branch auf dem github-repo auswählen (rechts).
+* Pull Request oben rechts stellen.
