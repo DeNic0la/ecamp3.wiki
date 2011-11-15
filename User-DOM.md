@@ -2,6 +2,8 @@
 
 ![User](http://yuml.me/4b2c0db2)
 
+[(Edit UML)](http://yuml.me/edit/14eda15f)
+
 ### User
 Der User als solches representiert eine Person. Informationen, welche nicht direkt zu einer Person gehören, sind entsprechend andersweitig abgebildet.
 
