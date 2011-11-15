@@ -19,6 +19,7 @@ Möchtest du gerne am Projekt mitarbeiten oder hast du sonstige Anregungen? Meld
 ## Pages:
 * [Git-Workflow](https://github.com/ecamp/ecamp3/wiki/Git-Workflow)
 * [Entwicklungsprozess](https://github.com/ecamp/ecamp3/wiki/Development)
+* [Domain Object Model](https://github.com/ecamp/ecamp3/wiki/Domain-Object-Model)
 
 ## Quick Links
 * [[Pivotal Tracker|https://www.pivotaltracker.com/projects/145653]]
