@@ -16,6 +16,10 @@ Im November 2010 wurde eCamp2 als Opensource unter der APGL License veröffentli
 
 Möchtest du gerne am Projekt mitarbeiten oder hast du sonstige Anregungen? Melde dich bitte unter ecamp@pfadiluzern.ch.
 
+## Pages:
+[Git-Workflow](https://github.com/ecamp/ecamp3/wiki/Git-Workflow)
+[Entwicklungsprozess](https://github.com/ecamp/ecamp3/wiki/Development)
+
 ## Quick Links
 * [[Pivotal Tracker|https://www.pivotaltracker.com/projects/145653]]
 * [[Google Groups|http://groups.google.com/group/ecamp-dev]]
