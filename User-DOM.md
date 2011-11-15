@@ -1,9 +1,4 @@
-# Domain Object Model
-
-Ein paar Worte zur Domaine von eCamp.
-Auch wenn hier einzelne Teile der Domaine seperat bearbeitet werden, ist alles miteinander vernetzt.
-
-## User:
+# User DOM
 
 ![User](http://yuml.me/14eda15f)
 
