@@ -1,6 +1,6 @@
 # User DOM
 
-![User](http://yuml.me/4b2c0db2)
+![User](http://yuml.me/14eda15f)
 
 [(Edit UML)](http://yuml.me/edit/14eda15f)
 
