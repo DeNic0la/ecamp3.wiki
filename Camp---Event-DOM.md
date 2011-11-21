@@ -1,8 +1,8 @@
 # Camp / Event DOM
 
-![Camp / Event DOM](http://yuml.me/6528ec84)
+![Camp / Event DOM](http://yuml.me/26783677)
 
-[(Edit DOM)](http://yuml.me/edit/6528ec84)
+[(Edit DOM)](http://yuml.me/edit/26783677)
 
 ## Camp:
 Eine Camp-Entität repräsentiert ein Lager. Ein Lager besteht aus einer Liste von Subcamps (TeilLager). Weiter sind alle Events, welche zu diesem Lager gehören direkt vom Lager referenziert. Zudem sind weitere Angaben denkbar (ein Beispiel ist die GeoPosition)
