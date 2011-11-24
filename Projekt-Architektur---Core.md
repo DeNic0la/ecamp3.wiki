@@ -1,6 +1,7 @@
 # Core
 
 Der Core nimmt folgende Aufgaben wahr:
+
 * Garantiert Zugang zur Datenbank (mittels Doctrine2 als ORM)
 * Garantiert die Konsistenz der Datenbank
 * Garantiert Authentifizierung von Benutzer
@@ -8,6 +9,7 @@ Der Core nimmt folgende Aufgaben wahr:
 
 
 Folgender Code gehört in den Kern:
+
 * Entitäten (im Namespace \Core\Entity)
 * Repositories (im Namespace \Core\Repository)
 * Event-Plugins (im Namespace \Core\Plugin)
