@@ -2,6 +2,7 @@ Die Projekt Architektur von eCamp3 ist festgelegt und in 3 Layer unterteilt.
 
 ![eCamp Projekt Architektur](http://yuml.me/3880eefa)
 
+[Edit UML](http://yuml.me/edit/3880eefa)
 
 ### Module:
 
