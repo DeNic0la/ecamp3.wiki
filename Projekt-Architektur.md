@@ -3,10 +3,11 @@ Die Projekt Architektur von eCamp3 ist festgelegt und in 3 Layer unterteilt.
 ![eCamp Projekt Architektur](http://yuml.me/3880eefa)
 
 
-## Module:
+### Module:
 
 Beispiele dafür sind WebApp, MobileApp oder WebApi.
-
+Module sind die Interfaces gegenüber dem Benutzer. Sie stellen HTML, JS und CSS zur verfügung. 
+Eingaben und Absichten werden in die "CoreApi-Sprache" übersetzt.
 
 
 ## CoreApi
