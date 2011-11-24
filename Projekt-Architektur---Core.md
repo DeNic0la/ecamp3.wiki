@@ -10,7 +10,7 @@
 
 ### Folgender Code gehört in den Kern:
 
-* Entitäten (im Namespace \Core\Entity)
-* Repositories (im Namespace \Core\Repository)
-* Event-Plugins (im Namespace \Core\Plugin)
+* Entitäten (im Namespace **\Core\Entity**)
+* Repositories (im Namespace **\Core\Repository**)
+* Event-Plugins (im Namespace **\Core\Plugin**)
 * Authentification
