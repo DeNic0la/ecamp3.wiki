@@ -15,6 +15,8 @@ Eingaben und Absichten werden in die "CoreApi-Sprache" übersetzt.
 
 Die CoreApi ist eine API für den Kern von eCamp3. Module dürfen nicht direkt auf den Kern zugreifen. Ausschliesslich funktionalität, welche von der CoreApi bereit gestellt wird, kann verwendet werden!
 
+[Weitere Details](https://github.com/ecamp/ecamp3/wiki/Project-Architektur---CoreApi)
+
 
 ### Core:
 
