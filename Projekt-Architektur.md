@@ -19,3 +19,5 @@ Die CoreApi ist eine API für den Kern von eCamp3. Module dürfen nicht direkt a
 ### Core:
 
 Der Kern von eCamp. Er beinhaltet die Logik, sichert die Konsistenz und üebrprüft Berechtigungen.
+
+[Weitere Details](https://github.com/ecamp/ecamp3/wiki/Projekt-Architektur---Core)
