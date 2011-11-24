@@ -13,7 +13,7 @@ Jede Methode der Services muss beim Beenden den Kern immer konsistent hinterlass
 
 ### Folgender Code gehört in die CoreApi:
 
-* Services (im Namespace \CoreApi\Service)
-* EntityWrapper (im Namespace \CoreApi\Entity)
+* Services (im Namespace **\CoreApi\Service**)
+* EntityWrapper (im Namespace **\CoreApi\Entity**)
 
 EntityWrapper werden nie selber geschrieben. Diese werden auf grund der Entitäten im Core automatisch erstellt. Die CoreApi-Entitäten sind readonly! Dies ermöglicht es, diese der View zu übergeben, ohne dass der Kern inkonsistent werden kann.
