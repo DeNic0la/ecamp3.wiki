@@ -11,11 +11,11 @@ Module sind die Interfaces gegenüber dem Benutzer. Sie stellen HTML, JS und CSS
 Eingaben und Absichten werden in die "CoreApi-Sprache" übersetzt.
 
 
-### CoreApi
+### CoreApi:
 
 Die CoreApi ist eine API für den Kern von eCamp3. Module dürfen nicht direkt auf den Kern zugreifen. Ausschliesslich funktionalität, welche von der CoreApi bereit gestellt wird, kann verwendet werden!
 
 
-### Core
+### Core:
 
 Der Kern von eCamp. Er beinhaltet die Logik, sichert die Konsistenz und üebrprüft Berechtigungen.
