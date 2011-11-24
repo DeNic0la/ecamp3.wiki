@@ -1,6 +1,6 @@
 # CoreApi
 
-Der Layer CoreApi nimmt folgende Aufgaben wahr:
+### Der Layer CoreApi nimmt folgende Aufgaben wahr:
 
 * Eine Reihe von Services werden bereit gestellt. Services können von Modulen verwendet werden.
 * Der Umfang der funktionalität wird durch die CoreApi definiert. Funktionalität, welche die CoreApi nicht bereit stellt, gibt es nicht
@@ -11,7 +11,7 @@ Jede Methode der Services muss beim Beenden den Kern immer konsistent hinterlass
 
 
 
-Folgender Code gehört in die CoreApi:
+### Folgender Code gehört in die CoreApi:
 
 * Services (im Namespace \CoreApi\Service)
 * EntityWrapper (im Namespace \CoreApi\Entity)
