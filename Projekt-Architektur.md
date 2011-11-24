@@ -10,6 +10,8 @@ Beispiele dafür sind WebApp, MobileApp oder WebApi.
 Module sind die Interfaces gegenüber dem Benutzer. Sie stellen HTML, JS und CSS zur verfügung. 
 Eingaben und Absichten werden in die "CoreApi-Sprache" übersetzt.
 
+[Weitere Details](https://github.com/ecamp/ecamp3/wiki/Projekt-Architektur---Module)
+
 
 ### CoreApi:
 
