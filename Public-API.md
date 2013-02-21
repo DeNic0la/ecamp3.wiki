@@ -110,6 +110,7 @@ Liefert den Tag mit der ID = $id$
 ### Felder
 * entity
 * id
+* eventcategory_id
 * name
 
 ### URL
