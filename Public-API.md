@@ -43,13 +43,13 @@ Liefert das Lager mit der ID = $id$
 
 
 ## Period
-http://api.ecamp3.ch/period/
+http://api.ecamp3.ch/period/  
 Liefert alle Perioden
 
-http://api.ecamp3.ch/period/?camp=$id$
+http://api.ecamp3.ch/period/?camp=$id$  
 Liefert alle Perioden vom Lager mit der ID = $id$
 
-http://api.ecamp3.ch/$id$
+http://api.ecamp3.ch/$id$  
 Liefert die Periode mit der ID = $id$
 
 
