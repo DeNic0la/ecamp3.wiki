@@ -7,12 +7,14 @@ Für die einzelnen Entitäten können die gültigen URL's hier gefunden werden:
 **Wichtig - sämtliche Daten werden entsprechend des authentifizierten Users gefiltert**
 
 ## User
-* entity: 'user'
-* id: $id$
+### Felder
+* entity
+* id
 * firstname
 * surname
 * scoutname
 
+### URL
 http://api.ecamp3.ch/user/  
 Liefert alle (für den authentifizierten User sichtbaren) User
 
@@ -21,6 +23,14 @@ Liefert den User mit der ID = $id$
 
 
 ## UserCamp
+### Felder
+* entity
+* id
+* user_id
+* camp_id
+* role
+
+### URL
 http://api.ecamp3.ch/usercamp/  
 Liefert alle Verknüpfungen zwischen User und Lager.
 
@@ -35,6 +45,12 @@ Liefert die User-Lager Verknüpfung mit der ID = $id$
 
 
 ## Camp
+### Felder
+* entity
+* id
+* name
+
+### URL
 http://api.ecamp3.ch/camp/  
 Liefert alle Lager
 
@@ -49,6 +65,13 @@ Liefert das Lager mit der ID = $id$
 
 
 ## Period
+### Felder
+* entity
+* id
+* start_date
+* name
+
+### URL
 http://api.ecamp3.ch/period/  
 Liefert alle Perioden
 
@@ -60,6 +83,12 @@ Liefert die Periode mit der ID = $id$
 
 
 ## Day
+### Felder
+* entity
+* id
+* offset
+
+### URL
 http://api.ecamp3.ch/day/  
 Liefert alle Tage
 
@@ -74,6 +103,12 @@ Liefert den Tag mit der ID = $id$
 
 
 ## Event
+### Felder
+* entity
+* id
+* name
+
+### URL
 http://api.ecamp3.ch/event/  
 Liefert alle Programmblöcke
 
@@ -85,6 +120,15 @@ Liefert den Programmblock mit der ID = $id$.
 
 
 ## Programmblock Planung (Zeit)
+### Felder
+* entity
+* id
+* event_id
+* period_id
+* start
+* end
+
+### URL
 http://api.ecamp3.ch/eventinstance/  
 Liefert die Zeiten aller geplanten Programmblöcke.
 
@@ -105,6 +149,15 @@ Liefert den Zeitpunkt mit der ID = $id$
 
 
 ## Programmblock Verantwortliche
+### Felder
+* entity
+* id
+* event_id
+* usercamp_id
+* name
+* role
+
+### URL
 http://api.ecamp3.ch/eventresp/  
 Liefert alle Verknüpfungen zwischen Block und User, welche dessen Verantwortung für den Block markiert.
 
@@ -119,6 +172,14 @@ Liefert die Block-User Verknüpfung mit der ID = $id$
 
 
 ## Programmblock Kategorie
+### Felder
+* entity
+* id
+* name
+* prefix
+* style
+
+### URL
 http://api.ecamp3.ch/eventcategory/  
 Liefert alle Programmblock Kategorien
 
