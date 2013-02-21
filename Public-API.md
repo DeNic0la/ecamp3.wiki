@@ -78,7 +78,7 @@ http://api.ecamp3.ch/event/$id$
 Liefert den Programmblock mit der ID = $id$.
 
 
-## Event Instance
+## Programmblock Planung (Zeit)
 http://api.ecamp3.ch/eventinstance/  
 Liefert die Zeiten aller geplanten Programmblöcke.
 
@@ -98,7 +98,7 @@ http://api.ecamp3.ch/eventinstance/$id$
 Liefert den Zeitpunkt mit der ID = $id$
 
 
-## Event Responsability
+## Programmblock Verantwortliche
 http://api.ecamp3.ch/eventresp/  
 Liefert alle Verknüpfungen zwischen Block und User, welche dessen Verantwortung für den Block markiert.
 
@@ -109,4 +109,15 @@ http://api.ecamp3.ch/eventresp/?user=$id$
 Liefert Verknüpfungen zu einem Block vom User mit der ID = $id$
 
 http://api.ecamp3.ch/eventresp/$id$  
-Liefert die Block-User Verknüpfung mit der ID = $id
+Liefert die Block-User Verknüpfung mit der ID = $id$
+
+
+## Programmblock Kategorie
+http://api.ecamp3.ch/eventcategory/  
+Liefert alle Programmblock Kategorien
+
+http://api.ecamp3.ch/eventcategory/?camp=$id$  
+Liefert alle Programmblock Kategorien vom Lager mit der ID = $id$
+
+http://api.ecamp3.ch/eventcategory/$id$
+Liefert die Programmblock Kategorie mit der ID = $id$.
