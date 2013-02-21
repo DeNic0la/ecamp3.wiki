@@ -1,6 +1,6 @@
 In einem erster Schritt werden wir eine API zur Verfügung stellen, welche ausschliesslich zum lesen von Daten dienen wird. Erweiterungen sind natürlich denkbar, geniessen jedoch im Moment nicht die entsprechende Priorität.
 
-Die API wird grundsätzlich unter der URL http://api.ecamp3.ch erreichbar sein. 
+Die API wird unter der URL http://api.ecamp3.ch erreichbar sein. 
 Grundsätzlich werden wir mit der API den Grundsätzen eines REST-Interfaces folgen. Dabei gibt es für jede Entität eine eigene Route (URL). Weitere Filter werden als GET-Parameter übergeben.
 
 Für die einzelnen Entitäten können die gültigen URL's hier gefunden werden:  
