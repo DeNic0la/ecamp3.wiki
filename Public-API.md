@@ -29,6 +29,10 @@ Liefert den User mit der ID = $id$
 * user_id
 * camp_id
 * role
+ * leader
+ * coach
+ * guest
+ * ...
 
 ### URL
 http://api.ecamp3.ch/usercamp/  
@@ -126,7 +130,9 @@ Liefert den Programmblock mit der ID = $id$.
 * event_id
 * period_id
 * start
+ * Start des Programmblocks, relativ zum Start-Datum der Periode
 * end
+ * Ende des Programmblocks, relativ zum Start-Datum der Periode
 
 ### URL
 http://api.ecamp3.ch/eventinstance/  
@@ -156,6 +162,9 @@ Liefert den Zeitpunkt mit der ID = $id$
 * usercamp_id
 * name
 * role
+ * main
+ * helper
+ * ...
 
 ### URL
 http://api.ecamp3.ch/eventresp/  
@@ -178,6 +187,11 @@ Liefert die Block-User Verknüpfung mit der ID = $id$
 * name
 * prefix
 * style
+ * 1 2 3
+ * a b c
+ * A B C
+ * i ii iii
+ * I II III
 
 ### URL
 http://api.ecamp3.ch/eventcategory/  
