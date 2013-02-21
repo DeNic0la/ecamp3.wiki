@@ -25,7 +25,7 @@ http://api.ecamp3.ch/usercamp/?user=$id$
 Liefert alle Verknüpfungen vom User mit der Id = $id$
 
 http://api.ecamp3.ch/usercamp/$id$  
-Liefert die Verknüpfung mit der ID = $id$
+Liefert die User-Lager Verknüpfung mit der ID = $id$
 
 
 ## Camp
@@ -67,3 +67,46 @@ http://api.ecamp3.ch/day/$id$
 Liefert den Tag mit der ID = $id$
 
 
+## Event
+http://api.ecamp3.ch/event/  
+Liefert alle Programmblöcke
+
+http://api.ecamp3.ch/event/?camp=$id$  
+Liefert alle Programmblöcke welche zum Lager mit der ID=$id gehören.
+
+http://api.ecamp3.ch/event/$id$  
+Liefert den Programmblock mit der ID = $id$.
+
+
+## Event Instance
+http://api.ecamp3.ch/eventinstance/  
+Liefert die Zeiten aller geplanten Programmblöcke.
+
+http://api.ecamp3.ch/eventinstance/?event=$id$  
+Liefert die Zeiten, an welchen der Programmblock mit der ID = $id$ statt findet.
+
+http://api.ecamp3.ch/eventinstance/?camp=$id$  
+Liefert die Zeiten aller geplanten Programmblöcke vom Lager mit der ID = $id$
+
+http://api.ecamp3.ch/eventinstance/?period=$id$  
+Liefert die Zeiten aller geplanten Programmblöcke der Periode mit der ID = $id$
+
+http://api.ecamp3.ch/eventinstance/?day=$id$  
+Liefert die Zeiten aller geplanten Programmblöcke vom Tag mit der ID=$id$
+
+http://api.ecamp3.ch/eventinstance/$id$  
+Liefert den Zeitpunkt mit der ID = $id$
+
+
+## Event Responsability
+http://api.ecamp3.ch/eventresp/  
+Liefert alle Verknüpfungen zwischen Block und User, welche dessen Verantwortung für den Block markiert.
+
+http://api.ecamp3.ch/eventresp/?event=$id$  
+Liefert Verknüpfungen zu einem User vom Block mit der ID = $id$
+
+http://api.ecamp3.ch/eventresp/?user=$id$  
+Liefert Verknüpfungen zu einem Block vom User mit der ID = $id$
+
+http://api.ecamp3.ch/eventresp/$id$  
+Liefert die Block-User Verknüpfung mit der ID = $id
