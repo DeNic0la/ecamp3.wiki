@@ -7,6 +7,12 @@ Für die einzelnen Entitäten können die gültigen URL's hier gefunden werden:
 **Wichtig - sämtliche Daten werden entsprechend des authentifizierten Users gefiltert**
 
 ## User
+* entity: 'user'
+* id: $id$
+* firstname
+* surname
+* scoutname
+
 http://api.ecamp3.ch/user/  
 Liefert alle (für den authentifizierten User sichtbaren) User
 
