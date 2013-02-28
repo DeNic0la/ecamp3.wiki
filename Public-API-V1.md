@@ -10,7 +10,7 @@ Für die einzelnen Entitäten können die gültigen URL's hier gefunden werden:
 
 ## User
 
-**GET** http://api.ecamp3.ch/v1/users.json  
+**GET** http://api.ecamp3.ch/v1/users.json?offset=0&limit=10  
 Liefert alle (für den authentifizierten User sichtbaren) User
 
 ```
@@ -27,7 +27,7 @@ Liefert alle (für den authentifizierten User sichtbaren) User
     "url": "http://api.ecamp3.ch/v1/users/3c4d.json",  
     "firstname": "Firstname",  
     "surname": "Surname",  
-    "scoutname": "Scoutname"  
+    "scoutname": "Scoutname"
   }   
 ]
 ```
@@ -40,7 +40,11 @@ Liefert den User mit der ID = '1a2b'
   "url": "http://api.ecamp3.ch/v1/users/1a2b.json",  
   "firstname": "MyFirstname",  
   "surname": "MySurname",  
-  "scoutname": "MyScoutname"  
+  "scoutname": "MyScoutname",
+  
+  "camps": {
+    "url": "http://api.ecamp3.ch/v1/users/1a2b/camps.json"
+  }
 }
 ```
 
@@ -54,7 +58,7 @@ Update des Users mit der ID = '1a2b'
 }
 ```
 
-## UserCamp
+## Contributors
 ### Felder
 * entity
 * id
@@ -81,23 +85,63 @@ Liefert die User-Lager Verknüpfung mit der ID = $id$
 
 
 ## Camp
-### Felder
-* entity
-* id
-* name
 
-### URL
-http://api.ecamp3.ch/v1/camp/  
+**GET** http://api.ecamp3.ch/v1/camps.json?offset=0&limit=10&search=likeFilterForNameAndTitle&past=true  
 Liefert alle Lager
+```
+[
+  {
+    "id": "camp1",
+    "url": "http://api.ecamp3.ch/v1/camps/camp1.json",
+    "name": "CampName1"
+  },
+  {
+    "id": "camp2",
+    "url": "http://api.ecamp3.ch/v1/camps/camp2.json",
+    "name": "CampName2"
+  }
+]
+```
 
-http://api.ecamp3.ch/v1/camp/?owner=$id$  
-Liefert alle Lager, welche dem User mit der ID = $id$ gehören.
+**GET** http://api.ecamp3.ch/v1/users/1a2b/camps.json  
+Liefert alle Lager, bei welchen der User mit der ID = '1a2b' mitarbeitet
 
-http://api.ecamp3.ch/v1/camp/?group=$id$  
-Liefert alle Lager, welche der Gruppe mit der ID = $id$ gehören.
+**GET** http://api.ecamp3.ch/v1/users/1a2b/camps.json?owner=true  
+Liefert alle Lager bei welchen der User mit der ID = '1a2b' der Owner ist
 
-http://api.ecamp3.ch/v1/camp/$id$  
-Liefert das Lager mit der ID = $id$
+**GET** http://api.ecamp3.ch/v1/groups/g1/camps.json  
+Liefert alle Lager, der Gruppe mit der ID = 'g1'
+
+**GET** http://api.ecamp3.ch/v1/camp/cid1.json  
+Liefert das Lager mit der ID = 'cid1'
+```
+{
+  "id": "cid1",
+  "url": "http://api.ecamp3.ch/v1/camps/cid1.json",
+  "name": "CampName1",
+
+  "periods": {
+    "url": "http://api.ecamp3.ch/v1/camps/cid1/periods.json"
+  },
+  
+  "events": {
+    "url": "http://api.ecamp3.ch/v1/camps/cid1/events.json"
+  },
+  
+  "contributors": {
+    "url": "http://api.ecamp3.ch/v1/camps/cid1/contributors.json"
+  }
+}
+```
+
+**PUT** http://api.ecamp3.ch/v1/camp/cid1.json  
+Update des Lagers mit der ID = 'cid1'  
+```
+{
+  "name": "CampName1"
+}
+```
+
 
 
 ## Period
