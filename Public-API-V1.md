@@ -9,15 +9,8 @@ Für die einzelnen Entitäten können die gültigen URL's hier gefunden werden:
 **Wichtig - sämtliche Daten werden entsprechend des authentifizierten Users gefiltert**
 
 ## User
-### Felder
-* entity
-* id
-* firstname
-* surname
-* scoutname
 
-### URL
-GET http://api.ecamp3.ch/v1/users.json  
+**GET** http://api.ecamp3.ch/v1/users.json  
 Liefert alle (für den authentifizierten User sichtbaren) User
 
 ```
@@ -39,7 +32,7 @@ Liefert alle (für den authentifizierten User sichtbaren) User
 ]
 ```
 
-GET http://api.ecamp3.ch/v1/users/1a2b.json  
+**GET** http://api.ecamp3.ch/v1/users/1a2b.json  
 Liefert den User mit der ID = '1a2b'
 ```
 {  
@@ -51,7 +44,7 @@ Liefert den User mit der ID = '1a2b'
 }
 ```
 
-PUT http://api.ecamp3.ch/v1/users/1a2b.json  
+**PUT** http://api.ecamp3.ch/v1/users/1a2b.json  
 Update des Users mit der ID = '1a2b'
 ```
 {
