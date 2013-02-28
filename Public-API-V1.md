@@ -1,3 +1,5 @@
+# DRAFT
+
 In einem erster Schritt werden wir eine API zur Verfügung stellen, welche ausschliesslich zum lesen von Daten dienen wird. Erweiterungen sind natürlich denkbar, geniessen jedoch im Moment nicht die entsprechende Priorität.
 
 Die API wird unter der URL http://api.ecamp3.ch erreichbar sein. 
@@ -15,12 +17,49 @@ Für die einzelnen Entitäten können die gültigen URL's hier gefunden werden:
 * scoutname
 
 ### URL
-http://api.ecamp3.ch/user/  
+GET http://api.ecamp3.ch/v1/users.json  
 Liefert alle (für den authentifizierten User sichtbaren) User
 
-http://api.ecamp3.ch/user/$id$  
-Liefert den User mit der ID = $id$
+```
+[  
+  {  
+    "id": "1a2b",  
+    "url": "http://api.ecamp3.ch/v1/users/1a2b.json",  
+    "firstname": "MyFirstname",  
+    "surname": "MySurname",  
+    "scoutname": "MyScoutname"  
+  },
+  {
+    "id": "3c4d",  
+    "url": "http://api.ecamp3.ch/v1/users/3c4d.json",  
+    "firstname": "Firstname",  
+    "surname": "Surname",  
+    "scoutname": "Scoutname"  
+  }   
+]
+```
 
+GET http://api.ecamp3.ch/v1/users/1a2b.json  
+Liefert den User mit der ID = '1a2b'
+```
+{  
+  "id": "1a2b",  
+  "url": "http://api.ecamp3.ch/v1/users/1a2b.json",  
+  "firstname": "MyFirstname",  
+  "surname": "MySurname",  
+  "scoutname": "MyScoutname"  
+}
+```
+
+PUT http://api.ecamp3.ch/v1/users/1a2b.json  
+Update des Users mit der ID = '1a2b'
+```
+{
+  "firstname": "NewFirstname",  
+  "surname": "NewSurname",  
+  "scoutname": "NewScoutname"  
+}
+```
 
 ## UserCamp
 ### Felder
@@ -35,16 +74,16 @@ Liefert den User mit der ID = $id$
  * ...
 
 ### URL
-http://api.ecamp3.ch/usercamp/  
+http://api.ecamp3.ch/v1/usercamp/  
 Liefert alle Verknüpfungen zwischen User und Lager.
 
-http://api.ecamp3.ch/usercamp/?camp=$id$  
+http://api.ecamp3.ch/v1/usercamp/?camp=$id$  
 Liefert alle Verknüpfungen vom Lager mit der ID = $id$
 
-http://api.ecamp3.ch/usercamp/?user=$id$  
+http://api.ecamp3.ch/v1/usercamp/?user=$id$  
 Liefert alle Verknüpfungen vom User mit der Id = $id$
 
-http://api.ecamp3.ch/usercamp/$id$  
+http://api.ecamp3.ch/v1/usercamp/$id$  
 Liefert die User-Lager Verknüpfung mit der ID = $id$
 
 
@@ -55,16 +94,16 @@ Liefert die User-Lager Verknüpfung mit der ID = $id$
 * name
 
 ### URL
-http://api.ecamp3.ch/camp/  
+http://api.ecamp3.ch/v1/camp/  
 Liefert alle Lager
 
-http://api.ecamp3.ch/camp/?owner=$id$  
+http://api.ecamp3.ch/v1/camp/?owner=$id$  
 Liefert alle Lager, welche dem User mit der ID = $id$ gehören.
 
-http://api.ecamp3.ch/camp/?group=$id$  
+http://api.ecamp3.ch/v1/camp/?group=$id$  
 Liefert alle Lager, welche der Gruppe mit der ID = $id$ gehören.
 
-http://api.ecamp3.ch/camp/$id$  
+http://api.ecamp3.ch/v1/camp/$id$  
 Liefert das Lager mit der ID = $id$
 
 
@@ -76,13 +115,13 @@ Liefert das Lager mit der ID = $id$
 * name
 
 ### URL
-http://api.ecamp3.ch/period/  
+http://api.ecamp3.ch/v1/period/  
 Liefert alle Perioden
 
-http://api.ecamp3.ch/period/?camp=$id$  
+http://api.ecamp3.ch/v1/period/?camp=$id$  
 Liefert alle Perioden vom Lager mit der ID = $id$
 
-http://api.ecamp3.ch/$id$  
+http://api.ecamp3.ch/v1/period/$id$  
 Liefert die Periode mit der ID = $id$
 
 
@@ -93,16 +132,16 @@ Liefert die Periode mit der ID = $id$
 * offset
 
 ### URL
-http://api.ecamp3.ch/day/  
+http://api.ecamp3.ch/v1/day/  
 Liefert alle Tage
 
-http://api.ecamp3.ch/day/?period=$id$  
+http://api.ecamp3.ch/v1/day/?period=$id$  
 Liefert alle Tag der Periode mit der ID = $id$
 
-http://api.ecamp3.ch/day/?camp=$id$  
+http://api.ecamp3.ch/v1/day/?camp=$id$  
 Liefert alle Tag vom Lager mit der ID = $id$
 
-http://api.ecamp3.ch/day/$id$  
+http://api.ecamp3.ch/v1/day/$id$  
 Liefert den Tag mit der ID = $id$
 
 
@@ -114,13 +153,13 @@ Liefert den Tag mit der ID = $id$
 * name
 
 ### URL
-http://api.ecamp3.ch/event/  
+http://api.ecamp3.ch/v1/event/  
 Liefert alle Programmblöcke
 
-http://api.ecamp3.ch/event/?camp=$id$  
+http://api.ecamp3.ch/v1/event/?camp=$id$  
 Liefert alle Programmblöcke welche zum Lager mit der ID=$id gehören.
 
-http://api.ecamp3.ch/event/$id$  
+http://api.ecamp3.ch/v1/event/$id$  
 Liefert den Programmblock mit der ID = $id$.
 
 
@@ -136,22 +175,22 @@ Liefert den Programmblock mit der ID = $id$.
  * Ende des Programmblocks, relativ zum Start-Datum der Periode
 
 ### URL
-http://api.ecamp3.ch/eventinstance/  
+http://api.ecamp3.ch/v1/eventinstance/  
 Liefert die Zeiten aller geplanten Programmblöcke.
 
-http://api.ecamp3.ch/eventinstance/?event=$id$  
+http://api.ecamp3.ch/v1/eventinstance/?event=$id$  
 Liefert die Zeiten, an welchen der Programmblock mit der ID = $id$ statt findet.
 
-http://api.ecamp3.ch/eventinstance/?camp=$id$  
+http://api.ecamp3.ch/v1/eventinstance/?camp=$id$  
 Liefert die Zeiten aller geplanten Programmblöcke vom Lager mit der ID = $id$
 
-http://api.ecamp3.ch/eventinstance/?period=$id$  
+http://api.ecamp3.ch/v1/eventinstance/?period=$id$  
 Liefert die Zeiten aller geplanten Programmblöcke der Periode mit der ID = $id$
 
-http://api.ecamp3.ch/eventinstance/?day=$id$  
+http://api.ecamp3.ch/v1/eventinstance/?day=$id$  
 Liefert die Zeiten aller geplanten Programmblöcke vom Tag mit der ID=$id$
 
-http://api.ecamp3.ch/eventinstance/$id$  
+http://api.ecamp3.ch/v1/eventinstance/$id$  
 Liefert den Zeitpunkt mit der ID = $id$
 
 
@@ -168,16 +207,16 @@ Liefert den Zeitpunkt mit der ID = $id$
  * ...
 
 ### URL
-http://api.ecamp3.ch/eventresp/  
+http://api.ecamp3.ch/v1/eventresp/  
 Liefert alle Verknüpfungen zwischen Block und User, welche dessen Verantwortung für den Block markiert.
 
-http://api.ecamp3.ch/eventresp/?event=$id$  
+http://api.ecamp3.ch/v1/eventresp/?event=$id$  
 Liefert Verknüpfungen zu einem User vom Block mit der ID = $id$
 
-http://api.ecamp3.ch/eventresp/?user=$id$  
+http://api.ecamp3.ch/v1/eventresp/?user=$id$  
 Liefert Verknüpfungen zu einem Block vom User mit der ID = $id$
 
-http://api.ecamp3.ch/eventresp/$id$  
+http://api.ecamp3.ch/v1/eventresp/$id$  
 Liefert die Block-User Verknüpfung mit der ID = $id$
 
 
@@ -195,11 +234,11 @@ Liefert die Block-User Verknüpfung mit der ID = $id$
  * I II III
 
 ### URL
-http://api.ecamp3.ch/eventcategory/  
+http://api.ecamp3.ch/v1/eventcategory/  
 Liefert alle Programmblock Kategorien
 
-http://api.ecamp3.ch/eventcategory/?camp=$id$  
+http://api.ecamp3.ch/v1/eventcategory/?camp=$id$  
 Liefert alle Programmblock Kategorien vom Lager mit der ID = $id$
 
-http://api.ecamp3.ch/eventcategory/$id$
+http://api.ecamp3.ch/v1/eventcategory/$id$  
 Liefert die Programmblock Kategorie mit der ID = $id$.
