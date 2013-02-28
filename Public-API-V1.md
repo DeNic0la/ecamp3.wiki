@@ -59,29 +59,65 @@ Update des Users mit der ID = '1a2b'
 ```
 
 ## Contributors
-### Felder
-* entity
-* id
-* user_id
-* camp_id
-* role
- * leader
- * coach
- * guest
- * ...
 
-### URL
-http://api.ecamp3.ch/v1/usercamp/  
+**GET** http://api.ecamp3.ch/v1/contributors.json  
 Liefert alle Verknüpfungen zwischen User und Lager.
+```
+[
+  {
+    "id": "ucid1",
+    "url": "http://api.ecamp3.ch/v1/contributors/ucid1.json",
+    "user": {
+      "url": "http://api.ecamp3.ch/v1/users/1a2b.json"
+    },
+    "camp": {
+      "url": "http://api.ecamp3.ch/v1/camps/cid1.json"
+    },
+    "role": "leader"
+  },
+  {
+    "id": "ucid2",
+    "url": "http://api.ecamp3.ch/v1/contributors/ucid2.json",
+    "user": {
+      "url": "http://api.ecamp3.ch/v1/users/3c4d.json"
+    },
+    "camp": {
+      "url": "http://api.ecamp3.ch/v1/camps/cid1.json"
+    },
+    "role": "guest"
+  },
+]
+```
 
-http://api.ecamp3.ch/v1/usercamp/?camp=$id$  
-Liefert alle Verknüpfungen vom Lager mit der ID = $id$
+**GET** http://api.ecamp3.ch/v1/camps/cid1/contributors.json
+Liefert alle Verknüpfungen vom Lager mit der ID = 'cid1'
 
-http://api.ecamp3.ch/v1/usercamp/?user=$id$  
-Liefert alle Verknüpfungen vom User mit der Id = $id$
+**GET** http://api.ecamp3.ch/v1/users/1a2b/contributors.json
+Liefert alle Verknüpfungen vom User mit der Id = '1a2b'
 
-http://api.ecamp3.ch/v1/usercamp/$id$  
-Liefert die User-Lager Verknüpfung mit der ID = $id$
+**GET** http://api.ecamp3.ch/v1/contributors/ucid1.json  
+Liefert die User-Lager Verknüpfung mit der ID = 'ucid1'
+```
+{
+  "id": "ucid1",
+  "url": "http://api.ecamp3.ch/v1/contributors/ucid1.json",
+  "user": {
+    "url": "http://api.ecamp3.ch/v1/users/1a2b.json"
+  },
+  "camp": {
+    "url": "http://api.ecamp3.ch/v1/camps/cid1.json"
+  },
+  "role": "leader"
+}
+```
+
+**PUT** http://api.ecamp3.ch/v1/contributors/ucid1.json
+Update einer User-Lager Verknüpfung
+```
+{
+  "role": "guest"
+}
+```
 
 
 ## Camp
