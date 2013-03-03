@@ -17,14 +17,14 @@ Liefert alle (für den authentifizierten User sichtbaren) User
 [  
   {  
     "id": "1a2b",  
-    "url": "http://api.ecamp3.ch/v1/users/1a2b.json",  
+    "href": "http://api.ecamp3.ch/v1/users/1a2b.json",  
     "firstname": "MyFirstname",  
     "surname": "MySurname",  
     "scoutname": "MyScoutname"  
   },
   {
     "id": "3c4d",  
-    "url": "http://api.ecamp3.ch/v1/users/3c4d.json",  
+    "href": "http://api.ecamp3.ch/v1/users/3c4d.json",  
     "firstname": "Firstname",  
     "surname": "Surname",  
     "scoutname": "Scoutname"
@@ -37,13 +37,17 @@ Liefert den User mit der ID = '1a2b'
 ```
 {  
   "id": "1a2b",  
-  "url": "http://api.ecamp3.ch/v1/users/1a2b.json",  
+  "href": "http://api.ecamp3.ch/v1/users/1a2b.json",  
   "firstname": "MyFirstname",  
   "surname": "MySurname",  
   "scoutname": "MyScoutname",
   
   "camps": {
-    "url": "http://api.ecamp3.ch/v1/users/1a2b/camps.json"
+    "href": "http://api.ecamp3.ch/v1/users/1a2b/camps.json"
+  }
+
+  "contributors": {
+    "href": "http://api.ecamp3.ch/v1/users/1a2b/contributors.json"
   }
 }
 ```
@@ -66,23 +70,23 @@ Liefert alle Verknüpfungen zwischen User und Lager.
 [
   {
     "id": "ucid1",
-    "url": "http://api.ecamp3.ch/v1/contributors/ucid1.json",
+    "href": "http://api.ecamp3.ch/v1/contributors/ucid1.json",
     "user": {
-      "url": "http://api.ecamp3.ch/v1/users/1a2b.json"
+      "href": "http://api.ecamp3.ch/v1/users/1a2b.json"
     },
     "camp": {
-      "url": "http://api.ecamp3.ch/v1/camps/cid1.json"
+      "href": "http://api.ecamp3.ch/v1/camps/cid1.json"
     },
     "role": "leader"
   },
   {
     "id": "ucid2",
-    "url": "http://api.ecamp3.ch/v1/contributors/ucid2.json",
+    "href": "http://api.ecamp3.ch/v1/contributors/ucid2.json",
     "user": {
-      "url": "http://api.ecamp3.ch/v1/users/3c4d.json"
+      "href": "http://api.ecamp3.ch/v1/users/3c4d.json"
     },
     "camp": {
-      "url": "http://api.ecamp3.ch/v1/camps/cid1.json"
+      "href": "http://api.ecamp3.ch/v1/camps/cid1.json"
     },
     "role": "guest"
   },
@@ -100,12 +104,12 @@ Liefert die User-Lager Verknüpfung mit der ID = 'ucid1'
 ```
 {
   "id": "ucid1",
-  "url": "http://api.ecamp3.ch/v1/contributors/ucid1.json",
+  "href": "http://api.ecamp3.ch/v1/contributors/ucid1.json",
   "user": {
-    "url": "http://api.ecamp3.ch/v1/users/1a2b.json"
+    "href": "http://api.ecamp3.ch/v1/users/1a2b.json"
   },
   "camp": {
-    "url": "http://api.ecamp3.ch/v1/camps/cid1.json"
+    "href": "http://api.ecamp3.ch/v1/camps/cid1.json"
   },
   "role": "leader"
 }
@@ -128,12 +132,12 @@ Liefert alle Lager
 [
   {
     "id": "camp1",
-    "url": "http://api.ecamp3.ch/v1/camps/camp1.json",
+    "href": "http://api.ecamp3.ch/v1/camps/camp1.json",
     "name": "CampName1"
   },
   {
     "id": "camp2",
-    "url": "http://api.ecamp3.ch/v1/camps/camp2.json",
+    "href": "http://api.ecamp3.ch/v1/camps/camp2.json",
     "name": "CampName2"
   }
 ]
@@ -148,24 +152,24 @@ Liefert alle Lager bei welchen der User mit der ID = '1a2b' der Owner ist
 **GET** http://api.ecamp3.ch/v1/groups/g1/camps.json  
 Liefert alle Lager, der Gruppe mit der ID = 'g1'
 
-**GET** http://api.ecamp3.ch/v1/camp/cid1.json  
+**GET** http://api.ecamp3.ch/v1/camps/cid1.json  
 Liefert das Lager mit der ID = 'cid1'
 ```
 {
   "id": "cid1",
-  "url": "http://api.ecamp3.ch/v1/camps/cid1.json",
+  "href": "http://api.ecamp3.ch/v1/camps/cid1.json",
   "name": "CampName1",
 
   "periods": {
-    "url": "http://api.ecamp3.ch/v1/camps/cid1/periods.json"
+    "href": "http://api.ecamp3.ch/v1/camps/cid1/periods.json"
   },
   
   "events": {
-    "url": "http://api.ecamp3.ch/v1/camps/cid1/events.json"
+    "href": "http://api.ecamp3.ch/v1/camps/cid1/events.json"
   },
   
   "contributors": {
-    "url": "http://api.ecamp3.ch/v1/camps/cid1/contributors.json"
+    "href": "http://api.ecamp3.ch/v1/camps/cid1/contributors.json"
   }
 }
 ```
@@ -181,41 +185,118 @@ Update des Lagers mit der ID = 'cid1'
 
 
 ## Period
-### Felder
-* entity
-* id
-* start_date
-* name
-
-### URL
-http://api.ecamp3.ch/v1/period/  
+**GET** http://api.ecamp3.ch/v1/periods.json  
 Liefert alle Perioden
+```
+[
+  {
+    "id": "pid1",
+    "href": "http://api.ecamp3.ch/v1/periods/pid1.json",
+    "startDate": 1234567890,
+    "name": "Vortrupp",
 
-http://api.ecamp3.ch/v1/period/?camp=$id$  
-Liefert alle Perioden vom Lager mit der ID = $id$
+    "camp": {
+      "href": "http://api.ecamp3.ch/v1/camps/cid1.json"
+    },
 
-http://api.ecamp3.ch/v1/period/$id$  
-Liefert die Periode mit der ID = $id$
+    "events": {
+      "href": "http://api.ecamp3.ch/v1/periods/pid1/events.json"
+    }
+  },
+  {
+    "id": "pid3",
+    "href": "http://api.ecamp3.ch/v1/periods/pid3.json",
+    "startDate": 1234567891,
+    "name": "Lager",
+
+    "camp": {
+      "href": "http://api.ecamp3.ch/v1/camps/cid1.json"
+    },
+
+    "events": {
+      "href": "http://api.ecamp3.ch/v1/periods/pid3/events.json"
+    }
+  }
+]
+```
+
+**GET** http://api.ecamp3.ch/v1/camps/cid1/periods.json  
+Liefert alle Perioden vom Lager mit der ID = 'cid1'
+
+**GET** http://api.ecamp3.ch/v1/periods/pid1.json  
+Liefert die Periode mit der ID = 'pid1'
+```
+{
+  "id": "pid1",
+  "href": "http://api.ecamp3.ch/v1/periods/pid1.json",
+  "startDate": 1234567890,
+  "name": "Vortrupp",
+
+  "camp": {
+    "href": "http://api.ecamp3.ch/v1/camps/cid1.json"
+  },
+
+  "events": {
+    "href": "http://api.ecamp3.ch/v1/periods/pid1/events.json"
+  }
+}
+```
 
 
 ## Day
-### Felder
-* entity
-* id
-* offset
-
-### URL
-http://api.ecamp3.ch/v1/day/  
+**GET** http://api.ecamp3.ch/v1/days.json  
 Liefert alle Tage
+```
+[
+  {
+    "id": "did1,
+    "offset": 0,
 
-http://api.ecamp3.ch/v1/day/?period=$id$  
-Liefert alle Tag der Periode mit der ID = $id$
+    "period": {
+      "href": "http://api.ecamp3.ch/v1/periods/pid1.json"
+    },
 
-http://api.ecamp3.ch/v1/day/?camp=$id$  
-Liefert alle Tag vom Lager mit der ID = $id$
+    "events": {
+      "href": "http://api.ecamp3.ch/v1/days/did1/events.json"
+    }
+  },
+  {
+    "id": "did2,
+    "offset": 0,
 
-http://api.ecamp3.ch/v1/day/$id$  
-Liefert den Tag mit der ID = $id$
+    "period": {
+      "href": "http://api.ecamp3.ch/v1/periods/pid1.json"
+    },
+
+    "events": {
+      "href": "http://api.ecamp3.ch/v1/days/did2/events.json"
+    }
+  }
+]
+```
+
+**GET** http://api.ecamp3.ch/v1/camps/cid1/periods/pid1/days.json  
+Liefert alle Tage der Periode mit der ID = 'pid1', welche dem Lager mit der ID = 'cid1' gehört
+
+**GET** http://api.ecamp3.ch/v1/periods/pid1/days.json  
+Liefert alle Tage der Periode mit der ID = 'pid1'
+
+**GET** http://api.ecamp3.ch/v1/days/did1.json  
+Liefert den Tag mit der ID = 'did1'
+```
+{
+  "id": "did1,
+  "offset": 0,
+
+  "period": {
+    "href": "http://api.ecamp3.ch/v1/periods/pid1.json"
+  },
+
+  "events": {
+    "href": "http://api.ecamp3.ch/v1/days/did1/events.json"
+  }
+}
+```
 
 
 ## Event
