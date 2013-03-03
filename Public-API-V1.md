@@ -440,24 +440,39 @@ Liefert die Block-Verantwortung mit der ID = 'erid1'
 
 
 ## Programmblock Kategorie
-### Felder
-* entity
-* id
-* name
-* prefix
-* style
- * 1 2 3
- * a b c
- * A B C
- * i ii iii
- * I II III
+**GET** http://api.ecamp3.ch/v1/event_categories.json  
+Liefer alle Block-Kathegorien
+```
+[
+  {
+    "id": "ecid1",
+    "href": "http://api.ecamp3.ch/v1/event_categories/ecid1.json",
+    "name": "Lagersport",
+    "prefix": "LS",
+    "style": "A"
+  },
+  {
+    "id": "ecid2",
+    "href": "http://api.ecamp3.ch/v1/event_categories/ecid2.json",
+    "name": "Lageraktivität",
+    "prefix": "LA",
+    "style": "1"
+  }
+]
+```
 
-### URL
-http://api.ecamp3.ch/v1/eventcategory/  
-Liefert alle Programmblock Kategorien
+**GET** http://api.ecamp3.ch/v1/camps/cid1/event_categories.json  
+Liefert die Block-Kathegorien vom Lager mit der ID = 'cid1'
 
-http://api.ecamp3.ch/v1/eventcategory/?camp=$id$  
-Liefert alle Programmblock Kategorien vom Lager mit der ID = $id$
+**GET** http://api.ecamp3.ch/v1/event_categories/ecid1.json  
+Liefert die Block-Kathegorie mit der ID = 'ecid1'
+```
+{
+  "id": "ecid1",
+  "href": "http://api.ecamp3.ch/v1/event_categories/ecid1.json",
+  "name": "Lagersport",
+  "prefix": "LS",
+  "style": "A"
+}
+```
 
-http://api.ecamp3.ch/v1/eventcategory/$id$  
-Liefert die Programmblock Kategorie mit der ID = $id$.
