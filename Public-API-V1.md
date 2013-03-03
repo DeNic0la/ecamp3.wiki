@@ -350,6 +350,9 @@ Liefert alle Programmblock planungen
 **GET** http://api.ecamp3.ch/v1/events/eid1/event_instances.json  
 Liefert alle Planungen des Programmblocks mit der ID = 'eid1'
 
+**GET** http://api.ecamp3.ch/v1/camps/cid1/event_instances.json  
+Liefert alle Programmblock Planungen vom Lager mit der ID = 'pid1'
+
 **GET** http://api.ecamp3.ch/v1/periods/pid1/event_instances.json  
 Liefert alle Programmblock Planungen der Periode mit der ID = 'pid1'
 
@@ -376,61 +379,64 @@ Liefert die Programmblock-Planung mit der ID = 'eiid1'
 ```
 
 
-
-### Felder
-* entity
-* id
-* event_id
-* period_id
-* start
- * Start des Programmblocks, relativ zum Start-Datum der Periode
-* end
- * Ende des Programmblocks, relativ zum Start-Datum der Periode
-
-### URL
-http://api.ecamp3.ch/v1/eventinstance/  
-Liefert die Zeiten aller geplanten Programmblöcke.
-
-http://api.ecamp3.ch/v1/eventinstance/?event=$id$  
-Liefert die Zeiten, an welchen der Programmblock mit der ID = $id$ statt findet.
-
-http://api.ecamp3.ch/v1/eventinstance/?camp=$id$  
-Liefert die Zeiten aller geplanten Programmblöcke vom Lager mit der ID = $id$
-
-http://api.ecamp3.ch/v1/eventinstance/?period=$id$  
-Liefert die Zeiten aller geplanten Programmblöcke der Periode mit der ID = $id$
-
-http://api.ecamp3.ch/v1/eventinstance/?day=$id$  
-Liefert die Zeiten aller geplanten Programmblöcke vom Tag mit der ID=$id$
-
-http://api.ecamp3.ch/v1/eventinstance/$id$  
-Liefert den Zeitpunkt mit der ID = $id$
-
-
 ## Programmblock Verantwortliche
-### Felder
-* entity
-* id
-* event_id
-* usercamp_id
-* name
-* role
- * main
- * helper
- * ...
+**GET** http://api.ecamp3.ch/v1/event_resps.json  
+Liefert alle Block-Verantwortungen
+```
+[
+  {
+    "id": "erid1",
+    "href": "http://api.ecamp3.ch/v1/event_resps/erid1.json",
+    "name": null,
+    "role": "main",
+    
+    "event": {
+      "href": "http://api.ecamp3.ch/v1/events/eid1.json"
+    },
 
-### URL
-http://api.ecamp3.ch/v1/eventresp/  
-Liefert alle Verknüpfungen zwischen Block und User, welche dessen Verantwortung für den Block markiert.
+    "contributor": {
+      "href": "http://api.ecamp3.ch/v1/user_camps/ucid1.json"
+    }
+  },
+  {
+    "id": "erid2",
+    "href": "http://api.ecamp3.ch/v1/event_resps/erid2.json",
+    "name": "2 Köche",
+    "role": "helper",
+    
+    "event": {
+      "href": "http://api.ecamp3.ch/v1/events/eid1.json"
+    },
 
-http://api.ecamp3.ch/v1/eventresp/?event=$id$  
-Liefert Verknüpfungen zu einem User vom Block mit der ID = $id$
+    "contributor": null
+  }
+]
+```
 
-http://api.ecamp3.ch/v1/eventresp/?user=$id$  
-Liefert Verknüpfungen zu einem Block vom User mit der ID = $id$
+**GET** http://api.ecamp3.ch/v1/events/eid1/event_resps.json  
+Liefert alle Block-Verantwortungen von Block mit der ID = 'eid1'
 
-http://api.ecamp3.ch/v1/eventresp/$id$  
-Liefert die Block-User Verknüpfung mit der ID = $id$
+**GET** http://api.ecamp3.ch/v1/contributors/cid1/event_resps.json  
+Liefert alle Block-Verantwortungen vom Contributors mit der ID = 'cid1'
+
+**GET** http://api.ecamp3.ch/v1/event_resps/erid1.json  
+Liefert die Block-Verantwortung mit der ID = 'erid1'
+```
+{
+  "id": "erid1",
+  "href": "http://api.ecamp3.ch/v1/event_resps/erid1.json",
+  "name": null,
+  "role": "main",
+    
+  "event": {
+    "href": "http://api.ecamp3.ch/v1/events/eid1.json"
+  },
+
+  "contributor": {
+    "href": "http://api.ecamp3.ch/v1/user_camps/ucid1.json"
+  }
+}
+```
 
 
 ## Programmblock Kategorie
