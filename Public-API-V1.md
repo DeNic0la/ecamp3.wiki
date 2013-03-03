@@ -260,8 +260,8 @@ Liefert den Tag mit der ID = 'did1'
     "href": "http://api.ecamp3.ch/v1/periods/pid1.json"
   },
 
-  "events": {
-    "href": "http://api.ecamp3.ch/v1/days/did1/events.json"
+  "eventInstances": {
+    "href": "http://api.ecamp3.ch/v1/days/did1/event_instancess.json"
   }
 }
 ```
@@ -305,13 +305,78 @@ Liefert das Event mit der ID = 'eid1'
   },
 
   "eventInstances": {
-    "href": "http://api.ecamp3.ch/v1/events/eid1/eventInstances.json"
+    "href": "http://api.ecamp3.ch/v1/events/eid1/event_instances.json"
   }
 }
 ```
 
 
 ## Programmblock Planung (Zeit)
+**GET** http://api.ecamp3.ch/v1/event_instances.json  
+Liefert alle Programmblock planungen
+```
+[
+  {
+    "id": "eiid1",
+    "href": "http://api.ecamp3.ch/v1/event_instances/eiid1.json",
+    "start": 12342,
+    "end": 12464,
+
+    "event": {
+      "href": "http://api.ecamp3.ch/v1/events/eid1.json"
+    },
+
+    "period": {
+      "href": "http://api.ecamp3.ch/v1/periods/pid1.json"
+    }
+  },
+  {
+    "id": "eiid2",
+    "href": "http://api.ecamp3.ch/v1/event_instances/eiid2.json",
+    "start": 22342,
+    "end": 22464,
+
+    "event": {
+      "href": "http://api.ecamp3.ch/v1/events/eid2.json"
+    },
+
+    "period": {
+      "href": "http://api.ecamp3.ch/v1/periods/pid1.json"
+    }
+  }
+]
+```
+
+**GET** http://api.ecamp3.ch/v1/events/eid1/event_instances.json  
+Liefert alle Planungen des Programmblocks mit der ID = 'eid1'
+
+**GET** http://api.ecamp3.ch/v1/periods/pid1/event_instances.json  
+Liefert alle Programmblock Planungen der Periode mit der ID = 'pid1'
+
+**GET** http://api.ecamp3.ch/v1/days/did1/event_instances.json  
+Liefert alle Programmblock Planungen vom Tag mit der ID = 'did1'
+
+**GET** http://api.ecamp3.ch/v1/event_instances/eiid1.json  
+Liefert die Programmblock-Planung mit der ID = 'eiid1'
+```
+{
+  "id": "eiid1",
+  "href": "http://api.ecamp3.ch/v1/event_instances/eiid1.json",
+  "start": 12342,
+  "end": 12464,
+
+  "event": {
+    "href": "http://api.ecamp3.ch/v1/events/eid1.json"
+  },
+
+  "period": {
+    "href": "http://api.ecamp3.ch/v1/periods/pid1.json"
+  }
+}
+```
+
+
+
 ### Felder
 * entity
 * id
