@@ -11,6 +11,8 @@ eTag für Caching wird aus den folgenden Details erzeugt:
 * ModifyTime vom Objekt
 * ID vom authentifizierten User
 
+_Im Falle von Sub-Objekten in der Antwort, muss die ModifyTime vom jünger modifizierten Objekt verwendet werden_
+
 ###Listen:
 eTag für Caching wird aus den folgenden Details erzeugt:
 * ServerResponse
