@@ -3,4 +3,5 @@
 [Siko](plugins-siko)  
 [Roter Faden](plugins-roterfaden)  
 [Notizen](plugins-notes)  
-[Ziele und Methoden](plugins-aim-methods)  
+[Ziele](Plugin-Goal)  
+[Methoden](Plugin-Method)
