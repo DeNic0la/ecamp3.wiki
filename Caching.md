@@ -1,6 +1,7 @@
 ##eTag
 
 Die REST-API kennt zwei verschiedene Typen von Resourcen:
+
 1. Objekte
 2. Listen
 
