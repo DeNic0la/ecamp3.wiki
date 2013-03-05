@@ -8,3 +8,5 @@
 * Name
 * Camp
 * UserCamp (optional)
+
+![Material-Liste](http://yuml.me/3f7d5bdf.svg)
