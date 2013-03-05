@@ -1,5 +1,5 @@
 [Story-Board](plugins-storyboard)  
-[Material](plugins-material)  
+[Material](Plugin-Material)  
 [Siko](plugins-siko)  
 [Roter Faden](plugins-roterfaden)  
 [Notizen](plugins-notes)  
