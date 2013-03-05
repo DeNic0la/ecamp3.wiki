@@ -1,3 +1,6 @@
 [Story-Board](plugins-storyboard)  
 [Material](plugins-material)  
-[
+[Siko](plugins-siko)  
+[Roter Faden](plugins-roterfaden)  
+[Notizen](plugins-notes)  
+[Ziele und Methoden](plugins-aim-methods)  
