@@ -5,3 +5,4 @@
 [Notizen](plugins-notes)  
 [Ziele](Plugin-Goal)  
 [Methoden](Plugin-Method)
+[Ausbildung](Plugin-Course)
