@@ -21,17 +21,17 @@ Storage::delete(filePath)       :: void
 ## Datenmodell:
 
 **AttachementList**
-* Path
+* path
 
 **Attachement**
-* List (AttachementList)
-* Name
-* FileName
-* Size
-* Mime
+* list (AttachementList)
+* name
+* filePath
+* size
+* mime
 
 **IAttachementStorage**
-* Owner (User)
+* owner (User)
 
 
 ![UML](http://yuml.me/946fbbeb.svg)
