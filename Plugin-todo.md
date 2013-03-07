@@ -19,4 +19,4 @@ Jeder Eintrag einer ToDo-Liste hat eine Deadline, einen Title, eine Beschreibung
 * todoList
 
 ## UML:
-![UML](http://yuml.me/c85c68fa.svg)
+![UML](http://yuml.me/5808f300.svg)
