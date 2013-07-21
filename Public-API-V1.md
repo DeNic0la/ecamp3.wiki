@@ -146,7 +146,7 @@ Liefert alle Lager
 **GET** http://api.ecamp3.ch/v1/users/1a2b/camps.json  
 Liefert alle Lager, bei welchen der User mit der ID = '1a2b' mitarbeitet
 
-**GET** http://api.ecamp3.ch/v1/users/1a2b/camps.json?owner=true  
+**GET** http://api.ecamp3.ch/v1/users/1a2b/camps.json?owning_only=true  
 Liefert alle Lager bei welchen der User mit der ID = '1a2b' der Owner ist
 
 **GET** http://api.ecamp3.ch/v1/groups/g1/camps.json  
@@ -475,4 +475,3 @@ Liefert die Block-Kathegorie mit der ID = 'ecid1'
   "style": "A"
 }
 ```
-
