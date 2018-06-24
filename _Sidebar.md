@@ -1,2 +1,6 @@
-[Home](/)
-[Installation](installation)
+* [Home](home)
+* [Installation](installation)
+* [Contribute](contribute)
+* [Domain Object Model](domain-object-model)
+* [API](api)
+* [Code Architecture](code-architecture)
