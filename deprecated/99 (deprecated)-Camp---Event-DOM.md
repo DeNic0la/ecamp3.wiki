@@ -1,6 +1,6 @@
 # Camp / Event DOM
 
-![Camp / Event DOM](http://yuml.me/26783677)
+![Camp / Event DOM](http://yuml.me/26783677.png)
 
 [(Edit DOM)](http://yuml.me/edit/26783677)
 
