@@ -1,1 +1,0 @@
-![Camp model](images/dom-camp.jpg)
