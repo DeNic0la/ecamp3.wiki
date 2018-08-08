@@ -64,6 +64,14 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 ![Camp](http://yuml.me/980d3076.png)
 
+| Entity| Description |
+| ------------- | ------------- |
+| `Period` | A camp can consist of different periods (=Teillager). These periods can be overlapping (=parallel laufende Lager) or be distinct (z.B. Vorlager und Hauptlager)  |
+| `Day`| Uses to store information connected to a single Day (e.g. Tageschef ) |
+| `Event` | Starting point for all content conected with a single event (=Lager-/Kursblock). Note that the timing of an event is not included in this entity but in EventInstance. |
+| `EventInstance` |  |
+| `EventCategory` |  |
+
 <!-- yUML code
     [Camp{bg:green}]* - >[CampType],
     [Camp]++ - *[Period],
