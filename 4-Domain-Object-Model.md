@@ -36,7 +36,7 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 | `Camp` | List of all camps (incl. courses). Camps are connected to users in multiple ways: Each camp has a creator (`User`); Each camp has an owner (`User` or `Group` trough `AbstractCampOwner`); Each camp can have multiple users collaborating trough `CampCollaboration` | 
 | `AbstractCampOwner` | Generalization class to ensure that both users and groups have the capabiltiy to own a camp. Only 1 party can own a camp at any given time. |
 | `CampCollaboration` | Link table to allow collaboration of users in camps with different roles. |
-| `CampType` | Registry for available/selectable camp types. Each camp type belongs exclusively to 1 organization. Examples: Pfadilager mit J+S, Pfadilager ohne J+S, Aufbaukurs Wolfstufe, etc. :question: _Would a N:N relationship with organization make more sense to reuse camp types in various organizations?_  | 
+| `CampType` | Registry for available/selectable camp types. Each camp type belongs exclusively to 1 organization and can control the behavior as well as look & feel of the camp. _Examples: Pfadilager mit J+S, Pfadilager ohne J+S, Aufbaukurs Wolfstufe, etc._ :question: _Would a N:N relationship with organization make more sense to reuse camp types in various organizations?_  | 
 
 <!-- yUML code
     [Camp]createdCamps *-creator [User],
@@ -66,11 +66,11 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 | Entity| Description |
 | ------------- | ------------- |
-| `Period` | A camp can consist of different periods (=Teillager). These periods can be overlapping (=parallel laufende Lager) or be distinct (z.B. Vorlager und Hauptlager)  |
+| `Period` | A camp can consist of different periods (=Teillager). These periods can be overlapping (=parallel laufende Lager) or be distinct (z.B. Vorlager und Hauptlager). Most camps will have 1 single period.  |
 | `Day`| Uses to store information connected to a single Day (e.g. Tageschef ) |
-| `Event` | Starting point for all content conected with a single event (=Lager-/Kursblock). Note that the timing of an event is not included in this entity but in EventInstance. |
-| `EventInstance` |  |
-| `EventCategory` |  |
+| `Event` | Starting point for all content connected with a single event (=Lager-/Kursblock). Note that the timing of an event is not included in this entity but in EventInstance. |
+| `EventInstance` | Responsible for the timing of events. This allows the same event to occur multiple times within the same camp without the need to hardcopy the content.   |
+| `EventCategory` | Categorization of events incl. color coding and adjustment of behavior and look&feel of the event. _Examples: Essen, Lagersport, Leitersitzung, etc._ |
 
 <!-- yUML code
     [Camp{bg:green}]* - >[CampType],
@@ -88,6 +88,26 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 [Edit UML diagram](http://yuml.me/edit/6a267d22)
 
 ![Events](http://yuml.me/6a267d22.png)
+
+### Master data (grey)
+For `CampType` definition see above.
+
+| Entity | Description |
+| ------------- | ------------- |
+| `EventType` | Master registry for different types of events. This is the starting point for definition of behavior as well as look & feel of an event including the definition of what types of content (=Plugin) can be part of the event. The association to `CampType` specified, which `EventTypes` are allowed in a given `Camp`. _Examples: Lagersportblock J+S, Ausbildungsblock PBS, Block ohne Detailinhalt, etc._   |
+| `Plugin`| Master registry for all content plugins for events. _Examples: Storyboard (specialized plugin), Textarea (general plugin that can be used multiple times within the same event)._  |
+| `EventTypePlugin` | Link table to specify which plugins can be part of which event types. This can also inlude configuration, e.g. renaming the general Textarea plugin to a "Aim plugin".  |
+| `Medium` | Master registry for different output media. _Example: web, mobile, print_  :question: _Do we really need this in a seperate entity? Couldn't this be a string constant in the `EventTemplate` entity?_  |
+| `EventTemplate` | **[Experimental: Might change in future]** Specifies the actual look & feel of an `EventType` including the link to the HTML/Twig template. Normally, a `EventType` has 1 `EventTemplate` for each `Medium` |
+| `EventTemplateContainer` | **[Experimental: Might change in future]** Link table to physically arrange `EventPlugins` on the `EventTemplate` (placement, sorting, etc.) |
+
+### Camp specific (colored)
+For `Camp`, `EventCategory` and `Event` definition see above. Note that `Event` is connected to a specific `EventType` trough `EventCategory`. The set of selectable `EventTypes` for a `EventCategory` is specified trough the `CampType`.
+
+| Entity | Description |
+| ------------- | ------------- |
+| `EventPlugin` | List of actual `Plugin` instances withing the current `Event`. For every instance of `EventTypePlugin`, multiple instances of `EventPlugin` can exists if the configuration allows so. Example: An event can have multiple actual hiking plans (=Marschzeitberechnungen) which translates to multiple instances of `EventPlugin` but only 1 single configuration in `EventTypePlugin`. |
+| `Plugin.Storyboard`, `Plugin.Textarea` | Actual content of the content plugin. Depending on the complexity of the plugin, this can consist of 1 or multiple tables. The structure is encapsuled and only known to the plugin strategy. The only commonality is a link to the corresponding `EventPlugin` entity. |
 
 <!-- yUML code
     [CampType] *- *[EventType],
