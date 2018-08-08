@@ -9,16 +9,80 @@
 | `Login`| ... |
 
 <!-- yUML code
-  [User{bg:green}]++ - * [UserIdentity],
-  [User]++ - 0..1 [Login]
-  [User]++trustedMailAddress 0..1[MailAddress],
-  [User]++untrustedMailAddress 0..1[MailAddress],
+    [User{bg:green}]++ - * [UserIdentity],
+    [User]++ - 0..1 [Login]
+    [User]++trustedMailAddress 0..1[MailAddress],
+    [User]++untrustedMailAddress 0..1[MailAddress],
 -->
 
 ## User & Groups
+[Edit UML diagram](https://yuml.me/edit/17f03f80)
+
+![User and Groups](http://yuml.me/17f03f80.png)
+
+<!-- yUML code
+    [Camp]createdCamps *-creator [User],
+
+    [Camp] *ownedCamps - owner<> [AbstractCampOwner],
+    [AbstractCampOwner]^[User],
+    [AbstractCampOwner]^[Group],
+
+    [Camp{bg:green}]++ - *[CampCollaboration],
+    [CampCollaboration] *- ++[User{bg:green}],
+
+    [Organization]++ - *[Group{bg:green}],
+    [Organization]++ - *[CampType],
+
+    [Group]<>parent - children *[Group],
+
+    [Group]++ - *[GroupMembership],
+    [User]++ - *[GroupMembership]
+-->
 
 ## Camp
+[Edit UML diagram](http://yuml.me/edit/3bdf84df)
 
+![Camp](http://yuml.me/3bdf84df.png)
+
+<!-- yUML code
+    [Camp{bg:green}]* - >[CampType],
+    [Camp]++ - *[Period],
+    [Camp]++ - *[EventCategory],
+    [Camp]++  - *[Event],
+    [Period]++ - 1..*[Day]
+
+    [Period]++ - *[EventInstance],
+    [Event]++ - *[EventInstance],
+
+    [Event]*->[EventCategory],
+-->
 ## Events
+[Edit UML diagram](http://yuml.me/edit/fab0f373)
 
+![Events](http://yuml.me/fab0f373.png)
+
+<!-- yUML code
+    [CampType] *- *[EventType],
+    [EventType]++ - *[EventTypePlugin],
+    [EventTypePlugin]*- >[Plugin],
+
+    [EventType]++ - *[EventTemplate],
+    [Medium]<-*[EventTemplate],
+    [EventTemplate]++-*[EventTemplateContainer],
+    [EventTemplateContainer]*-++[EventTypePlugin],
+
+    [CampType] <-*[Camp{bg:orange}]*,
+    [Camp]++ - *[EventCategory{bg:orange}],
+    [Camp]++  - *[Event],
+    [Event]++ - *[EventPlugin{bg:orange}],
+
+    [EventCategory]<-*[Event{bg:green}],
+    [EventType]<-*[EventCategory],
+    [EventTypePlugin]<-*[EventPlugin],
+
+    [EventPlugin]^[Plugin.Storyboard{bg:orange}],
+    [EventPlugin]^[Plugin.Textarea{bg:orange}]
+-->
+
+## deprecated (to be removed)
 ![Camp model](images/dom-camp.jpg)
