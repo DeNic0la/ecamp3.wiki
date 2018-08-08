@@ -16,9 +16,9 @@
 -->
 
 ## User & Groups
-[Edit UML diagram](https://yuml.me/edit/17f03f80)
+[Edit UML diagram](https://yuml.me/edit/7a803291)
 
-![User and Groups](http://yuml.me/17f03f80.png)
+![User and Groups](http://yuml.me/7a803291.png)
 
 <!-- yUML code
     [Camp]createdCamps *-creator [User],
@@ -40,9 +40,9 @@
 -->
 
 ## Camp
-[Edit UML diagram](http://yuml.me/edit/3bdf84df)
+[Edit UML diagram](http://yuml.me/edit/980d3076)
 
-![Camp](http://yuml.me/3bdf84df.png)
+![Camp](http://yuml.me/980d3076.png)
 
 <!-- yUML code
     [Camp{bg:green}]* - >[CampType],
@@ -57,9 +57,9 @@
     [Event]*->[EventCategory],
 -->
 ## Events
-[Edit UML diagram](http://yuml.me/edit/fab0f373)
+[Edit UML diagram](http://yuml.me/edit/6a267d22)
 
-![Events](http://yuml.me/fab0f373.png)
+![Events](http://yuml.me/6a267d22.png)
 
 <!-- yUML code
     [CampType] *- *[EventType],
