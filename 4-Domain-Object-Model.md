@@ -1,3 +1,9 @@
+On this page, a rough overview of the entity model is given. For better readability, the model was splitted into several sections. Each sections shows the association model and provides a short description for each entity. For a detailed documentation, please check the documentation provided in the source code of each entity class: https://github.com/ecamp/ecamp3/tree/devel/module/eCampCore/src/Entity
+
+If you are not familiar with UML class diagram notation, check out any of the public available documentation on UML, e.g.
+- https://en.wikipedia.org/wiki/Class_diagram
+- https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-aggregation-vs-composition/
+
 ##  User (Auth)
 [Edit UML diagram](https://yuml.me/diagram/plain;scale:80/class/edit/[User%7Bbg:green%7D]++%20-%20*%20[UserIdentity],%20[User]++%20-%200..1%20[Login],%20[User]++trustedMailAddress%200..1[MailAddress],%20[User]++untrustedMailAddress%200..1[MailAddress],)
 
@@ -5,8 +11,10 @@
 
 | Entity| Description |
 | ------------- | ------------- |
-| `User` | ... |
-| `Login`| ... |
+| `User` | List of all users, including active users with an own login and inactive users (i.e. pending invitations) |
+| `MailAddress`| Used to control verification of users's email addresses. :question: _Do we really need this in a seperate entity?_|
+| `Login` | Stores users's login credentials (e.g. password - yes, hashed and salted) |
+| `UserIdentity` | Used to register any 3rd party authentication providers (e.g. Google, Facebook, etc.) |
 
 <!-- yUML code
     [User{bg:green}]++ - * [UserIdentity],
@@ -16,9 +24,19 @@
 -->
 
 ## User & Groups
-[Edit UML diagram](https://yuml.me/edit/7a803291)
+[Edit UML diagram](https://yuml.me/edit/d93bcbe0)
 
-![User and Groups](http://yuml.me/7a803291.png)
+![User and Groups](http://yuml.me/d93bcbe0.png)
+
+| Entity| Description |
+| ------------- | ------------- |
+| `Group` | List of all groups (=einzelne Pfadiabteilungen oder andere lokale Vereine). The list is organized in a tree structure (parent/children assocatiations), with a few nodes on the top (=Dachverbände wie PBS) |
+| `GroupMembership`| Users can have different roles (e.g. member, manager) in groups trough the `GroupMembership` link table. |
+| `Organization` |  List of all major participating associations (=Dachverbände) :question: _Do we really need this in a seperate entity? Couldn't this be solved already trough the `Group` entity?_ |
+| `Camp` | List of all camps (incl. courses). Camps are connected to users in multiple ways: Each camp has a creator (`User`); Each camp has an owner (`User` or `Group` trough `AbstractCampOwner`); Each camp can have multiple users collaborating trough `CampCollaboration` | 
+| `AbstractCampOwner` | Generalization class to ensure that both users and groups have the capabiltiy to own a camp. Only 1 party can own a camp at any given time. |
+| `CampCollaboration` | Link table to allow collaboration of users in camps with different roles. |
+| `CampType` | Registry for available/selectable camp types. Each camp type belongs exclusively to 1 organization. Examples: Pfadilager mit J+S, Pfadilager ohne J+S, Aufbaukurs Wolfstufe, etc. :question: _Would a N:N relationship with organization make more sense to reuse camp types in various organizations?_  | 
 
 <!-- yUML code
     [Camp]createdCamps *-creator [User],
@@ -32,6 +50,8 @@
 
     [Organization]++ - *[Group{bg:green}],
     [Organization]++ - *[CampType],
+
+    [Camp]* - >[CampType],
 
     [Group]<>parent - children *[Group],
 
