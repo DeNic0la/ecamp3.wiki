@@ -1,0 +1,1 @@
+For details on how to contribute, check out [CONTRIBUTING.md](https://github.com/ecamp/ecamp3/blob/devel/CONTRIBUTING.md) on the main repository.
