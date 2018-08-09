@@ -1,0 +1,4 @@
+![Application Architecture](images/application-architecture.png)
+
+[Click here](https://www.draw.io/?title=application-architecture.png&url=https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fecamp%2Fecamp3%2Fimages%2Fapplication-architecture.png%3Ft%3D0) to edit this image in a browser. Use the [Chrome App](https://chrome.google.com/webstore/detail/drawio-desktop/pebppomjfocnoigkeepgbmcifnnlndla) for native PNG+XML support.
+At the moment, push to Github wikis is not supported directly from draw.io (only to regular Github repositories). You have to upload any changes manually to the Git repository. When exporting from draw.io, ensure that XML is included in PNG (File->Export as->PNG...->Include a copy of my diagram) to ensure that the next can edit the diagram.
