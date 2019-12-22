@@ -12,7 +12,7 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 | Entity| Description |
 | ------------- | ------------- |
 | `User` | List of all users, including active users with an own login and inactive users (i.e. pending invitations) |
-| `MailAddress`| Used to control verification of users's email addresses. :question: _Do we really need this in a seperate entity?_|
+| `MailAddress`| Used to control verification of users's email addresses. |
 | `Login` | Stores users's login credentials (e.g. password - yes, hashed and salted) |
 | `UserIdentity` | Used to register any 3rd party authentication providers (e.g. Google, Facebook, etc.) |
 
@@ -32,7 +32,7 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 | ------------- | ------------- |
 | `Group` | List of all groups (=einzelne Pfadiabteilungen oder andere lokale Vereine). The list is organized in a tree structure (parent/children assocatiations), with a few nodes on the top (=Dachverbände wie PBS) |
 | `GroupMembership`| Users can have different roles (e.g. member, manager) in groups trough the `GroupMembership` link table. |
-| `Organization` |  List of all major participating associations (=Dachverbände) :question: _Do we really need this in a seperate entity? Couldn't this be solved already trough the `Group` entity?_ |
+| `Organization` |  List of all major participating associations (=Dachverbände) |
 | `Camp` | List of all camps (incl. courses). Camps are connected to users in multiple ways: Each camp has a creator (`User`); Each camp has an owner (`User` or `Group` trough `AbstractCampOwner`); Each camp can have multiple users collaborating trough `CampCollaboration` | 
 | `AbstractCampOwner` | Generalization class to ensure that both users and groups have the capabiltiy to own a camp. Only 1 party can own a camp at any given time. |
 | `CampCollaboration` | Link table to allow collaboration of users in camps with different roles. |
@@ -53,7 +53,7 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
     [Camp]* - >[CampType],
 
-    [Group]<>parent - children *[Group],
+    [Group]++parent - children *[Group],
 
     [Group]++ - *[GroupMembership],
     [User]++ - *[GroupMembership]
