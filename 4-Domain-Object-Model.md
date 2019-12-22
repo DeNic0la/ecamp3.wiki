@@ -1,4 +1,4 @@
-On this page, a rough overview of the entity model is given. For better readability, the model was splitted into several sections. Each sections shows the association model and provides a short description for each entity. For a detailed documentation, please check the documentation provided in the source code of each entity class: https://github.com/ecamp/ecamp3/tree/devel/module/eCampCore/src/Entity
+On this page, a rough overview of the entity model is given. For better readability, the model was split into several sections. Each section shows the association model and provides a short description of each entity. For detailed documentation, please check the documentation provided in the source code of each entity class: https://github.com/ecamp/ecamp3/tree/devel/module/eCampCore/src/Entity
 
 If you are not familiar with UML class diagram notation, check out any of the public available documentation on UML, e.g.
 - https://en.wikipedia.org/wiki/Class_diagram
@@ -12,8 +12,8 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 | Entity| Description |
 | ------------- | ------------- |
 | `User` | List of all users, including active users with an own login and inactive users (i.e. pending invitations) |
-| `MailAddress`| Used to control verification of users's email addresses. |
-| `Login` | Stores users's login credentials (e.g. password - yes, hashed and salted) |
+| `MailAddress`| Used to control verification of users' email addresses. |
+| `Login` | Stores users' login credentials (e.g. password - yes, hashed and salted) |
 | `UserIdentity` | Used to register any 3rd party authentication providers (e.g. Google, Facebook, etc.) |
 
 <!-- yUML code
@@ -24,19 +24,19 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 -->
 
 ## User & Groups
-[Edit UML diagram](https://yuml.me/edit/d93bcbe0)
+[Edit UML diagram](http://yuml.me/edit/45225983)
 
-![User and Groups](http://yuml.me/d93bcbe0.png)
+![User and Groups](http://yuml.me/45225983.png)
 
 | Entity| Description |
 | ------------- | ------------- |
-| `Group` | List of all groups (=einzelne Pfadiabteilungen oder andere lokale Vereine). The list is organized in a tree structure (parent/children assocatiations), with a few nodes on the top (=Dachverbände wie PBS) |
+| `Group` | List of all groups (=einzelne Pfadiabteilungen oder andere lokale Vereine). The list is organized in a tree structure (parent/children associations), with a few nodes on the top (=Dachverbände wie PBS) |
 | `GroupMembership`| Users can have different roles (e.g. member, manager) in groups trough the `GroupMembership` link table. |
 | `Organization` |  List of all major participating associations (=Dachverbände) |
 | `Camp` | List of all camps (incl. courses). Camps are connected to users in multiple ways: Each camp has a creator (`User`); Each camp has an owner (`User` or `Group` trough `AbstractCampOwner`); Each camp can have multiple users collaborating trough `CampCollaboration` | 
-| `AbstractCampOwner` | Generalization class to ensure that both users and groups have the capabiltiy to own a camp. Only 1 party can own a camp at any given time. |
+| `AbstractCampOwner` | Generalization class to ensure that both users and groups have the capability to own a camp. Only 1 party can own a camp at any given time. |
 | `CampCollaboration` | Link table to allow collaboration of users in camps with different roles. |
-| `CampType` | Registry for available/selectable camp types. Each camp type belongs exclusively to 1 organization and can control the behavior as well as look & feel of the camp. _Examples: Pfadilager mit J+S, Pfadilager ohne J+S, Aufbaukurs Wolfstufe, etc._ :question: _Would a N:N relationship with organization make more sense to reuse camp types in various organizations?_  | 
+| `CampType` | Registry for available/selectable camp types. Each camp type belongs exclusively to 1 organization and can control the behavior as well as look & feel of the camp. _Examples: Pfadilager mit J+S, Pfadilager ohne J+S, Aufbaukurs Wolfstufe, etc.  | 
 
 <!-- yUML code
     [Camp]createdCamps *-creator [User],
@@ -72,6 +72,8 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 | `EventInstance` | Responsible for the timing of events. This allows the same event to occur multiple times within the same camp without the need to hardcopy the content.   |
 | `EventCategory` | Categorization of events incl. color coding and adjustment of behavior and look&feel of the event. _Examples: Essen, Lagersport, Leitersitzung, etc._ |
 
+When a new `Camp` is created, it consists of a minimum of 1 `Period`, multiple `Days` (based on the duration of the `Period`) and a set of standard `EventCategorys` (based on the selection of `CampType`). 
+
 <!-- yUML code
     [Camp{bg:green}]* - >[CampType],
     [Camp]++ - *[Period],
@@ -85,20 +87,19 @@ If you are not familiar with UML class diagram notation, check out any of the pu
     [Event]*->[EventCategory],
 -->
 ## Events
-[Edit UML diagram](http://yuml.me/edit/6a267d22)
+[Edit UML diagram](http://yuml.me/edit/2d86f071)
 
-![Events](http://yuml.me/6a267d22.png)
+![Events](http://yuml.me/2d86f071.png)
 
 ### Master data (grey)
 For `CampType` definition see above.
 
 | Entity | Description |
 | ------------- | ------------- |
-| `EventType` | Master registry for different types of events. This is the starting point for definition of behavior as well as look & feel of an event including the definition of what types of content (=Plugin) can be part of the event. The association to `CampType` specified, which `EventTypes` are allowed in a given `Camp`. _Examples: Lagersportblock J+S, Ausbildungsblock PBS, Block ohne Detailinhalt, etc._   |
-| `Plugin`| Master registry for all content plugins for events. _Examples: Storyboard (specialized plugin), Textarea (general plugin that can be used multiple times within the same event)._  |
-| `EventTypePlugin` | Link table to specify which plugins can be part of which event types. This can also inlude configuration, e.g. renaming the general Textarea plugin to a "Aim plugin".  |
-| `Medium` | Master registry for different output media. _Example: web, mobile, print_  :question: _Do we really need this in a seperate entity? Couldn't this be a string constant in the `EventTemplate` entity?_  |
-| `EventTemplate` | **[Experimental: Might change in future]** Specifies the actual look & feel of an `EventType` including the link to the HTML/Twig template. Normally, a `EventType` has 1 `EventTemplate` for each `Medium` |
+| `EventType` | Master registry for different types of events. This is the starting point for the definition of behavior as well as look & feel of an event including the definition of what types of content (=Plugin) can be part of the event. The association to `CampType` specified, which `EventTypes` are allowed in a given `Camp`. _Examples: Lagersportblock J+S, Ausbildungsblock PBS, Block ohne Detailinhalt, etc._   |
+| `Plugin`| Master registry for all content plugins for events. _Examples: Storyboard (specialized plugin), Textarea (a general plugin that can be used multiple times within the same event)._  |
+| `EventTypePlugin` | Link table to specify which plugins can be part of which event types. This can also include configuration, e.g. renaming the general Textarea plugin to a "Aim plugin".  |
+| `EventTemplate` | **[Experimental: Might change in future]** Specifies the actual look & feel of an `EventType` including the link to the HTML/Twig template. Normally, a `EventType` has 1 `EventTemplate` for each `Medium` (_Example: web, mobile, print_) |
 | `EventTemplateContainer` | **[Experimental: Might change in future]** Link table to physically arrange `EventPlugins` on the `EventTemplate` (placement, sorting, etc.) |
 
 ### Camp specific (colored)
@@ -106,8 +107,10 @@ For `Camp`, `EventCategory` and `Event` definition see above. Note that `Event` 
 
 | Entity | Description |
 | ------------- | ------------- |
-| `EventPlugin` | List of actual `Plugin` instances withing the current `Event`. For every instance of `EventTypePlugin`, multiple instances of `EventPlugin` can exists if the configuration allows so. Example: An event can have multiple actual hiking plans (=Marschzeitberechnungen) which translates to multiple instances of `EventPlugin` but only 1 single configuration in `EventTypePlugin`. |
-| `Plugin.Storyboard`, `Plugin.Textarea` | Actual content of the content plugin. Depending on the complexity of the plugin, this can consist of 1 or multiple tables. The structure is encapsuled and only known to the plugin strategy. The only commonality is a link to the corresponding `EventPlugin` entity. |
+| `EventPlugin` | List of actual `Plugin` instances withing the current `Event`. For every instance of `EventTypePlugin`, multiple instances of `EventPlugin` can exist if the configuration allows so. Example: An event can have multiple actual hiking plans (=Marschzeitberechnungen) which translates to multiple instances of `EventPlugin` but only 1 single configuration in `EventTypePlugin`. |
+| `Plugin.Storyboard`, `Plugin.Textarea` | Actual content of the content plugin. Depending on the complexity of the plugin, this can consist of 1 or multiple tables. The structure is encapsulated and only known to the plugin strategy. The only commonality is a link to the corresponding `EventPlugin` entity. |
+
+When a new `Event` is created, it consists of min. 1 `EventInstance` (date/time and link to `Period`) and a set of default `EventPlugins` based on the selected `EventType`.
 
 <!-- yUML code
     [CampType] *- *[EventType],
@@ -115,7 +118,6 @@ For `Camp`, `EventCategory` and `Event` definition see above. Note that `Event` 
     [EventTypePlugin]*- >[Plugin],
 
     [EventType]++ - *[EventTemplate],
-    [Medium]<-*[EventTemplate],
     [EventTemplate]++-*[EventTemplateContainer],
     [EventTemplateContainer]*-++[EventTypePlugin],
 
@@ -131,6 +133,3 @@ For `Camp`, `EventCategory` and `Event` definition see above. Note that `Event` 
     [EventPlugin]^[Plugin.Storyboard{bg:orange}],
     [EventPlugin]^[Plugin.Textarea{bg:orange}]
 -->
-
-## deprecated (to be removed)
-![Camp model](images/dom-camp.jpg)
