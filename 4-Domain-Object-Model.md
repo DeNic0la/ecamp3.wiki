@@ -60,9 +60,9 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 -->
 
 ## Camp
-[Edit UML diagram](http://yuml.me/edit/980d3076)
+[Edit UML diagram](http://yuml.me/edit/7e0058a7)
 
-![Camp](http://yuml.me/980d3076.png)
+![Camp](http://yuml.me/7e0058a7.png)
 
 | Entity| Description |
 | ------------- | ------------- |
@@ -81,7 +81,7 @@ When a new `Camp` is created, it consists of a minimum of 1 `Period`, multiple `
     [Camp]++  - *[Event],
     [Period]++ - 1..*[Day]
 
-    [Period]++ - *[EventInstance],
+    [Period]<> - *[EventInstance],
     [Event]++ - *[EventInstance],
 
     [Event]*->[EventCategory],
