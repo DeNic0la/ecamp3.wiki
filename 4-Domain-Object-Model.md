@@ -5,9 +5,9 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 - https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-aggregation-vs-composition/
 
 ##  User (Auth)
-[Edit UML diagram](https://yuml.me/diagram/plain;scale:80/class/edit/[User%7Bbg:green%7D]++%20-%20*%20[UserIdentity],%20[User]++%20-%200..1%20[Login],%20[User]++trustedMailAddress%200..1[MailAddress],%20[User]++untrustedMailAddress%200..1[MailAddress],)
+[Edit UML diagram](http://yuml.me/edit/291ab6e3)
 
-![User Auth](https://yuml.me/diagram/plain;scale:80/class/[User%7Bbg:green%7D]++%20-%20*%20[UserIdentity],%20[User]++%20-%200..1%20[Login],%20[User]++trustedMailAddress%200..1[MailAddress],%20[User]++untrustedMailAddress%200..1[MailAddress],)
+![User Auth](http://yuml.me/291ab6e3.png)
 
 | Entity| Description |
 | ------------- | ------------- |
@@ -19,8 +19,8 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 <!-- yUML code
     [User{bg:green}]++ - * [UserIdentity],
     [User]++ - 0..1 [Login]
-    [User]++trustedMailAddress 0..1[MailAddress],
-    [User]++untrustedMailAddress 0..1[MailAddress],
+    [User]++trustedMailAddress - 0..1 > [MailAddress],
+    [User]++untrustedMailAddress - 0..1 >[MailAddress],
 -->
 
 ## User & Groups
