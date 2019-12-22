@@ -24,9 +24,9 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 -->
 
 ## User & Groups
-[Edit UML diagram](http://yuml.me/edit/45225983)
+[Edit UML diagram](http://yuml.me/edit/42e2fc31)
 
-![User and Groups](http://yuml.me/45225983.png)
+![User and Groups](http://yuml.me/42e2fc31.png)
 
 | Entity| Description |
 | ------------- | ------------- |
@@ -48,7 +48,7 @@ If you are not familiar with UML class diagram notation, check out any of the pu
     [Camp{bg:green}]++ - *[CampCollaboration],
     [CampCollaboration] *- ++[User{bg:green}],
 
-    [Organization]++ - *[Group{bg:green}],
+    [Organization]< - *[Group{bg:green}],
     [Organization]++ - *[CampType],
 
     [Camp]* - >[CampType],
