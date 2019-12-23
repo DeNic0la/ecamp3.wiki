@@ -20,7 +20,7 @@ Similar top layers could be implemented for CLI, direct web access, etc. if need
 
 | Folder| Description |
 | ------------- | ------------- |
-| `module/ecampApi/src/eCampApi/V1/Rest` | Bucket for REST Resources and Collections. Not much code here. The main configuration is in 'module/eCampApi/config/module.config.php'   |
+| `module/ecampApi/src/eCampApi/V1/Rest` | Bucket for REST Resources and Collections. Not much code here. The main configuration is in `module/eCampApi/config/module.config.php`   |
 | `module/ecampApi/src/eCampApi/V1/Rpc` | Controllers for non-REST interface (landing page and authentication) |
 
 # How to update the diagram
