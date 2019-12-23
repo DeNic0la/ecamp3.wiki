@@ -3,4 +3,4 @@
 * [Contribute](3-contribute)
 * [Domain Object Model](4-domain-object-model)
 * [API](5-api)
-* [Code Architecture](6-code-architecture-(backend))
+* [Code Architecture (backend)](6-code-architecture-(backend))
