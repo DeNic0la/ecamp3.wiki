@@ -10,6 +10,12 @@
   - Picasso muss vernünftig aussehen
   
 ## Background Jobs
+- Erster Wurf in MySql Datenbank
+  - Einstiegshürde tief
+  - [SLM Queue](https://github.com/JouwWeb/SlmQueue)
+  - [Queue Interop](https://github.com/queue-interop/queue-interop)
+  - [php-enqueue](https://github.com/php-enqueue/enqueue-dev)
+
 ## Richtext / Markdown
 ## File Share
 ## Mail
