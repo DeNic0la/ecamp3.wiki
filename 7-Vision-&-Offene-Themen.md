@@ -28,7 +28,11 @@
   - Mails sind schwierig, DKIM, Server, Headers
 - Via [laminas-mail](https://github.com/laminas/laminas-mail) 
   - TransportProvider der an gewünschter Anbieter funktioniert
+- Via [slm-mail](https://github.com/JouwWeb/SlmMail)
 
 ## Error Reporting
+- [Sentry](https://sentry.io/for/php/)
+- [#471](https://github.com/ecamp/ecamp3/issues/471)
+
 ## Style Guidelines
 ## i18n
