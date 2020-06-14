@@ -45,3 +45,6 @@
   - Wer dies umsetzt hat das Recht den Feinschliff zu machen
 
 ## i18n
+- Ungewissenheit, was der Key genau bedeutet, wird durch ein IDE Plugin gelöst
+- Strukturierung
+  - 
