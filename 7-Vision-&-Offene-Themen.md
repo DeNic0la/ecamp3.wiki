@@ -54,17 +54,21 @@
   "global": {},
   "entity": {
     "camp": {
-      "name": "Lager"
+      "name": "Lager",
       "fields": {
         "motto": "Motto",
         "title": "Titel"
       },
       "validation": {
-        /* Custom */
+        "Custom"
       },
     },
   },
-  "components": { /* gemäss Pfad */ },
-  "views": { /* gemäss Pfad */ },
+  "components": {
+    "gemäss Pfad"
+  },
+  "views": {
+    "gemäss Pfad"
+  },
 }
 ```
