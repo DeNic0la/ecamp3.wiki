@@ -48,3 +48,23 @@
 - Ungewissenheit, was der Key genau bedeutet, wird durch ein IDE Plugin gelöst
 - Strukturierung
   - 
+
+```json
+{
+  "global": {},
+  "entity": {
+    "camp": {
+      "name": "Lager"
+      "fields": {
+        "motto": "Motto",
+        "title": "Titel"
+      },
+      "validation": {
+        /* Custom */
+      },
+    },
+  },
+  "components": { /* gemäss Pfad */ },
+  "views": { /* gemäss Pfad */ },
+}
+```
