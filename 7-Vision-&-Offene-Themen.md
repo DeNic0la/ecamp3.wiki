@@ -33,6 +33,15 @@
 ## Error Reporting
 - [Sentry](https://sentry.io/for/php/)
 - [#471](https://github.com/ecamp/ecamp3/issues/471)
+- [Whoops](http://filp.github.io/whoops/)
 
-## Style Guidelines
+## Guidelines
+- @ManuelMeister überprüft Design und markiert Best Practice
+- File Naming Strategie
+  - Namen müssen mind. zweiteilig sein
+  - Im View Ordner geht es nach Route
+  - Im Components Order sind Components mit Entitätsbezug so abgelegt
+  - Ab 7 Components werden Unterordner erstellt
+  - Wer dies umsetzt hat das Recht den Feinschliff zu machen
+
 ## i18n
