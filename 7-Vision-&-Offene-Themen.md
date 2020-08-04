@@ -1,4 +1,4 @@
-## Print
+## Print 
 - Type
   - HTML --> PDF (Webkit -> [Zend, Nuxt])
   - Immer wenn möglich HTML, da bereits vorhanden
@@ -30,7 +30,7 @@
   - TransportProvider der an gewünschter Anbieter funktioniert
 - Via [slm-mail](https://github.com/JouwWeb/SlmMail)
 
-## Error Reporting
+## Error Reporting ✅
 - [Sentry](https://sentry.io/for/php/)
 - [#471](https://github.com/ecamp/ecamp3/issues/471)
 - [Whoops](http://filp.github.io/whoops/)
@@ -44,7 +44,7 @@
   - Ab 7 Components werden Unterordner erstellt
   - Wer dies umsetzt hat das Recht den Feinschliff zu machen
 
-## i18n
+## i18n ✅
 - Ungewissenheit, was der Key genau bedeutet, wird durch ein IDE Plugin gelöst
 - Strukturierung
   - 
