@@ -44,7 +44,7 @@ usu@MY-MACHINE:~$
 ```
 _**Why?** By default, the Ubuntu terminal starts with the Windows filesystem mounted under `/mnt/c` as the current directory. You want to avoid your code being placed there. Otherwise you'll encounter the same performance hit that you wanted to avoid by using WSL2 in the first place._
 
-3. Download eCamp code  
+3. Download eCamp source code  
 ```console
 $ git clone https://github.com/ecamp/ecamp3.git
 $ cd ecamp3
@@ -98,9 +98,10 @@ This will fire up VS Code on Windows but remotely connected to your code directo
 VS Code has a vast number of extensions that support your development experience. Feel free to use any that are convenient to you. I recommend to install the following extensions as a bare minimum.
 
 Syntax highlighting and intellisense for PHP and VueJS
-* VueJS tooling: https://marketplace.visualstudio.com/items?itemName=octref.vetur
-* PHP code completion: https://marketplace.visualstudio.com/items?itemName=bmewburn.vscode-intelephense-client
-  (PHP is needed as executable on Ubuntu; run `sudo apt-get update && sudo apt-get install php`)
+* VueJS tooling: [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur)
+* PHP code completion: [PHP IntelliSense](https://marketplace.visualstudio.com/items?itemName=felixfbecker.php-intellisense)   
+  PHP is needed as executable on Ubuntu; run `sudo apt-get update && sudo apt-get install php`)
+  Also, as recommended by the extension it's recommend to disable the VS Code built-in PHP suggestions in Settings under `Extensions`->`PHP`->`Suggest: Basic`
 
 Optional extensions that could support development process:
 * Docker: https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker
@@ -123,6 +124,8 @@ $ sudo mv php-cs-fixer /usr/local/bin/php-cs-fixer
 
 ### Javascript linting
 * Install [ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+* Disable built-in Javascript formatter in Settings under `Extensions`->`TypeScript`->`Format: Enable`
+* Enable ESLint extension as formatter `Extensions`->`ESLint`->`Format: Enable`
 
 In order for eslint to work, you need to open to frontend folder as the current workspace. Otherwise necessary eslint packages are not found and loaded properly.
 ```
@@ -136,14 +139,23 @@ The extension needs ESLint to be available on Ubuntu. Normally, VS Code should a
 * Enable `Format on Save` in VS Code under `Settings` -> `Text Editor` -> `Formatting`
 
 ### Complete settings.json
-Your VS Code User settings (settings.json) should contain the following:
+By now, your VS Code User settings (settings.json) should contain the following:
 ```
+{
+    "editor.formatOnSave": true,
+    "php.suggest.basic": false,
+    "php.validate.enable": false,
+    "javascript.format.enable": false,
+    "eslint.format.enable": true
+}
 ```
 
 # Contribute 
+Coming soon...
 https://github.com/ecamp/ecamp3/blob/devel/CONTRIBUTING.md
 
 # Test & debug your code
+Coming soon...
 
 ## Debugging Backend / PHP
 
