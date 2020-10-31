@@ -60,76 +60,70 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 -->
 
 ## Camp
-[Edit UML diagram](http://yuml.me/edit/7e0058a7)
+[Edit UML diagram](http://yuml.me/edit/6339528a)
 
-![Camp](http://yuml.me/7e0058a7.png)
+![Camp](http://yuml.me/6339528a.png)
 
 | Entity| Description |
 | ------------- | ------------- |
 | `Period` | A camp can consist of different periods (=Teillager). These periods can be overlapping (=parallel laufende Lager) or be distinct (z.B. Vorlager und Hauptlager). Most camps will have 1 single period.  |
 | `Day`| Uses to store information connected to a single Day (e.g. Tageschef ) |
-| `Event` | Starting point for all content connected with a single event (=Lager-/Kursblock). Note that the timing of an event is not included in this entity but in EventInstance. |
-| `EventInstance` | Responsible for the timing of events. This allows the same event to occur multiple times within the same camp without the need to hardcopy the content.   |
-| `EventCategory` | Categorization of events incl. color coding and adjustment of behavior and look&feel of the event. _Examples: Essen, Lagersport, Leitersitzung, etc._ |
+| `Activity` | Starting point for all content connected with a single activity (=Lager-/Kursblock). Note that the timing of an activity is not included in this entity but in ScheduleEntry. |
+| `ScheduleEntry` | Responsible for the timing of activities. This allows the same activity to occur multiple times within the same camp without the need to hardcopy the content.   |
+| `ActivityCategory` | Categorization of activities incl. color coding and adjustment of behavior and look&feel of the activity. _Examples: Essen, Lagersport, Leitersitzung, etc._ |
 
-When a new `Camp` is created, it consists of a minimum of 1 `Period`, multiple `Days` (based on the duration of the `Period`) and a set of standard `EventCategorys` (based on the selection of `CampType`). 
+When a new `Camp` is created, it consists of a minimum of 1 `Period`, multiple `Days` (based on the duration of the `Period`) and a set of standard `ActivityCategories` (based on the selection of `CampType`). 
 
 <!-- yUML code
     [Camp{bg:green}]* - >[CampType],
     [Camp]++ - *[Period],
-    [Camp]++ - *[EventCategory],
-    [Camp]++  - *[Event],
+    [Camp]++ - *[ActivityCategory],
+    [Camp]++  - *[Activity],
     [Period]++ - 1..*[Day]
 
-    [Period]<> - *[EventInstance],
-    [Event]++ - *[EventInstance],
+    [Period]<> - *[ScheduleEntry],
+    [Activity]++ - *[ScheduleEntry],
 
-    [Event]*->[EventCategory],
+    [Activity]*->[ActivityCategory],
 -->
-## Events
-[Edit UML diagram](http://yuml.me/edit/2d86f071)
+## Activities
+[Edit UML diagram](http://yuml.me/edit/a58840bb)
 
-![Events](http://yuml.me/2d86f071.png)
+![Activities](http://yuml.me/a58840bb.png)
 
 ### Master data (grey)
 For `CampType` definition see above.
 
 | Entity | Description |
 | ------------- | ------------- |
-| `EventType` | Master registry for different types of events. This is the starting point for the definition of behavior as well as look & feel of an event including the definition of what types of content (=Plugin) can be part of the event. The association to `CampType` specified, which `EventTypes` are allowed in a given `Camp`. _Examples: Lagersportblock J+S, Ausbildungsblock PBS, Block ohne Detailinhalt, etc._   |
-| `Plugin`| Master registry for all content plugins for events. _Examples: Storyboard (specialized plugin), Textarea (a general plugin that can be used multiple times within the same event)._  |
-| `EventTypePlugin` | Link table to specify which plugins can be part of which event types. This can also include configuration, e.g. renaming the general Textarea plugin to a "Aim plugin".  |
-| `EventTemplate` | **[Experimental: Might change in future]** Specifies the actual look & feel of an `EventType` including the link to the HTML/Twig template. Normally, a `EventType` has 1 `EventTemplate` for each `Medium` (_Example: web, mobile, print_) |
-| `EventTemplateContainer` | **[Experimental: Might change in future]** Link table to physically arrange `EventPlugins` on the `EventTemplate` (placement, sorting, etc.) |
+| `ActivityType` | Master registry for different types of activities. This is the starting point for the definition of behavior as well as look & feel of an activity including the definition of what types of content (=ContentType) can be part of the activity. The association to `CampType` specified, which `ActivityTypes` are allowed in a given `Camp`. _Examples: Lagersportblock J+S, Ausbildungsblock PBS, Block ohne Detailinhalt, etc._   |
+| `ContentType`| Master registry for all content types for activities. _Examples: Storyboard (specialized content), Text field (a general content type that can be used multiple times within the same activity)._  |
+| `ActivityTypeContentType` | Link table to specify which content types can be part of which activity types (not shown in diagram)  |
 
 ### Camp specific (colored)
-For `Camp`, `EventCategory` and `Event` definition see above. Note that `Event` is connected to a specific `EventType` trough `EventCategory`. The set of selectable `EventTypes` for a `EventCategory` is specified trough the `CampType`.
+For `Camp`, `ActivityCategory` and `Activity` definition see above. Note that `Activity` is connected to a specific `ActivityType` trough `ActivityCategory`. The set of selectable `ActivityTypes` for a `ActivityCategory` is specified trough the `CampType`.
 
 | Entity | Description |
 | ------------- | ------------- |
-| `EventPlugin` | List of actual `Plugin` instances withing the current `Event`. For every instance of `EventTypePlugin`, multiple instances of `EventPlugin` can exist if the configuration allows so. Example: An event can have multiple actual hiking plans (=Marschzeitberechnungen) which translates to multiple instances of `EventPlugin` but only 1 single configuration in `EventTypePlugin`. |
-| `Plugin.Storyboard`, `Plugin.Textarea` | Actual content of the content plugin. Depending on the complexity of the plugin, this can consist of 1 or multiple tables. The structure is encapsulated and only known to the plugin strategy. The only commonality is a link to the corresponding `EventPlugin` entity. |
+| `ActivityContent` | List of actual `ContentType` instances within the current `Activity`. For every instance of `ContentType`, multiple instances of `ActivityContent` can exist if the configuration allows so. Example: An activity can have multiple actual hiking plans (=Marschzeitberechnungen) which translates to multiple instances of `ActivityContent` but only 1 single entry in `ContentType`. |
+| `ContentType.Storyboard`, `ContentType.Textarea` | Actual content. Depending on the complexity of the content type, this can consist of 1 or multiple tables. The structure is encapsulated and only known to the content type strategy. The only commonality is a link to the corresponding `ActivityContent` entity. |
 
-When a new `Event` is created, it consists of min. 1 `EventInstance` (date/time and link to `Period`) and a set of default `EventPlugins` based on the selected `EventType`.
+When a new `Activity` is created, it consists of min. 1 `ScheduleEntry` (date/time and link to `Period`) and a set of default `ActivityContents` based on the selected `ActivityType`.
 
 <!-- yUML code
-    [CampType] *- *[EventType],
-    [EventType]++ - *[EventTypePlugin],
-    [EventTypePlugin]*- >[Plugin],
+[CampType] *- *[ActivityType]
+[ActivityType]*-*[ContentType]
 
-    [EventType]++ - *[EventTemplate],
-    [EventTemplate]++-*[EventTemplateContainer],
-    [EventTemplateContainer]*-++[EventTypePlugin],
+[CampType] <-*[Camp{bg:orange}]
+[Camp]++ - *[ActivityCategory{bg:orange}]
+[ActivityCategory{bg:orange}]<-*[Activity{bg:green}]
+[Camp]++  - *[Activity{bg:green}]
 
-    [CampType] <-*[Camp{bg:orange}]*,
-    [Camp]++ - *[EventCategory{bg:orange}],
-    [Camp]++  - *[Event],
-    [Event]++ - *[EventPlugin{bg:orange}],
+[ActivityType]<-*[ActivityCategory]
 
-    [EventCategory]<-*[Event{bg:green}],
-    [EventType]<-*[EventCategory],
-    [EventTypePlugin]<-*[EventPlugin],
+[Activity]++ - *[ActivityContent{bg:orange}]
+[ContentType]<-*[ActivityContent]
 
-    [EventPlugin]^[Plugin.Storyboard{bg:orange}],
-    [EventPlugin]^[Plugin.Textarea{bg:orange}]
+[ActivityContent]^[ContentType.Storyboard{bg:orange}]
+[ActivityContent]^[ContentType.SingleText{bg:orange}]
 -->
