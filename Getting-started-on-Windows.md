@@ -166,4 +166,27 @@ Coming soon...
 
 ## Debugging Frontend
 
-
+```yaml
+{
+    "configurations": [
+        {
+            "type": "pwa-chrome",
+            "request": "launch",
+            "name": "Launch Chrome against localhost",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}",
+            "skipFiles": [
+                "${workspaceFolder}/node_modules/**/*"
+            ]
+        },
+        {
+            "type": "node",
+            "request": "attach",
+            "name": "Jest (attach; docker)",
+            "port": 9229,
+            "localRoot": "${workspaceFolder}",
+            "remoteRoot": "/app"
+        }
+    ]
+}
+```
