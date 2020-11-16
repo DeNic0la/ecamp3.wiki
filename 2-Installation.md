@@ -1,13 +1,3 @@
-The recommended way of installing is using docker. [See this guide to set it up](https://github.com/ecamp/ecamp3/blob/devel/docu/install-docker.md) (currently only available in German).
+For details on how to install, read the [README](https://github.com/ecamp/ecamp3/blob/devel/README.md).
 
-
-Legacy:
-
-How to install ecamp3
-
-
-Enable development mode:
-
-```bash
-$ ./vendor/bin/zf-development-mode enable  # enable development mode
-```
+For instructions how to deploy an instance of eCamp3, see [deploy-docker.md](https://github.com/ecamp/ecamp3/blob/devel/docu/deploy-docker.md) and optionally [digitalocean.md](https://github.com/ecamp/ecamp3/blob/devel/docu/digitalocean.md).
