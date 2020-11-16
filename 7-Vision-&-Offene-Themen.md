@@ -47,7 +47,6 @@
 ## i18n ✅
 - Ungewissenheit, was der Key genau bedeutet, wird durch ein IDE Plugin gelöst
 - Strukturierung
-  - 
 
 ```json
 {
@@ -70,5 +69,12 @@
   "views": {
     "gemäss Pfad"
   },
+  "activityContent": {
+    "xyz": {
+      "components": {},
+      "entity": {},
+      "views": {}
+    }
+  }
 }
 ```
