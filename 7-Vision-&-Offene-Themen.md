@@ -36,7 +36,7 @@
 - [Whoops](http://filp.github.io/whoops/)
 
 ## Guidelines
-- @ManuelMeister überprüft Design und markiert Best Practice
+- @ManuelMeister überprüft Design und markiert Best Practice [#508](https://github.com/ecamp/ecamp3/issues/508)
 - File Naming Strategie
   - Namen müssen mind. zweiteilig sein
   - Im View Ordner geht es nach Route
