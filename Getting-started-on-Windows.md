@@ -2,6 +2,8 @@ a.k.a. [Usu](https://github.com/usu)'s opinionated development stack
 
 This guide brings you from 0 to a locally running instance of ecamp3 on Windows. The setup is highly opinionated. Many other development stacks are possible, but this is the one that works best for me.
 
+If you have any problems during the installation, if something doesn't work or if you need more support or explanations, please open a [discussion](https://github.com/ecamp/ecamp3/discussions) and we will try to help you.
+
 At the end of this guide you will
 * have a running instance of the complete ecamp3 application (running in Docker via WSL2)
 * have VS Code set up as your IDE
