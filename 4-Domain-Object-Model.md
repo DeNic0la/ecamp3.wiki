@@ -66,7 +66,7 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 | Entity| Description |
 | ------------- | ------------- |
-| `Period` | A camp can consist of different periods (=Teillager). These periods can be overlapping (=parallel laufende Lager) or be distinct (z.B. Vorlager und Hauptlager). Most camps will have 1 single period.  |
+| `Period` | A camp can consist of different periods (=Teillager). These periods may currently not overlap, so they must be distinct (z.B. Vorlager und Hauptlager). Most camps will have 1 single period.  |
 | `Day`| Uses to store information connected to a single Day (e.g. Tageschef ) |
 | `Activity` | Starting point for all content connected with a single activity (=Lager-/Kursblock). Note that the timing of an activity is not included in this entity but in ScheduleEntry. |
 | `ScheduleEntry` | Responsible for the timing of activities. This allows the same activity to occur multiple times within the same camp without the need to hardcopy the content.   |
