@@ -38,4 +38,53 @@ In a lot of places in the application, the form input fields directly correspond
 When in doubt how to use these components, try to search for other uses in the rest of the application. In most of them, the props of Vuetify are available, and our additional props should be documented via comments in the code.
 
 ### Getting data from the backend API
+Many times, it is necessary to read and write data from the backend API without a directly corresponding input field. The API is a HAL JSON API, which means that the different data entities are linked via URIs (see also the [API documentation](https://github.com/ecamp/ecamp3/wiki/5-api)). For example, a camp has links to the people involved in the camp (the so-called camp collaborations), to the activities in the camp and more. Each activity has a link to the camp it belongs to, as well as links to the content pieces of the activity, such as storyboards or safety concepts.
+
+In order to reduce the number of network requests needed to get the data for a given page, we use a [Vuex](https://vuex.vuejs.org/) store as a kind of cache for data from the API. The first time that some Vue component needs the data of an activity, a real network request is sent out to the API, and the response is cached in the Vuex store. When the same data is needed elsewhere later, the cached data from Vuex is returned without sending another network request.
+
+Data from the API can be loaded in single file components for example in a `computed` property:
+```js
+  props: {
+    // The camp is given to this component from outside, via a prop
+    camp: { type: Object, required: true }
+  }
+  computed: {
+    campCreator () {
+      // This visits the "creator" link on the camp
+      return this.camp.creator()
+    }
+    firstActivity () {
+      // This reads the "activities" list in the camp and gets the first item
+      return this.camp.activities().items[0]
+    }
+  }
+```
+
+The data and relations can also be used in the HTML template part of single file components. There, we don't need to write `this.`:
+```html
+  <div>{{ campCreator.displayName }}</div>
+  <ul>
+    <li v-for="activity in camp.activities().items">
+      {{ activity.title }}
+    </li>
+  </ul>
+```
+
+We can also access links on the API root endpoint (located under [http://localhost:3001/api](http://localhost:3001/api) when running eCamp locally) as follows:
+```js
+  computed: {
+    profile () {
+      // this.api.get() is the API root endpoint. This computed
+      // visits the "profile" link on that API response.
+      return this.api.get().profile()
+    }
+    campFromId () {
+      // Some links are "templated", which means they accept parameters.
+      // This is useful for fetching a specific camp by its id
+      return this.api.get().camps({ campId: this.campId })
+    }
+  }
+```
+
+### Writing data to the API
 TODO
