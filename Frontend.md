@@ -112,3 +112,17 @@ Once you have data from the API in the frontend, you might need to write some ch
 * DELETE requests to remove entries
 
 Below is an example for all of these changes.
+```
+  methods: {
+    createTodo (title) {
+      this.todos.$post({ title: title })
+    },
+    editTodo (todo, newTitle) {
+      todo.$patch({ title: newTitle })
+    },
+    deleteTodo (todo) {
+      todo.$delete()
+    }
+  }
+```
+Each of these operations returns a Promise which resolves once the operation has completed. So if you e.g. need to do something after a `todo` has finished deleting, you can await this Promise: `todo.$delete().then(() => { console.log('todo deleted') })`
