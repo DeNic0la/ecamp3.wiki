@@ -1,0 +1,41 @@
+The frontend of eCamp3 is written in [Vue.js](https://vuejs.org/), using the [Vuetify](https://vuetifyjs.com/en/) library which contains many pre-built Material Design components. This way we are able to quickly develop new pages, while still sharing a consistent style across the whole application.
+
+### Folder structure
+
+All frontend code lies inside the `frontend/` directory. This directory is a standard Vue.js project. Here is a summary of the most important directories and files:
+
+* `.jest/` contains settings for the Jest unit tests
+* `node_modules/` contains all third-party npm libraries, once they are installed during application startup
+* `public/` contains static files, such as `index.html` which is sent to the browser. We almost never need to make changes to these files.
+* `src/` contains the actual frontend code
+  * `src/assets/` contains images and logos
+  * `src/components/` contains reusable components and sub-pages as .vue files ([single file components](https://vuejs.org/v2/guide/single-file-components.html))
+    * `src/components/form` contains our API form components, which we use rather than plain Vuetify input components if possible
+  * `src/locales/` contains frontend-specific translations (TODO separate documentation about locale files)
+  * `src/mixins/` and `src/plugins/` contain some reusable code and infrastructure
+  * `src/scss/` contains some global CSS styles
+  * `src/views/` contains standalone single file components that are used only in the router
+  * `src/App.vue` is the main single file component which includes all other view code
+  * `src/main.js` is the entry script which includes all plugins and renders `src/App.vue`
+  * `src/router.js` contains the configuration of all frontend URLs and tells the application what to display under a given URL
+* `test/e2e` contains the end-to-end tests based on [Cypress.io](https://www.cypress.io/)
+* `vue.config.js` contains some settings for Vue.js
+
+As a rule of thumb, .vue files should go into `src/views/` if they are only ever referenced in the router. Otherwise, they should go into `src/components/`. We do not currently have a clear policy about the directory structure inside `src/components/`.
+
+Unit tests for individual components or JavaScript files are by convention located next to the script files in `__tests__` directories.
+
+### General principles
+We follow the Vue.js [style guide](https://vuejs.org/v2/style-guide/) and use the Vue standard ESLint config for maintaining a common code style.
+
+We try to minimize repetitive work and duplicated code where possible. At the same time, from a user perspective, the UI should be consistent, so when creating the user interface for a new feature, we try to copy and adapt existing UI first, before creating something from scratch.
+
+### Input components
+Vuetify gives us lots of pre-built components, including form input fields. These are prefixed with `V`, for example `VTextField`, `VDatePicker` and so on. Vuetify also offers a wealth of configuration options for these components. In order to maintain a consistent look across the app, we have created our own eCamp-specific versions of commonly used input components. These are located in `src/components/form/base/`, and are prefixed with `E`, so for example `ETextField` is an eCamp-styled version of `VTextField`. Whereever possible, we use these `E`-inputs instead of the `V`-inputs.
+
+In a lot of places in the application, the form input fields directly correspond to fields from the API, so e.g. there is an input field for the camp name somewhere in the camp settings. These types of inputs should usually have auto-save functionality (except in modal dialogs and similar places). For such API-based fields, we have created yet another type of input components with `Api` prefix. These are located in `src/components/form/api/`. So the camp name input is actually an `ApiTextField` instead of an `ETextField` or even `VTextField`.
+
+When in doubt how to use these components, try to search for other uses in the rest of the application. In most of them, the props of Vuetify are available, and our additional props should be documented via comments in the code.
+
+### Getting data from the backend API
+TODO
