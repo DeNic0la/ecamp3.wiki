@@ -1,4 +1,4 @@
-On this page, a rough overview of the entity model is given. For better readability, the model was split into several sections. Each section shows the association model and provides a short description of each entity. For detailed documentation, please check the documentation provided in the source code of each entity class: https://github.com/ecamp/ecamp3/tree/devel/module/eCampCore/src/Entity
+On this page, a rough overview of the entity model is given. For better readability, the model was split into several sections. Each section shows the association model and provides a short description of each entity. For detailed documentation, please check the documentation provided in the source code of each entity class: https://github.com/ecamp/ecamp3/tree/devel/backend/module/eCampCore/src/Entity
 
 If you are not familiar with UML class diagram notation, check out any of the public available documentation on UML, e.g.
 - https://en.wikipedia.org/wiki/Class_diagram
