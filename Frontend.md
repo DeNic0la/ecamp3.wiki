@@ -47,12 +47,12 @@ Data from the API can be loaded in single file components for example in a `comp
   props: {
     // The camp is given to this component from outside, via a prop
     camp: { type: Object, required: true }
-  }
+  },
   computed: {
     campCreator () {
       // This visits the "creator" link on the camp
       return this.camp.creator()
-    }
+    },
     firstActivity () {
       // This reads the "activities" list in the camp and gets the first item
       return this.camp.activities().items[0]
@@ -77,7 +77,7 @@ We can also access links on the API root endpoint (located under [http://localho
       // this.api.get() is the API root endpoint. This computed
       // visits the "profile" link on that API response.
       return this.api.get().profile()
-    }
+    },
     campFromId () {
       // Some links are "templated", which means they accept parameters.
       // This is useful for fetching a specific camp by its id
@@ -86,5 +86,29 @@ We can also access links on the API root endpoint (located under [http://localho
   }
 ```
 
+Be aware that the data might still be loading when you first read it. While a network request is still ongoing, the result of the function call will be a placeholder that is mostly safe to use in your Vue components. But sometimes you need to wait for data to be really available. You can do this via the `._meta.load` Promise, or the `._meta.loading` boolean flag.
+
+```js
+  data () {
+    return {
+      // The following line would not work, because data() is only executed once,
+      // so the placeholder will never be replaced with the actual data:
+      // creator: this.camp.creator()
+      // Instead, set it to null and fill it in mounted():
+      creator: null
+    }
+  },
+  mounted () {
+    this.camp.creator()._meta.load.then(creator => {
+      this.creator = creator
+    })
+  }
+```
+
 ### Writing data to the API
-TODO
+Once you have data from the API in the frontend, you might need to write some changes back. eCamp3 currently offers 3 options to change data:
+* POST requests to create new entries
+* PATCH requests to change existing entries
+* DELETE requests to remove entries
+
+Below is an example for all of these changes.
