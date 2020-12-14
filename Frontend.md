@@ -10,7 +10,7 @@ All frontend code lies inside the `frontend/` directory. This directory is a sta
 * `src/` contains the actual frontend code
   * `assets/` contains images and logos
   * `components/` contains reusable components and sub-pages as .vue files ([single file components](https://vuejs.org/v2/guide/single-file-components.html))
-    * `form` contains our API form components, which we use rather than plain Vuetify input components if possible
+    * `form/` contains our API form components, which we use rather than plain Vuetify input components if possible
   * `locales/` contains frontend-specific translations (TODO separate documentation about locale files)
   * `mixins/` and `src/plugins/` contain some reusable code and infrastructure
   * `scss/` contains some global CSS styles
