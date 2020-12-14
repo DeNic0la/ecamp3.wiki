@@ -25,9 +25,9 @@ Since editing these JSON files by hand is very error-prone, we use a lokalise to
 For now, we have set up translations for English, German, French and Italian, each in separate json files. Additionally, we have more specific "scout" versions of these languages, which can override specific translations. An example would be en-CH-scout.json translating `entity.user.fields.nickname` as "scout name" instead of "nickname".
 
 ### Rules for working with translations
-New translation keys should generally go into the specific JSON files in the frontend or print services. Only when a translation is used in multiple services in a very similar place should it be moved to commons.
+New translation keys should generally go into the specific JSON files in the frontend or print services. Only when a translation is used in multiple services (in an equivalent place) should it be moved to commons.
 
-When the same text is needed in multiple distinct views or components, we generally use separate translation keys. The reason for this is that in other languages (maybe even languages that will be added in the future), the best translation might be different in the two places (maybe a different word is more suitable in one place, or a different grammatical case such as accusative, and so on).
+When e.g. the same German text is needed in multiple distinct views or components, we generally use separate translation keys. The reason for this is that in other languages (maybe even languages that will be added in the future), the best translation might be different in the two places (maybe a different word is more suitable in one place, or a different grammatical case such as accusative is needed, and so on).
 
 The segments of all translation keys should be in camelCase (and start with a lowercase letter).
 
