@@ -8,16 +8,16 @@ All frontend code lies inside the `frontend/` directory. This directory is a sta
 * `node_modules/` contains all third-party npm libraries, once they are installed during application startup
 * `public/` contains static files, such as `index.html` which is sent to the browser. We almost never need to make changes to these files.
 * `src/` contains the actual frontend code
-  * `src/assets/` contains images and logos
-  * `src/components/` contains reusable components and sub-pages as .vue files ([single file components](https://vuejs.org/v2/guide/single-file-components.html))
-    * `src/components/form` contains our API form components, which we use rather than plain Vuetify input components if possible
-  * `src/locales/` contains frontend-specific translations (TODO separate documentation about locale files)
-  * `src/mixins/` and `src/plugins/` contain some reusable code and infrastructure
-  * `src/scss/` contains some global CSS styles
-  * `src/views/` contains standalone single file components that are used only in the router
-  * `src/App.vue` is the main single file component which includes all other view code
-  * `src/main.js` is the entry script which includes all plugins and renders `src/App.vue`
-  * `src/router.js` contains the configuration of all frontend URLs and tells the application what to display under a given URL
+  * `assets/` contains images and logos
+  * `components/` contains reusable components and sub-pages as .vue files ([single file components](https://vuejs.org/v2/guide/single-file-components.html))
+    * `components/form` contains our API form components, which we use rather than plain Vuetify input components if possible
+  * `locales/` contains frontend-specific translations (TODO separate documentation about locale files)
+  * `mixins/` and `src/plugins/` contain some reusable code and infrastructure
+  * `scss/` contains some global CSS styles
+  * `views/` contains standalone single file components that are used only in the router
+  * `App.vue` is the main single file component which includes all other view code
+  * `main.js` is the entry script which includes all plugins and renders `src/App.vue`
+  * `router.js` contains the configuration of all frontend URLs and tells the application what to display under a given URL
 * `test/e2e` contains the end-to-end tests based on [Cypress.io](https://www.cypress.io/)
 * `vue.config.js` contains some settings for Vue.js
 
@@ -112,7 +112,7 @@ Once you have data from the API in the frontend, you might need to write some ch
 * DELETE requests to remove entries
 
 Below is an example for all of these changes.
-```
+```js
   methods: {
     createTodo (title) {
       this.todos.$post({ title: title })
