@@ -1,8 +1,11 @@
 * [Home](home)
+  * [Contribute](3-contribute)
 * [Installation](2-installation)
   * [Docker on Ubuntu](https://github.com/ecamp/ecamp3/blob/devel/docu/deploy-docker.md)
   * [Docker on Windows + WSL 2](Getting-started-on-Windows)
-* [Contribute](3-contribute)
-* [Domain Object Model](4-domain-object-model)
-* [API](5-api)
-* [Code Architecture (backend)](6-code-architecture-(backend))
+* Docs
+  * [Domain Object Model](4-domain-object-model)
+  * [API](5-api)
+  * Architecture
+    * [Frontend](frontend)
+    * [Backend](6-code-architecture-(backend))
