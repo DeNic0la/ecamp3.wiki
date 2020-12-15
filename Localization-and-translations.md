@@ -3,7 +3,7 @@ eCamp3 is kindly supported with an Open Source plan at [lokalise.com](https://lo
 All translations in eCamp3 are situated in JSON files in the git repository. The frontend and print services have separate JSON files, and there is a common directoy containing shared translations. The backend does not yet support translations.
 
 The JSON files each contain a structure of nested JSON objects (denoted by `{}` curly braces). To use a translation in the code, we don't write the translated text into the code. Instead, we use a so-called translation key. The key might look something like `global.button.edit`. This key refers to the following entry in the JSON files:
-```
+```js
 // example de.json translation file
 {
   "global": {
