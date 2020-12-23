@@ -40,7 +40,14 @@ When in doubt how to use these components, try to search for other uses in the r
 #### Tests for Components in src/components/form/base/ (Prefixed with E)
 For these Components we write tests which have three purposes:
 1. They are a smoke test that we see when an update of vuetify changes a component we use. For that we make snapshot Test with a deep mount.
-So we technically test the vue component underneath, but that is on purpose.
+So we test the vue component underneath, but that is on purpose.
+Example for snapshot test: https://github.com/ecamp/ecamp3/blob/37805562f95a17c66643e29974e804ceb87d6eef/frontend/src/components/form/base/__tests__/ECheckbox.spec.js#L19
+2. We test the functionality we need.
+Example for functionality test: https://github.com/ecamp/ecamp3/blob/37805562f95a17c66643e29974e804ceb87d6eef/frontend/src/components/form/base/__tests__/ETextArea.spec.js#L63
+3. They are documentation for how to use the component. That's why we mount the component in a template. Now you can see how the component should be used in productive code, and don't have to convert from the naming as attribute (v-model) to the naming in the test (vModel). It's also easier to assert the state of the view model with this approach.
+https://github.com/ecamp/ecamp3/pull/701/commits/734c08af67eb9a16e9d675187f5c21e31550205b
+
+There is still a problem with this approach, but we tackle that with this Issue: https://github.com/ecamp/ecamp3/issues/716
 
 
 ### Getting data from the backend API
