@@ -37,6 +37,12 @@ In a lot of places in the application, the form input fields directly correspond
 
 When in doubt how to use these components, try to search for other uses in the rest of the application. In most of them, the props of Vuetify are available, and our additional props should be documented via comments in the code.
 
+#### Tests for Components in src/components/form/base/ (Prefixed with E)
+For these Components we write tests which have three purposes:
+1. They are a smoke test that we see when an update of vuetify changes a component we use. For that we make snapshot Test with a deep mount.
+So we technically test the vue component underneath, but that is on purpose.
+
+
 ### Getting data from the backend API
 Many times, it is necessary to read and write data from the backend API without a directly corresponding input field. The API is a HAL JSON API, which means that the different data entities are linked via URIs (see also the [API documentation](https://github.com/ecamp/ecamp3/wiki/5-api)). For example, a camp has links to the people involved in the camp (the so-called camp collaborations), to the activities in the camp and more. Each activity has a link to the camp it belongs to, as well as links to the content pieces of the activity, such as storyboards or safety concepts.
 
