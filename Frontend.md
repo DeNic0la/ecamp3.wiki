@@ -12,7 +12,7 @@ All frontend code lies inside the `frontend/` directory. This directory is a sta
   * `components/` contains reusable components and sub-pages as .vue files ([single file components](https://vuejs.org/v2/guide/single-file-components.html))
     * `form/` contains our API form components, which we use rather than plain Vuetify input components if possible
   * `locales/` contains frontend-specific translation JSON files (see the [separate documentation](https://github.com/ecamp/ecamp3/wiki/Localization-and-translations))
-  * `mixins/` and `src/plugins/` contain some reusable code and infrastructure
+  * `mixins/` and `plugins/` contain some reusable code and infrastructure
   * `scss/` contains some global CSS styles
   * `views/` contains standalone single file components that are used only in the router
   * `App.vue` is the main single file component which includes all other view code
