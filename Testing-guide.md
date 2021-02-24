@@ -2,7 +2,7 @@ It is very important to create automated tests for the code we write. This helps
 
 Generally, we should write a test every time we fix a bug, and every time we implement or change code which could conceivably break in the future. So, for a trivial getter and setter, we might not need a test. But as soon as the getter does more than just return a variable, it might be worth it to write a unit test for it.
 
-Since the different services of eCamp3 use different technologies and programming languages, each service has its own infrastructure for testing. That's why we have separate guides for writing backend tests (TODO), frontend tests (TODO) and end-to-end tests (TODO).
+Since the different services of eCamp3 use different technologies and programming languages, each service has its own infrastructure for testing. That's why we have separate guides for writing [backend tests](Backend-testing), frontend tests (TODO) and end-to-end tests (TODO).
 
 There are also different types of tests.
 
