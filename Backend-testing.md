@@ -28,7 +28,6 @@ class UserTest extends AbstractTestCase {
         $this->assertEquals(User::ROLE_GUEST, $user->getRole());
         $this->assertEquals('username', $user->getUsername());
         $this->assertEquals('test@eCamp3.ch', $user->getUntrustedMailAddress());
-
     }
 }
 ```
