@@ -10,3 +10,4 @@
   * Architecture
     * [Frontend](frontend)
     * [Backend](6-code-architecture-(backend))
+  * [Testing guide](Testing-guide)
