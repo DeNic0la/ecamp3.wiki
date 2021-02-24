@@ -24,6 +24,8 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 -->
 
 ## User & Groups
+> :warning: Careful: This section is outdated and will be updated soon...
+
 [Edit UML diagram](http://yuml.me/edit/42e2fc31)
 
 ![User and Groups](http://yuml.me/42e2fc31.png)
@@ -60,6 +62,8 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 -->
 
 ## Camp
+> :warning: Careful: This section is outdated and will be updated soon...
+
 [Edit UML diagram](http://yuml.me/edit/6339528a)
 
 ![Camp](http://yuml.me/6339528a.png)
@@ -87,11 +91,15 @@ When a new `Camp` is created, it consists of a minimum of 1 `Period`, multiple `
     [Activity]*->[ActivityCategory],
 -->
 ## Activities
+> :warning: Careful: This section is outdated and will be updated soon...
+
 [Edit UML diagram](http://yuml.me/edit/a58840bb)
 
 ![Activities](http://yuml.me/a58840bb.png)
 
 ### Master data (grey)
+> :warning: Careful: This section is outdated and will be updated soon...
+
 For `CampType` definition see above.
 
 | Entity | Description |
@@ -101,6 +109,8 @@ For `CampType` definition see above.
 | `ActivityTypeContentType` | Link table to specify which content types can be part of which activity types (not shown in diagram)  |
 
 ### Camp specific (colored)
+> :warning: Careful: This section is outdated and will be updated soon...
+
 For `Camp`, `ActivityCategory` and `Activity` definition see above. Note that `Activity` is connected to a specific `ActivityType` trough `ActivityCategory`. The set of selectable `ActivityTypes` for a `ActivityCategory` is specified trough the `CampType`.
 
 | Entity | Description |
