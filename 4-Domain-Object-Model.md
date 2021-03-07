@@ -26,9 +26,9 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 ## User & Groups
 > :warning: Careful: This section is outdated and will be updated soon...
 
-[Edit UML diagram](http://yuml.me/edit/42e2fc31)
+[Edit UML diagram](http://yuml.me/edit/4704d84c)
 
-![User and Groups](http://yuml.me/42e2fc31.png)
+![User and Groups](https://yuml.me/4704d84c.jpg)
 
 | Entity| Description |
 | ------------- | ------------- |
