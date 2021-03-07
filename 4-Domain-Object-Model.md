@@ -53,15 +53,15 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 ## Activities
 
-![Activities](http://yuml.me/ba66d7cc.png)
+![Activities](http://yuml.me/ce98ae0d.png)
 
-[Edit UML diagram](http://yuml.me/edit/ba66d7cc)
+[Edit UML diagram](http://yuml.me/edit/ce98ae0d)
 
 | Entity | Description |
 | ------------- | ------------- |
 | `Camp` | List of all camps |
 | `Category` | List of all categories |
 | `Activity` | List of all activities |
-| AbstractContentNodeOwner | Generalization class to ensure that both `Category` and `Activity` have the capability to own a `ContentNode` |
+| AbstractContentNodeOwner | Generalization class to ensure that both `Category` and `Activity` have the capability to own a `ContentNode`. It is a Root-`ContentNode` of a tree. |
 | `ContentNode` | Each `ContentNode` defines some content. The kind of content is defined by `ContentType`. `ContentNode` can have Child-`ContentNode`s. It is a tree-structure.
 | `ContentType` | Defines the kind of content. Each `ContentType` can have it's own sub-entities (e.g. StorboardSection, SingleText). |
