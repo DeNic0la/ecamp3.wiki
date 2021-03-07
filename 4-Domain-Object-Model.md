@@ -28,8 +28,8 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 | `Camp` | List of all camps (incl. courses). Camps are connected to users in multiple ways: Each camp has a creator (`User`); Each camp has an owner (`User` or `Group` trough `AbstractCampOwner`); Each camp can have multiple users collaborating trough `CampCollaboration` | 
 | `CampCollaboration` | Link table to allow collaboration of users in camps with different roles. |
 | `User` | List of all users |
-| `Group` <br/> _(Post MPV)_ | List of all groups (=einzelne Pfadiabteilungen oder andere lokale Vereine). The list is organized in a tree structure (parent/children associations), with a few nodes on the top (=Dachverbände wie PBS) |
-| `GroupMembership` <br/> _(Post MPV)_| Users can have different roles (e.g. member, manager) in groups trough the `GroupMembership` link table. |
+| `Group` <br/> _(Post MVP)_ | List of all groups (=einzelne Pfadiabteilungen oder andere lokale Vereine). The list is organized in a tree structure (parent/children associations), with a few nodes on the top (=Dachverbände wie PBS) |
+| `GroupMembership` <br/> _(Post MVP)_| Users can have different roles (e.g. member, manager) in groups trough the `GroupMembership` link table. |
 
 
 ## Camp
