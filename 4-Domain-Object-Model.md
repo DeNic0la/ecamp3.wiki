@@ -22,9 +22,6 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 ![User and Groups](https://yuml.me/3b23b588.jpg)
 
-- Gray: MVP eCamp 3.0
-- Orange: Post MVP eCamp 3.0
-
 | Entity| Description |
 | ------------- | ------------- |
 | `AbstractCampOwner` | Generalization class to ensure that both users and groups have the capability to own a camp. Only 1 party can own a camp at any given time. |
