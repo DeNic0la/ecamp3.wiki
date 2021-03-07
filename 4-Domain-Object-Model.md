@@ -18,21 +18,21 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 
 ## User & Groups
-> :warning: Careful: This section is outdated and will be updated soon...
-
 [Edit UML diagram](http://yuml.me/edit/3b23b588)
 
 ![User and Groups](https://yuml.me/3b23b588.jpg)
 
+- Gray: MVP eCamp 3.0
+- Orange: Post MVP eCamp 3.0
+
 | Entity| Description |
 | ------------- | ------------- |
-| `Group` | List of all groups (=einzelne Pfadiabteilungen oder andere lokale Vereine). The list is organized in a tree structure (parent/children associations), with a few nodes on the top (=Dachverbände wie PBS) |
-| `GroupMembership`| Users can have different roles (e.g. member, manager) in groups trough the `GroupMembership` link table. |
-| `Organization` |  List of all major participating associations (=Dachverbände) |
-| `Camp` | List of all camps (incl. courses). Camps are connected to users in multiple ways: Each camp has a creator (`User`); Each camp has an owner (`User` or `Group` trough `AbstractCampOwner`); Each camp can have multiple users collaborating trough `CampCollaboration` | 
 | `AbstractCampOwner` | Generalization class to ensure that both users and groups have the capability to own a camp. Only 1 party can own a camp at any given time. |
+| `Camp` | List of all camps (incl. courses). Camps are connected to users in multiple ways: Each camp has a creator (`User`); Each camp has an owner (`User` or `Group` trough `AbstractCampOwner`); Each camp can have multiple users collaborating trough `CampCollaboration` | 
 | `CampCollaboration` | Link table to allow collaboration of users in camps with different roles. |
-| `CampType` | Registry for available/selectable camp types. Each camp type belongs exclusively to 1 organization and can control the behavior as well as look & feel of the camp. _Examples: Pfadilager mit J+S, Pfadilager ohne J+S, Aufbaukurs Wolfstufe, etc.  | 
+| `User` | List of all users |
+| `Group` <br/> (Post MPV) | List of all groups (=einzelne Pfadiabteilungen oder andere lokale Vereine). The list is organized in a tree structure (parent/children associations), with a few nodes on the top (=Dachverbände wie PBS) |
+| `GroupMembership` <br/> (Post MPV)| Users can have different roles (e.g. member, manager) in groups trough the `GroupMembership` link table. |
 
 
 ## Camp
