@@ -33,7 +33,6 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 
 ## Camp
-> :warning: Careful: This section is outdated and will be updated soon...
 
 [Edit UML diagram](http://yuml.me/edit/6e9fc6c7)
 
@@ -41,13 +40,13 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 | Entity| Description |
 | ------------- | ------------- |
+| `Camp` | List of all camps |
 | `Period` | A camp can consist of different periods (=Teillager). These periods may currently not overlap, so they must be distinct (z.B. Vorlager und Hauptlager). Most camps will have 1 single period.  |
 | `Day`| Uses to store information connected to a single Day (e.g. Tageschef ) |
 | `Activity` | Starting point for all content connected with a single activity (=Lager-/Kursblock). Note that the timing of an activity is not included in this entity but in ScheduleEntry. |
 | `ScheduleEntry` | Responsible for the timing of activities. This allows the same activity to occur multiple times within the same camp without the need to hardcopy the content.   |
-| `ActivityCategory` | Categorization of activities incl. color coding and adjustment of behavior and look&feel of the activity. _Examples: Essen, Lagersport, Leitersitzung, etc._ |
+| `Category` | Categorization of activities incl. color coding and adjustment of behavior and look&feel of the activity. _Examples: Essen, Lagersport, Leitersitzung, etc._ |
 
-When a new `Camp` is created, it consists of a minimum of 1 `Period`, multiple `Days` (based on the duration of the `Period`) and a set of standard `ActivityCategories` (based on the selection of `CampType`). 
 
 
 ## Activities
