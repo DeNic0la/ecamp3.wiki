@@ -53,9 +53,9 @@ When a new `Camp` is created, it consists of a minimum of 1 `Period`, multiple `
 ## Activities
 > :warning: Careful: This section is outdated and will be updated soon...
 
-[Edit UML diagram](http://yuml.me/edit/8c0be6f0)
+[Edit UML diagram](http://yuml.me/edit/ba66d7cc)
 
-![Activities](http://yuml.me/8c0be6f0.png)
+![Activities](http://yuml.me/ba66d7cc.png)
 
 ### Master data (grey)
 > :warning: Careful: This section is outdated and will be updated soon...
