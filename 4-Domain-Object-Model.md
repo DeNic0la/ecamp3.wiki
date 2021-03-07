@@ -5,9 +5,10 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 - https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-aggregation-vs-composition/
 
 ##  User (Auth)
-[Edit UML diagram](http://yuml.me/edit/291ab6e3)
 
 ![User Auth](http://yuml.me/291ab6e3.png)
+
+[Edit UML diagram](http://yuml.me/edit/291ab6e3)
 
 | Entity| Description |
 | ------------- | ------------- |
@@ -18,9 +19,10 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 
 ## User & Groups
-[Edit UML diagram](http://yuml.me/edit/3b23b588)
 
 ![User and Groups](https://yuml.me/3b23b588.jpg)
+
+[Edit UML diagram](http://yuml.me/edit/3b23b588)
 
 | Entity| Description |
 | ------------- | ------------- |
@@ -34,9 +36,9 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 ## Camp
 
-[Edit UML diagram](http://yuml.me/edit/6e9fc6c7)
-
 ![Camp](http://yuml.me/6e9fc6c7.png)
+
+[Edit UML diagram](http://yuml.me/edit/6e9fc6c7)
 
 | Entity| Description |
 | ------------- | ------------- |
@@ -50,31 +52,16 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 
 ## Activities
-> :warning: Careful: This section is outdated and will be updated soon...
-
-[Edit UML diagram](http://yuml.me/edit/ba66d7cc)
 
 ![Activities](http://yuml.me/ba66d7cc.png)
 
-### Master data (grey)
-> :warning: Careful: This section is outdated and will be updated soon...
-
-For `CampType` definition see above.
+[Edit UML diagram](http://yuml.me/edit/ba66d7cc)
 
 | Entity | Description |
 | ------------- | ------------- |
-| `ActivityType` | Master registry for different types of activities. This is the starting point for the definition of behavior as well as look & feel of an activity including the definition of what types of content (=ContentType) can be part of the activity. The association to `CampType` specified, which `ActivityTypes` are allowed in a given `Camp`. _Examples: Lagersportblock J+S, Ausbildungsblock PBS, Block ohne Detailinhalt, etc._   |
-| `ContentType`| Master registry for all content types for activities. _Examples: Storyboard (specialized content), Text field (a general content type that can be used multiple times within the same activity)._  |
-| `ActivityTypeContentType` | Link table to specify which content types can be part of which activity types (not shown in diagram)  |
-
-### Camp specific (colored)
-> :warning: Careful: This section is outdated and will be updated soon...
-
-For `Camp`, `ActivityCategory` and `Activity` definition see above. Note that `Activity` is connected to a specific `ActivityType` trough `ActivityCategory`. The set of selectable `ActivityTypes` for a `ActivityCategory` is specified trough the `CampType`.
-
-| Entity | Description |
-| ------------- | ------------- |
-| `ActivityContent` | List of actual `ContentType` instances within the current `Activity`. For every instance of `ContentType`, multiple instances of `ActivityContent` can exist if the configuration allows so. Example: An activity can have multiple actual hiking plans (=Marschzeitberechnungen) which translates to multiple instances of `ActivityContent` but only 1 single entry in `ContentType`. |
-| `ContentType.Storyboard`, `ContentType.Textarea` | Actual content. Depending on the complexity of the content type, this can consist of 1 or multiple tables. The structure is encapsulated and only known to the content type strategy. The only commonality is a link to the corresponding `ActivityContent` entity. |
-
-When a new `Activity` is created, it consists of min. 1 `ScheduleEntry` (date/time and link to `Period`) and a set of default `ActivityContents` based on the selected `ActivityType`.
+| `Camp` | List of all camps |
+| `Category` | List of all categories |
+| `Activity` | List of all activities |
+| AbstractContentNodeOwner | Generalization class to ensure that both `Category` and `Activity` have the capability to own a `ContentNode` |
+| `ContentNode` | Each `ContentNode` defines some content. The kind of content is defined by `ContentType`. `ContentNode` can have Child-`ContentNode`s. It is a tree-structure.
+| `ContentType` | Defines the kind of content. Each `ContentType` can have it's own sub-entities (e.g. StorboardSection, SingleText). |
