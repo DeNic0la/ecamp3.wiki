@@ -20,9 +20,9 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 ## User & Groups
 > :warning: Careful: This section is outdated and will be updated soon...
 
-[Edit UML diagram](http://yuml.me/edit/4704d84c)
+[Edit UML diagram](http://yuml.me/edit/3b23b588)
 
-![User and Groups](https://yuml.me/4704d84c.jpg)
+![User and Groups](https://yuml.me/3b23b588.jpg)
 
 | Entity| Description |
 | ------------- | ------------- |
@@ -52,18 +52,7 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 
 When a new `Camp` is created, it consists of a minimum of 1 `Period`, multiple `Days` (based on the duration of the `Period`) and a set of standard `ActivityCategories` (based on the selection of `CampType`). 
 
-<!-- yUML code
-    [Camp{bg:green}]* - >[CampType],
-    [Camp]++ - *[Period],
-    [Camp]++ - *[ActivityCategory],
-    [Camp]++  - *[Activity],
-    [Period]++ - 1..*[Day]
 
-    [Period]<> - *[ScheduleEntry],
-    [Activity]++ - *[ScheduleEntry],
-
-    [Activity]*->[ActivityCategory],
--->
 ## Activities
 > :warning: Careful: This section is outdated and will be updated soon...
 
@@ -93,21 +82,3 @@ For `Camp`, `ActivityCategory` and `Activity` definition see above. Note that `A
 | `ContentType.Storyboard`, `ContentType.Textarea` | Actual content. Depending on the complexity of the content type, this can consist of 1 or multiple tables. The structure is encapsulated and only known to the content type strategy. The only commonality is a link to the corresponding `ActivityContent` entity. |
 
 When a new `Activity` is created, it consists of min. 1 `ScheduleEntry` (date/time and link to `Period`) and a set of default `ActivityContents` based on the selected `ActivityType`.
-
-<!-- yUML code
-[CampType] *- *[ActivityType]
-[ActivityType]*-*[ContentType]
-
-[CampType] <-*[Camp{bg:orange}]
-[Camp]++ - *[ActivityCategory{bg:orange}]
-[ActivityCategory{bg:orange}]<-*[Activity{bg:green}]
-[Camp]++  - *[Activity{bg:green}]
-
-[ActivityType]<-*[ActivityCategory]
-
-[Activity]++ - *[ActivityContent{bg:orange}]
-[ContentType]<-*[ActivityContent]
-
-[ActivityContent]^[ContentType.Storyboard{bg:orange}]
-[ActivityContent]^[ContentType.SingleText{bg:orange}]
--->
