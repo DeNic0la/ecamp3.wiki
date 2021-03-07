@@ -64,9 +64,9 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 ## Camp
 > :warning: Careful: This section is outdated and will be updated soon...
 
-[Edit UML diagram](http://yuml.me/edit/6339528a)
+[Edit UML diagram](http://yuml.me/edit/0238be7f)
 
-![Camp](http://yuml.me/6339528a.png)
+![Camp](http://yuml.me/0238be7f.png)
 
 | Entity| Description |
 | ------------- | ------------- |
