@@ -16,12 +16,6 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 | `Login` | Stores users' login credentials (e.g. password - yes, hashed and salted) |
 | `UserIdentity` | Used to register any 3rd party authentication providers (e.g. Google, Facebook, etc.) |
 
-<!-- yUML code
-    [User{bg:green}]++ - * [UserIdentity],
-    [User]++ - 0..1 [Login]
-    [User]++trustedMailAddress - 0..1 > [MailAddress],
-    [User]++untrustedMailAddress - 0..1 >[MailAddress],
--->
 
 ## User & Groups
 > :warning: Careful: This section is outdated and will be updated soon...
@@ -40,33 +34,13 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 | `CampCollaboration` | Link table to allow collaboration of users in camps with different roles. |
 | `CampType` | Registry for available/selectable camp types. Each camp type belongs exclusively to 1 organization and can control the behavior as well as look & feel of the camp. _Examples: Pfadilager mit J+S, Pfadilager ohne J+S, Aufbaukurs Wolfstufe, etc.  | 
 
-<!-- yUML code
-    [Camp]createdCamps *-creator [User],
-
-    [Camp] *ownedCamps - owner<> [AbstractCampOwner],
-    [AbstractCampOwner]^[User],
-    [AbstractCampOwner]^[Group],
-
-    [Camp{bg:green}]++ - *[CampCollaboration],
-    [CampCollaboration] *- ++[User{bg:green}],
-
-    [Organization]< - *[Group{bg:green}],
-    [Organization]++ - *[CampType],
-
-    [Camp]* - >[CampType],
-
-    [Group]++parent - children *[Group],
-
-    [Group]++ - *[GroupMembership],
-    [User]++ - *[GroupMembership]
--->
 
 ## Camp
 > :warning: Careful: This section is outdated and will be updated soon...
 
-[Edit UML diagram](http://yuml.me/edit/0238be7f)
+[Edit UML diagram](http://yuml.me/edit/6e9fc6c7)
 
-![Camp](http://yuml.me/0238be7f.png)
+![Camp](http://yuml.me/6e9fc6c7.png)
 
 | Entity| Description |
 | ------------- | ------------- |
