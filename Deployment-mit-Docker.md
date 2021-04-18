@@ -1,4 +1,4 @@
-Hier wird erklärt, wie eCamp auf einem Webserver deployt werden kann, auf dem Docker installiert ist. Eine solche Instanz läuft auf DigitalOcean unter https://dev.ecamp3.ch.
+Hier wird erklärt, wie eCamp auf einem Webserver deployt werden kann, auf dem Docker installiert ist. Eine solche Instanz läuft auf DigitalOcean unter https://dev.ecamp3.ch (für Infrastruktur-Details siehe [hier](Digitalocean)).
 
 Wenn du eCamp einfach nur nutzen willst, dann empfehlen wir dir dringend die bereits installierte Version auf [https://ecamp.pfadiluzern.ch](https://ecamp.pfadiluzern.ch) zu verwenden.
 Wenn du an eCamp mitentwickeln willst, kannst du der Anleitung für die lokale Installation auf deinem Computer folgen ([mit Docker auf Linux](https://github.com/ecamp/ecamp3/wiki/Installation-auf-Linux-mit-Docker) / [mit Docker auf Windows + WSL 2](https://github.com/ecamp/ecamp3/wiki/Getting-started-on-Windows)).
