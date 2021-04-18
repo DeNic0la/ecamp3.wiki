@@ -1,5 +1,3 @@
-# Installation mit Docker
-
 Hier zeigen wir dir, wie du eCamp auf deinem Computer am einfachsten installieren kannst.
 Eine lokale Installation ist primär für das Entwicklen sinnvoll.
 
