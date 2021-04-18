@@ -3,6 +3,7 @@
 * [Installation](2-installation)
   * [Docker on Ubuntu](Installation-auf-Linux-mit-Docker)
   * [Docker on Windows + WSL 2](Getting-started-on-Windows)
+  * [Deployment using Docker](Deployment-mit-Docker)
 * Docs
   * [Domain Object Model](4-domain-object-model)
   * [API](5-api)
