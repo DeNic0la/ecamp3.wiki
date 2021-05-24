@@ -48,14 +48,14 @@ _**Why?** By default, the Ubuntu terminal starts with the Windows filesystem mou
 
 3. **Download source code**  
 ```console
-$ git clone https://github.com/ecamp/ecamp3.git
-$ cd ecamp3
+git clone https://github.com/ecamp/ecamp3.git
+cd ecamp3
 ```
 In case git is not preinstalled, run `sudo apt-get update && sudo apt-get install git`
 
 ## Run docker for the first time
 The simplest way to jump-start all containers is by running docker compose:
-```bash
+```console
 docker-compose up
 ```
 Docker compose will build & start all necessary containers, download & install dependencies and setup & seed the database. This routine can take a while when you start it for the first time. Grab a coffee ☕ and wait for the terminal to calm down!
@@ -91,9 +91,9 @@ You can use any editor to change the source-code. However, for serious developme
 1. Download and install VS Code from https://code.visualstudio.com/download
 
 2. Run VS Code directly from Ubuntu:
-```
-$ cd backend
-$ code .
+```console
+cd backend
+code .
 ```
 This will fire up VS Code on Windows but remotely connected to your code directory on Ubuntu. Check the green WSL status box in the bottom-left corner. For mote details see https://code.visualstudio.com/docs/remote/wsl.
 
@@ -120,10 +120,10 @@ However, it's much more convenient to let the IDE do the work automatically. You
 ### PHP Linting
 * Install PHP CS Fixer runtime with any method described on https://github.com/FriendsOfPHP/PHP-CS-Fixer  
 e.g. with curl
-```
-$ curl -L https://cs.symfony.com/download/php-cs-fixer-v2.phar -o php-cs-fixer
-$ sudo chmod a+x php-cs-fixer
-$ sudo mv php-cs-fixer /usr/local/bin/php-cs-fixer
+```console
+curl -L https://cs.symfony.com/download/php-cs-fixer-v2.phar -o php-cs-fixer
+sudo chmod a+x php-cs-fixer
+sudo mv php-cs-fixer /usr/local/bin/php-cs-fixer
 ```
 * Install [PHP CS Fixer extension](https://marketplace.visualstudio.com/items?itemName=junstyle.php-cs-fixer)
 
@@ -133,9 +133,9 @@ $ sudo mv php-cs-fixer /usr/local/bin/php-cs-fixer
 * Enable ESLint extension as formatter `Extensions`->`ESLint`->`Format: Enable`
 
 In order for eslint to work proplery, you need to open VS Code from the frontend folder as the current workspace. Otherwise necessary eslint packages are not found and loaded properly.
-```
-$ cd frontend
-$ code .
+```console
+cd frontend
+code .
 ```
 
 The extension needs ESLint to be available on Ubuntu. Normally, VS Code should automatically detect that this dependency is already installed in `frontend/node_modules/eslint`. Simply press "Allow Everywhere" to confirm.
@@ -145,7 +145,7 @@ The extension needs ESLint to be available on Ubuntu. Normally, VS Code should a
 
 ### Complete settings.json
 By now, your VS Code User settings (settings.json) should contain the following:
-```
+```json
 {
     "editor.formatOnSave": true,
     "php.suggest.basic": false,
@@ -168,7 +168,7 @@ Coming soon...
 
 ## Debugging Frontend
 
-```yaml
+```json
 {
     "configurations": [
         {
