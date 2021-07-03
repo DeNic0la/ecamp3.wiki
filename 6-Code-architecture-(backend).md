@@ -1,31 +1,45 @@
-![Application Architecture](images/application-architecture.png)
+The API backend of eCamp v3 is based on [API platform](https://api-platform.com/), which is the API solution of the [Symfony](https://symfony.com/) PHP framework.
 
-# eCampLib
-Base classes and helper classes which are not specific to eCamp. All this code could in theory be outsourced to independent packages. No business logic here.
+At its core, Symfony is an MVC framework. However, API platform builds on that and solves most repetitive coding tasks for us. We don't have to (and indeed [shouldn't](https://api-platform.com/docs/core/controllers/)) write any custom controllers or actions. Instead, we simply create our entity classes (anything that is saved into the database, such as Users, Camps, Activities, etc.) and configure how these entities behave in the API via annotations / PHP 8 attributes. From there, API platform automatically generates the API and the Swagger API documentation.
 
-# eCampCore
-Main container for eCamp business logic. 
+For further customization, API platform allows us to change it's behaviour in [various places](https://api-platform.com/docs/core/extending/). Here is a rough visualization of the pipeline that requests in API platform run through. All colored steps can be customized, but are already implemented in their basic form.
+![API platform rough pipeline overview](https://user-images.githubusercontent.com/7566995/119509969-68139500-bd71-11eb-8657-dad64088c277.png)
 
-| Folder| Description |
-| ------------- | ------------- |
-| `module/eCampCore/src/Entity` | Contains Doctrine entities. Definition of database data and relations with entities. |
-| `module/eCampCore/src/EntityService` | Service layer for each entity implementing REST pattern. This is the place for the main business logic on how to interact with entities. |
-| `module/eCampCore/src/Hydrator`| Hydrators for a single entity to extract/hydrate entities from/to objects ❗️ _Unsere Hydrators haben eine Dependency zu `HAL\Link`. Nicht so schön, weil ja HAL sehr API spezifisch ist und nicht unbedingt Core._ |
-| `module/eCampCore/src/EntityFilter`| Query filters applied to all queries from Entites |
-| `module/eCampCore/src/Service` | Other non-restful services |
+**Green**: Security Rules (ACL). Are declared as PHP 8 attributes on the entity classes:
+```php
+#[ApiResource(
+    collectionOperations: [
+        'get' => ['security' => 'is_fully_authenticated()'],
+        'post' => [
+            'security' => 'true', // allow unauthenticated clients to create (register) users
+        ],
+    ],
+    itemOperations: [
+        'get' => ['security' => 'is_granted("ROLE_ADMIN") or object == user'],
+        'patch' => ['security' => 'is_granted("ROLE_ADMIN") or object == user'],
+        'delete' => ['security' => 'is_granted("ROLE_ADMIN") and !object.ownsCamps()'],
+    ]
+)]
+class User extends BaseEntity { // ...
+```
 
-# eCampApi
-Expose the business logic from eCampCore via REST API. Based on Apigility.
-Similar top layers could be implemented for CLI, direct web access, etc. if needed.
+**Blue**: Normalizers and denormalizers. Convert between entities and payload PHP arrays. The PHP arrays are still independent of the actual Format that the API returns (HAL JSON, JSON+LD, GraphQL, ...). The conversion from and to these final formats are done by separate, format-specific decoders and encoders, which are not shown on the diagram because most of the time, this does not need to be customized.
 
-| Folder| Description |
-| ------------- | ------------- |
-| `module/ecampApi/src/eCampApi/V1/Rest` | Bucket for REST Resources and Collections. Not much code here. The main configuration is in `module/eCampApi/config/module.config.php`   |
-| `module/ecampApi/src/eCampApi/V1/Rpc` | Controllers for non-REST interface (landing page and authentication) |
+**Yellow**: InputFilters and validations. Input filters help us to e.g. remove whitespace from the beginning and end of fields, while validations allow us to check that a payload sent to the API makes sense from a business logic perspective. These are declared as PHP 8 attributes directly on the entities' properties. Validation rules are also automatically displayed in the swagger API docs.
+```php
+    /**
+     * Unique email of the user.
+     *
+     * @ORM\Column(type="string", length=64, nullable=false, unique=true)
+     */
+    #[InputFilter\Trim]
+    #[Assert\NotBlank]
+    #[Assert\Email]
+    #[ApiProperty(example: 'bi-pi@example.com')]
+    private ?string $email = null;
+```
 
-# How to update the diagram
-[Click here](https://www.draw.io/?title=application-architecture.png&url=https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fecamp%2Fecamp3%2Fimages%2Fapplication-architecture.png%3Ft%3D0) to edit this image in a browser. Use the [Chrome App](https://chrome.google.com/webstore/detail/drawio-desktop/pebppomjfocnoigkeepgbmcifnnlndla) for native PNG+XML support.
-At the moment, push to Github wikis is not supported directly from draw.io (only to regular Github repositories). You have to upload any changes manually to the Git repository. When exporting from draw.io, ensure that XML is included in PNG (File->Export as->PNG...->Include a copy of my diagram) to ensure that the next can edit the diagram.
+**Purple**: DataPersisters and DataProviders. These are responsible for storing and loading data into and from the database, or any other place such as a message queue or an external API. They are also useful places to put business logic that runs after validation, such as creating a material list for a new camp collaborator.
 
-
-
+### More information
+For more information, see the [documentation](https://api-platform.com/docs/distribution/) as well as the excellent [SymfonyCasts](https://symfonycasts.com/tracks/symfony#api-development) about API platform. While not all SymfonyCasts videos are free to watch, the transcripts are all free to read. They are also sometimes a little outdated because API platform has been developed further, but most of the time there are hints in the transcript if that is the case. Also, we try to link to relevant documentation in the commit messages when we introduce new concepts.
