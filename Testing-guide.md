@@ -3,16 +3,16 @@ It is very important to create automated tests for the code we write. This helps
 ## Running tests
 
 The tests are run automatically on every pull request and on every branch that we work on. You can also run them locally on your computer, once you have the [application up and running](https://github.com/ecamp/ecamp3#want-to-help):
-* Backend: `docker-compose exec backend composer test`
+* API: `docker-compose exec php composer test`
 * Frontend: `docker-compose exec frontend npm run test:unit`
 * Print service: `docker-compose exec print npm run test`
-* End-to-end tests: `docker run -v ${PWD}/frontend:/e2e -w /e2e --network host -e CYPRESS_BASE_URL=http://localhost:3000 cypress/included:6.8.0`
+* End-to-end tests: `docker run -v ${PWD}/frontend:/e2e -w /e2e --network host -e CYPRESS_BASE_URL=http://localhost:3000 cypress/included:7.7`
 
 ## Writing tests
 
 Generally, we should write a test every time we fix a bug, and every time we implement or change code which could conceivably break in the future. So, for a trivial getter and setter, we might not need a test. But as soon as the getter does more than just return a variable, it might be worth it to write a unit test for it.
 
-Since the different services of eCamp3 use different technologies and programming languages, each service has its own infrastructure for testing. That's why we have separate guides for writing [backend tests](Backend-testing), frontend tests (TODO) and end-to-end tests (TODO).
+Since the different services of eCamp3 use different technologies and programming languages, each service has its own infrastructure for testing. That's why we have separate guides for writing API tests (TODO) frontend tests (TODO) and end-to-end tests (TODO).
 
 There are also different types of tests.
 
