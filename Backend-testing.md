@@ -1,3 +1,5 @@
+**TODO this is obsoleted by the move to API Platform and needs to be rewritten**
+
 In the backend, there are 3 basic types of tests:
 
 - Unit tests without database
