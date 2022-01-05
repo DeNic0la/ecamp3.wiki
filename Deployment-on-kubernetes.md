@@ -93,18 +93,18 @@ docker push ecamp/ecamp3-print:$(git rev-parse HEAD)
 And then run the `helm upgrade` command again.
 
 **Restart a deployment**
-```
+```bash
 kubectl rollout restart deployment ecamp3-dev-frontend
 ```
 
 **Completely delete a helm release**
-```
+```bash
 helm delete ecamp3-pr1234
 ```
 
 ### Development
 We have a GitHub Action that deploys our environments for us. But if we ever need to manually deploy, this is (more or less) the command we use:
-```
+```bash
 helm upgrade --install \
   --set imageTag=$(git rev-parse HEAD) \
   --set sharedCookieDomain=.ecamp3.ch \
