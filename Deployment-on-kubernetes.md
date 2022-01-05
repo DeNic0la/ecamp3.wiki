@@ -94,12 +94,12 @@ And then run the `helm upgrade` command again.
 
 **Restart a deployment**
 ```
-kubectl rollout restart deployment ecamp3dev-api
+kubectl rollout restart deployment ecamp3-dev-frontend
 ```
 
 **Completely delete a helm release**
 ```
-helm delete ecamp3dev
+helm delete ecamp3-pr1234
 ```
 
 ### Development
