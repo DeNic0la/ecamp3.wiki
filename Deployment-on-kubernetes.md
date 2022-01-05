@@ -2,6 +2,7 @@ This guide describes how eCamp v3 can be deployed on a Kubernetes cluster using 
 
 ### Requirements
 Some kubernetes cluster running kubernetes >= 1.19-0
+
 Locally: an up-to-date version of [kubectl](https://kubernetes.io/docs/tasks/tools/), [helm 3](https://helm.sh/docs/intro/install/) and Git
 
 ### Getting the cluster
@@ -11,6 +12,8 @@ For our instance https://dev.ecamp3.ch and the feature branch deployments, we cr
 Whereever you are hosting your kubernetes cluster, there should be some information on how to connect to it. On digitalocean, we can download the "config file" and place it in `~/.kube/config`. Or if that file already exists and is in use, one can also save it in e.g. `~/.kube/ecamp3.yaml` and execute `export KUBECONFIG=~/.kube/ecamp3.yaml` once in the terminal before using kubectl or helm.
 
 You can test whether the connection to the cluster works using `kubectl cluster-info` or `kubectl get nodes`.
+
+Probably, your hosting provider will give you access to a kubernetes dashboard. This is a graphical user interface for monitoring and managing the state of everything that is deployed on your cluster. The same information can be retrieved on the command line, using the `kubectl` tool. E.g. the pods in the default namespace can be listed using `kubectl get pods`. You can also use the `helm` tool to view information on all helm-managed releases, e.g. `helm list` shows all releases (in the default namespace).
 
 ### SSL
 We use Cloudflare for SSL termination, but you can [set up cert-manager](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nginx-ingress-with-cert-manager-on-digitalocean-kubernetes) to use a let's encrypt certificate.
@@ -31,15 +34,17 @@ helm upgrade --install \
 ```
 
 ### Generating a JWT signing key pair
+Run the following commands to generate a public/private key pair for signing JWT tokens. For optimal compatibility, these commands can also be run inside the php container: `docker-compose run --entrypoint sh -v ${PWD}/:/app php`
 ```bash
 read -p 'Enter a passphrase that should be used for the key pair:' jwt_passphrase
+echo "$jwt_passphrase" > jwt-passphrase.txt
 echo "$jwt_passphrase" | openssl genpkey -out private.pem -pass stdin -aes256 -algorithm rsa -pkeyopt rsa_keygen_bits:4096
 echo "$jwt_passphrase" | openssl pkey -in private.pem -passin stdin -out public.pem -pubout
 ```
-The key pair is now stored in the files `public.pem` and `private.pem`. You will need these two values and the passphrase for the deployment, as described below.
+The key pair is now stored in the files `public.pem` and `private.pem`, and the passphrase in `jwt-passphrase.txt`. You will need these three values in these files for the deployment, as described below.
 
 ### Deploying ecamp3 to the cluster
-eCamp3 comes with a helm chart, which can be thought of like a package that is installed using `apt` or `npm` or `composer`. The helm chart is based on the [one coming with API platform](https://github.com/api-platform/api-platform/tree/main/helm/api-platform), but was extended to include all the services that ecamp3 consists of.
+eCamp3 comes with a helm chart, which can be thought of like a package that is installed using `apt` or `npm` or `composer`, but for installing software on a kubernetes cluster. The helm chart is based on the [one coming with API platform](https://github.com/api-platform/api-platform/tree/main/helm/api-platform), but was extended to include all the services that ecamp3 consists of.
 
 First, you will have to get the chart to your computer. Since at this time we don't publish the chart to any helm repository, you will have to clone the GitHub repository which includes the chart, and go to the chart:
 ```bash
@@ -52,21 +57,21 @@ From there, perform the following steps to deploy ecamp3 on your cluster. The sa
 ```bash
 helm dependency update .
 helm upgrade --install \
-  --set imageTag=$(git rev-parse HEAD) \
+  --set imageTag=latest \
   --set sharedCookieDomain=.mydomain.com \
   --set api.domain=api-ecamp3.mydomain.com \
   --set frontend.domain=ecamp3.mydomain.com \
   --set print.domain=print-ecamp3.mydomain.com \
   --set mail.domain=mail-ecamp3.mydomain.com \
-  --set-file php.jwt.publicKey=<filename containing the public key for signing JWT tokens> \
-  --set-file php.jwt.privateKey=<filename containing the private key for signing JWT tokens> \
-  --set-file php.jwt.passphrase=<filename containing the passphrase for these keys> \
+  --set-file php.jwt.publicKey=public.pem \
+  --set-file php.jwt.privateKey=private.pem \
+  --set-file php.jwt.passphrase=jwt-passphrase.txt \
   --set deploymentTime=$(date -u +%s) \
   --set deployedVersion=$(git rev-parse --short HEAD) \
   ecamp3 .
 ```
 
-To re-deploy the same instance with just some adaptations to some `--set` values, you can also run e.g. `helm upgrade --reuse-values --set imageTag=latest ecamp3 .`
+To re-deploy the same instance with just some adaptations to some `--set` values, you can also run e.g. `helm upgrade --reuse-values --set deployedVersion=1.2.1 ecamp3 .`
 
 To deploy another copy of eCamp3, just change the deployment name (`ecamp3` on the last line).
 
@@ -103,10 +108,10 @@ We have a GitHub Action that deploys our environments for us. But if we ever nee
 helm upgrade --install \
   --set imageTag=$(git rev-parse HEAD) \
   --set sharedCookieDomain=.ecamp3.ch \
-  --set api.domain=api-dev.ecamp3.ch \
-  --set frontend.domain=dev.ecamp3.ch \
-  --set print.domain=print-dev.ecamp3.ch \
-  --set mail.domain=mail-dev.ecamp3.ch \
+  --set api.domain=api-custom.ecamp3.ch \
+  --set frontend.domain=custom.ecamp3.ch \
+  --set print.domain=print-custom.ecamp3.ch \
+  --set mail.domain=mail-custom.ecamp3.ch \
   --set postgresql.enabled=false \
   --set-file postgresql.url=postgres-url \
   --set-file postgresql.adminUrl=postgres-admin-url \
@@ -117,6 +122,6 @@ helm upgrade --install \
   --set-file print.sentryDsn=print-sentry-dsn \
   --set deploymentTime=$(date -u +%s) \
   --set deployedVersion=$(git rev-parse --short HEAD) \
-  ecamp3-dev .
+  ecamp3-mycustomrelease .
 ```
 (Secret values aren't included here, but instead are placed in files like jwt-passphrase etc. and read using --set-file for this example.)
