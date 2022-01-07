@@ -21,6 +21,11 @@ We use Cloudflare for SSL termination, but you can [set up cert-manager](https:/
 ### Ingress
 In order to expose container ports on the internet, we need a so-called ingress controller in our cluster. The ingress controller will constantly monitor the containers (and their ingress definitions) in the cluster, and act as a reverse proxy to distribute network requests to the correct containers. For our purposes, an nginx ingress controller works fine. If you haven't set one up in the previous section follow the [documentation](https://kubernetes.github.io/ingress-nginx/). We used a one-click deployment from digitalocean to set this up for us.
 
+Note: To upgrade the ingress-nginx installed in the cluster, either remove it and re-install it, or use the following command:
+```
+kubectl set image deployment/ingress-nginx-controller -n ingress-nginx controller=k8s.gcr.io/ingress-nginx/controller:v1.0.5@sha256:55a1fcda5b7657c372515fe402c3e39ad93aa59f6e4378e82acd99912fe6028d
+```
+
 ### DNS
 You can either set up the DNS records for your deployment manually, or you can install external-dns in the cluster, which has the ability to talk to many DNS providers via their APIs and automatically set up the necessary DNS records for the ingresses defined in the cluster. E.g. we use Cloudflare for DNS, so we installed external-dns as follows:
 ```bash
