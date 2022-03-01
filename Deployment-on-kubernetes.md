@@ -83,7 +83,7 @@ To deploy another copy of eCamp3, just change the deployment name (`ecamp3` on t
 There are lots of other configuration values you can change. For a full list, refer to [values.yaml](https://github.com/ecamp/ecamp3/tree/devel/.helm/ecamp3/values.yaml).
 
 ### Common errors and tasks
-**ImagePullBackoff**
+#### ImagePullBackoff
 The image tag you selected with `--set imageTag` is not available on Docker Hub. To manually build and push the docker images:
 ```bash
 docker build --target api_platform_php -t ecamp/ecamp3-api:$(git rev-parse HEAD) ../../api
@@ -97,15 +97,44 @@ docker push ecamp/ecamp3-print:$(git rev-parse HEAD)
 ```
 And then run the `helm upgrade` command again.
 
-**Restart a deployment**
+#### Restart a deployment
 ```bash
 kubectl rollout restart deployment ecamp3-dev-frontend
 ```
 
-**Completely delete a helm release**
+#### Completely delete a helm release
 ```bash
 helm delete ecamp3-pr1234
 ```
+
+#### Locally reproduce an error which only happens on the deployment
+First, locally build the container in which the problem happens. E.g. for frontend:
+```bash
+docker build -t ecamp/ecamp3-frontend:dev -f .docker-hub/frontend/Dockerfile .
+```
+> :bulb: See the various "build and push" jobs in the [continuous deployment workflow](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/continuous-deployment.yml) to find the exact parameters for other containers.
+
+Then, modify `docker-compose.yml` to use your built image instead of the normal one in use during development:
+```bash
+services:
+  frontend:
+    image: ecamp/ecamp3-frontend:dev
+    container_name: 'ecamp3-frontend'
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./frontend/public/environment.js:/app/environment.js
+```
+> :bulb: Make sure to remove the `user:` line, because on the deployment, currently all containers run as root.
+
+Finally, run the project normally using `docker-compose up`.
+
+After adjusting code, you need to rebuild the container image using the `docker build` command from above again, and then replace the running container with a new one:
+```bash
+docker-compose stop frontend && docker-compose up -d --no-deps frontend
+```
+
+This will take some time and manual effort on every code change, which is the reason we normally use a completely separate development setup with hot reloading.
 
 ### Development
 We have a GitHub Action that deploys our environments for us. But if we ever need to manually deploy, this is (more or less) the command we use:
