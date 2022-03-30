@@ -14,7 +14,7 @@ This guide will not go into the details of the application architecture. Check t
 
 # Setting up Docker environment
 
-_**Why Docker?** Docker allows to encapsulate the complete application in separate containers. This ensures every developer runs on the same environment. The time needed to setup the application is minimal. No need to install and setup `php`, `apache`, `mysql`, `node` etc. as everything comes preconfigured in the Docker containers._
+_**Why Docker?** Docker allows to encapsulate the complete application in separate containers. This ensures every developer runs on the same environment. The time needed to setup the application is minimal. No need to install and setup `php`, `apache` / `nginx`, `postgres`, `node` etc. as everything comes preconfigured in the Docker containers._
 
 ## Install Docker and WSL2
 
@@ -35,7 +35,7 @@ Optionally:
 
 ## Download source code
 
-1. Open Windows terminal and **start a new Ubuntu terminal** or start Ubuntu directly from Windows start menu
+1. Open Windows terminal and **start a new Ubuntu terminal** or start Ubuntu directly from Windows start menu.
   You'll be asked to create a user and password on first startup.
 
 2. IMPORTANT CAVEAT: If you start Ubuntu from Windows terminal, the current working directory on Windows will automatically be mounted and set as current directory. Avoid to work from the Windows mount point.
@@ -60,26 +60,19 @@ docker-compose up
 ```
 Docker compose will build & start all necessary containers, download & install dependencies and setup & seed the database. This routine can take a while when you start it for the first time. Grab a coffee ☕ and wait for the terminal to calm down!
 
-### Alternative with make
-For some more fine control over docker-compose during development, you can alternatively trigger the setup process and fire-up ecamp3 via make command separately.
-Run `sudo apt-get update && sudo apt-get install make` and then use
-* `make setup` to run the first-time setup process
-* `make install` to install necessary dependencies during development
-* `make run` to only run containers without any setup/install routines (+ only frontend output is echoed to the terminal for a cleaner output)
-
 ### Check all containers are running healthy
-Open Docker Desktop Dashboard from the Windows tray icon. You should find an overview of all running containers where you can check their health status, see logging output or CLI into the container for troubleshooting. All containers should be running (green) except ecamp3-composer.
+Open Docker Desktop Dashboard from the Windows tray icon. You should find an overview of all running containers where you can check their health status, see logging output or CLI into the container for troubleshooting. All containers should be running (green).
 
 ### Run application
 Open your preferred browser and navigate to http://localhost:3000. The ecamp3 frontend is loading. Login with
 * user: `test-user`
 * password: `test`
 
-Open another browser tab and navigate to http://localhost:3001/api. You'll see the root point of the backend API.
+Open another browser tab and navigate to http://localhost:3001. You'll see the root point of the backend API.
 
-Navigate to http://localhost:3002 and login with ecamp3/ecamp3 to check your database.
+In case you want to register a new account in your local eCamp, the registration email (and all other emails) are not sent out to the actual recipients, but rather end up in mailhog. You can view all of these emails at http://localhost:3007.
 
-Congratulation 🎊 eCamp3 is running and you can start exploring & coding.
+Congratulations 🎊 eCamp3 is running and you can start exploring & coding.
 
 # Setting up the IDE
 You can use any editor to change the source-code. However, for serious development you probably want to use an IDE at some point. We can strongly recommend VS Code as it
@@ -155,16 +148,15 @@ By now, your VS Code User settings (settings.json) should contain the following:
 }
 ```
 
-# Contribute 
-Coming soon...  
+# Contribute
 Check: https://github.com/ecamp/ecamp3/blob/devel/CONTRIBUTING.md
 
 # Test & debug your code
-Coming soon...
+See our [testing guides](testing-guide).
 
 ## Debugging Backend / PHP
 
-## Postman Setup
+## Postman Setup (or use Swagger)
 
 ## Debugging Frontend
 

@@ -1,10 +1,10 @@
-On this page, a rough overview of the entity model is given. For better readability, the model was split into several sections. Each section shows the association model and provides a short description of each entity. For detailed documentation, please check the documentation provided in the source code of each entity class: https://github.com/ecamp/ecamp3/tree/devel/backend/module/eCampCore/src/Entity
+On this page, a rough overview of the entity model is given. For better readability, the model was split into several sections. Each section shows the association model and provides a short description of each entity. For detailed documentation, please check the documentation provided in the source code of each entity class: https://github.com/ecamp/ecamp3/tree/devel/api/src/Entity
 
 If you are not familiar with UML class diagram notation, check out any of the public available documentation on UML, e.g.
 - https://en.wikipedia.org/wiki/Class_diagram
 - https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-aggregation-vs-composition/
 
-##  User (Auth)
+##  User (Auth) (TODO this is outdated)
 
 ![User Auth](http://yuml.me/291ab6e3.png)
 
@@ -18,7 +18,7 @@ If you are not familiar with UML class diagram notation, check out any of the pu
 | `UserIdentity` | Used to register any 3rd party authentication providers (e.g. Google, Facebook, etc.) |
 
 
-## User & Groups
+## User & Groups (TODO this is outdated)
 
 ![User and Groups](https://yuml.me/3b23b588.jpg)
 

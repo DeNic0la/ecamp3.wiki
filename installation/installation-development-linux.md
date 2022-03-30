@@ -29,7 +29,7 @@ Der entsprechende Befehl, falls du auf der Konsole arbeitest, sieht so aus:
 git clone https://github.com/ecamp/ecamp3.git && cd ecamp3
 ```
 
-Falls du auf Linux arbeitest und dein User-Account nicht die übliche ID 1000 hat (die ID findest du mit `id -u` heraus), musst du nun eine Kopie der Datei .env.ci namens .env erstellen, und darin deine Benutzer-ID eintragen. Das ist nötig, damit jegliche in den Containern erstellte Dateien deinem Benutzer gehören.
+> :warning: Falls du auf Linux oder Mac arbeitest und dein User-Account nicht die übliche ID 1000 hat (die ID findest du mit `id -u` heraus), musst du nun eine Kopie der Datei .env.ci namens .env erstellen, und darin deine Benutzer-ID eintragen. Das ist nötig, damit jegliche in den Containern erstellte Dateien deinem Benutzer gehören.
 
 ## Docker container starten
 Das eCamp3 Repository enthält ein docker-compose.yml File, welches die benötigten Docker containers beschreibt.
@@ -39,23 +39,19 @@ Du kannst die ganze Applikation mit einem Befehl installieren und starten:
 docker-compose up
 ```
 
-Das braucht eine Internetverbindung und kann einige Minuten dauern, da alle Software von anderen Herstellern die eCamp benötigt noch heruntergeladen werden muss. Wenn sich das ganze beruhigt hat, läuft eCamp v3 auf deinem Computer. Du kannst es unter [http://localhost:3000](http://localhost:3000) aufrufen. Die Datenbank kannst du unter [http://localhost:3002](http://localhost:3002) begutachten, wenn du dich mit ecamp3 / ecamp3 einloggst. Das Backend, welches die Daten für die Webseite aus der Datenbank holt, kannst du unter [http://localhost:3001/api](http://localhost:3001/api) anschauen. E-Mails, welche dein lokales eCamp3 versendet, werden nicht wirklich ausgeliefert, sondern landen alle im MailHog unter [http://localhost:8025](http://localhost:8025).
-
-Unter [http://localhost:3001/setup.php](http://localhost:3001/setup.php) hast du die Möglichkeit ein paar Test-Daten in die Datenbank zu laden.
-Klicke hierfür auf 'Load Dev-Data'.
-Tipp: Wenn du dich noch vorher unter http://localhost:3000 registriert und/oder eingeloggt hast wird `setup.php` deinen User gleich in den Test-Lagern als Leitungsperson einsetzen.
+Das braucht eine Internetverbindung und kann einige Minuten dauern, da alle Software von anderen Herstellern die eCamp benötigt noch heruntergeladen werden muss. Wenn sich das ganze beruhigt hat, läuft eCamp v3 auf deinem Computer. Du kannst es unter [http://localhost:3000](http://localhost:3000) aufrufen, dich registrieren oder dich mit dem automatisch erstellten User `test-user` / `test` einloggen. Das Backend, welches die Daten für die Webseite aus der Datenbank holt, kannst du unter [http://localhost:3001](http://localhost:3001) anschauen. E-Mails, welche dein lokales eCamp3 versendet, werden nicht wirklich ausgeliefert, sondern landen alle im MailHog unter [http://localhost:3007](http://localhost:3007).
 
 Gratuliere. Du hast es geschafft!
 
 
 ## Composer und NPM bedienen
-Für die Installation und Verwaltung von benötigter Drittsoftware verwenden wir in eCamp v3 im backend Composer und im Frontend NPM. Während der Entwicklung muss man manchmal Drittsoftware updaten oder neu installieren. Dafür muss man Composer und NPM in den Containern bedienen. Dies sieht z.B. so aus:
+Für die Installation und Verwaltung von benötigter Drittsoftware verwenden wir in eCamp v3 im Backend Composer und im Frontend NPM. Während der Entwicklung muss man manchmal Drittsoftware updaten oder neu installieren. Dafür muss man Composer und NPM in den Containern bedienen. Dies sieht z.B. so aus:
 ```
-docker-compose exec backend composer update
+docker-compose exec php composer update
 docker-compose exec frontend npm update
 ```
 
-Die Tools funktionieren also grundsätzlich genau gleich wie wenn man sie ausserhalb des Containers installiert hat, nur dass man den Befehl in einen Container hinein absetzen muss (mit `docker-compose exec <service-name>`).
+Die Tools funktionieren also grundsätzlich genau gleich wie wenn man sie ausserhalb des Containers installiert hat, nur dass man den Befehl in einen Container hinein absetzen muss (mit `docker-compose exec <service-name>`). So stellen wir sicher, dass wir alle beim Entwickeln dieselben Versionen von composer und npm verwenden.
 
 ## VS Code
 Falls du VS Code als deinen Editor einsetzen möchtest, haben wir ein paar Informationen dazu im [wiki](https://github.com/ecamp/ecamp3/wiki/Getting-started-on-Windows#setting-up-the-ide) zusammengetragen (nur englisch).
