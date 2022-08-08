@@ -39,7 +39,7 @@ helm upgrade --install \
 ```
 
 ### Optional: Monitoring using Prometheus
-We used a one-click installation of digitalocean to install a Prometheus-Grafana-Alertmanager stack for monitoring the resource usage of the pods on the cluster.
+We used a one-click installation of digitalocean to install a [Prometheus-Grafana-Alertmanager stack](https://marketplace.digitalocean.com/apps/kubernetes-monitoring-stack) for monitoring the resource usage of the pods on the cluster.
 
 ### Generating a JWT signing key pair
 Run the following commands to generate a public/private key pair for signing JWT tokens. For optimal compatibility, these commands can also be run inside the php container: `docker-compose run --entrypoint sh -v ${PWD}/:/app php`
