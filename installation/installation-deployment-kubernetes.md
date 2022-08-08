@@ -40,6 +40,7 @@ helm upgrade --install \
 
 ### Optional: Monitoring using Prometheus
 We used a one-click installation of digitalocean to install a [Prometheus-Grafana-Alertmanager stack](https://marketplace.digitalocean.com/apps/kubernetes-monitoring-stack) for monitoring the resource usage of the pods on the cluster.
+To access the Grafana dashboards, you can forward the HTTP port to your localhost: `kubectl port-forward svc/kube-prometheus-stack-grafana 9000:80 -n kube-prometheus-stack` and then access Grafana at [localhost:9000](localhost:9000).
 
 ### Generating a JWT signing key pair
 Run the following commands to generate a public/private key pair for signing JWT tokens. For optimal compatibility, these commands can also be run inside the php container: `docker-compose run --entrypoint sh -v ${PWD}/:/app php`
