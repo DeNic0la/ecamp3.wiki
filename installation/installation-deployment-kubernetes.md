@@ -38,6 +38,9 @@ helm upgrade --install \
   ecamp3-external-dns bitnami/external-dns
 ```
 
+### Optional: Advanced metrics
+For monitoring advanced metrics about your cluster, follow the installation instructions here: https://docs.digitalocean.com/products/kubernetes/how-to/monitor-advanced/
+
 ### Generating a JWT signing key pair
 Run the following commands to generate a public/private key pair for signing JWT tokens. For optimal compatibility, these commands can also be run inside the php container: `docker-compose run --entrypoint sh -v ${PWD}/:/app php`
 ```bash
