@@ -47,7 +47,7 @@ To access the Grafana dashboards, you can forward the HTTP port to your localhos
 Run the following commands to generate a public/private key pair for signing JWT tokens. For optimal compatibility, these commands can also be run inside the php container: `docker-compose run --entrypoint sh -v ${PWD}/:/app php`
 ```bash
 read -p 'Enter a passphrase that should be used for the key pair:' jwt_passphrase
-echo "$jwt_passphrase" > jwt-passphrase.txt
+echo -n "$jwt_passphrase" > jwt-passphrase.txt
 echo "$jwt_passphrase" | openssl genpkey -out private.pem -pass stdin -aes256 -algorithm rsa -pkeyopt rsa_keygen_bits:4096
 echo "$jwt_passphrase" | openssl pkey -in private.pem -passin stdin -out public.pem -pubout
 ```
@@ -73,6 +73,8 @@ helm upgrade --install \
   --set frontend.domain=ecamp3.mydomain.com \
   --set print.domain=print-ecamp3.mydomain.com \
   --set mail.domain=mail-ecamp3.mydomain.com \
+  --set postgresql.dropDBOnUninstall=false \
+  --set php.dataMigrationsDir=dev-data \
   --set-file php.jwt.publicKey=public.pem \
   --set-file php.jwt.privateKey=private.pem \
   --set-file php.jwt.passphrase=jwt-passphrase.txt \
@@ -129,6 +131,8 @@ helm upgrade --install \
   --set postgresql.enabled=false \
   --set-file postgresql.url=postgres-url \
   --set-file postgresql.adminUrl=postgres-admin-url \
+  --set postgresql.dropDBOnUninstall=false \
+  --set php.dataMigrationsDir=dev-data \
   --set-file php.jwt.passphrase=jwt-passphrase \
   --set-file php.jwt.publicKey=public.pem \
   --set-file php.jwt.privateKey=private.pem \
