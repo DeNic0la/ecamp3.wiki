@@ -78,6 +78,7 @@ helm upgrade --install \
   --set-file php.jwt.passphrase=jwt-passphrase.txt \
   --set deploymentTime=$(date -u +%s) \
   --set deployedVersion=$(git rev-parse --short HEAD) \
+  --set recaptcha.siteKey=disabled \
   ecamp3 .
 ```
 
@@ -135,7 +136,7 @@ helm upgrade --install \
   --set-file print.sentryDsn=print-sentry-dsn \
   --set deploymentTime=$(date -u +%s) \
   --set deployedVersion=$(git rev-parse --short HEAD) \
-  --set recaptcha.siteKey=disabled
+  --set recaptcha.siteKey=disabled \
   ecamp3-mycustomrelease .
 ```
 (Secret values aren't included here, but instead are placed in files like jwt-passphrase etc. and read using --set-file for this example.)
