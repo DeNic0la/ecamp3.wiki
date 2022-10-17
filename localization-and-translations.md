@@ -38,4 +38,4 @@ In the JSON files, only the following top-level entries are allowed:
 * `entity` - translations of fieldnames of the entities, such as `"motto": "Motto"` or `"nickname": "Pfadiname"`
 * `components` and `views` - translations for specific Vue components. The key structure should match exactly the location of the .vue file using the translation, so for instance all translations used in frontend/src/components/camp/ActivityList.vue should have a translation key starting with `components.camp.activityList.`
 * `global` - this contains global translations that are very generic and are used in many places in the application, such as the basic button texts. For specific buttons, we still create translations in `components` and `views`.
-* `activityContent` - contains an entry for each type of activity content, such as safety concept or storyboard. Inside such an entry again the keys `entity`, `components` and `views` are allowed.
+* `contentNode` - contains an entry for each type of content node, such as safety concept or storyboard. Inside such an entry again the keys `entity`, `components` and `views` are allowed.
