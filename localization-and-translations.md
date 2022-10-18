@@ -27,7 +27,7 @@ For now, we have set up translations for English, German, French and Italian, ea
 ### Rules for working with translations
 New translation keys should generally go into the specific JSON files in the frontend or print services. Only when a translation is used in multiple services (in an equivalent place) should it be moved to commons.
 
-When e.g. the same German text is needed in multiple distinct views or components, we generally use separate translation keys. The reason for this is that in other languages (maybe even languages that will be added in the future), the best translation might be different in the two places (maybe a different word is more suitable in one place, or a different grammatical case such as accusative is needed, and so on).
+When e.g. the same German text is needed in multiple distinct views or components, we generally use separate translation keys. The reason for this is that in other languages (maybe even languages that will be added in the future), the best translation might be different in the two places (maybe a different word is more suitable in one place, or a different capitalization or grammatical case such as accusative is needed, and so on).
 
 The segments of all translation keys should be in camelCase (and start with a lowercase letter).
 
