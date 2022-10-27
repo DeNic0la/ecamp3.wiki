@@ -35,8 +35,11 @@ helm upgrade --install \
   --set policy=sync \
   --set provider=cloudflare \
   --set-file cloudflare.apiToken=<file containing the API token for cloudflare> \
+  --set txtOwnerId=<scope for dns entries created by helm chart> \
   ecamp3-external-dns bitnami/external-dns
 ```
+If you want to use multiple clusters on the same Domain, you need to have a txtOwnerId per cluster.
+And its anyway good if bitnami/external-dns only deletes the entries it created.
 
 ### Optional: Monitoring using Prometheus and Grafana
 We used a one-click installation of digitalocean to install a [Prometheus-Grafana-Alertmanager stack](https://marketplace.digitalocean.com/apps/kubernetes-monitoring-stack) for monitoring the resource usage of the pods on the cluster.
