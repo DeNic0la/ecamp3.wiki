@@ -1,5 +1,3 @@
-# Deployment
-
 We use branches that point to a commit which should be deployed.
 Currently we have the following branches, which point to the environment with the same name:
 * [alpha](https://github.com/ecamp/ecamp3/tree/alpha), deployed with [alpha-deployment.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/alpha-deployment.yml)
