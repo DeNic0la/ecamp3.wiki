@@ -14,5 +14,6 @@
   * API testing (TBD)
   * Frontend testing (TBD)
   * E2E testing (TBD)
+* [Deployment](deployment)
 * Debugging
   * [Locally reproducing a production error](debugging-locally-reproducing-production-error)
