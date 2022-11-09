@@ -20,6 +20,14 @@ Then, modify `docker-compose.yml` to use your built image instead of the normal 
      tty: true
 -    user: ${USER_ID:-1000}
      volumes:
+       - ./.prettierrc:/.prettierrc
+       - ./frontend:/app:delegated
+       - ./common:/common:delegated
+       - ./.cache/npm:/home/node/.npm
+       - ./.cache/cypress:/home/node/.cache/Cypress
+-    command: ./docker-setup.sh
+     working_dir: /app
+     environment:
 ```
 > :bulb: Make sure to remove the `user:` line, because on the deployment, currently all containers run as root.
 
