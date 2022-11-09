@@ -7,15 +7,19 @@ docker build -t ecamp/ecamp3-frontend:dev -f .docker-hub/frontend/Dockerfile .
 > :bulb: See the various "build and push" jobs in the [continuous deployment workflow](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/continuous-deployment.yml) to find the exact parameters for other containers.
 
 Then, modify `docker-compose.yml` to use your built image instead of the normal one in use during development:
-```bash
-services:
-  frontend:
-    image: ecamp/ecamp3-frontend:dev
-    container_name: 'ecamp3-frontend'
-    ports:
-      - '3000:3000'
-    volumes:
-      - ./frontend/public/environment.js:/app/environment.js
+```diff
+ services:
+   frontend:
+-    image: node:18.12.0@sha256:cef9966b19672effeafcf1a67b8add742c3e46ca7dd5532efff60820526c2e95
++    image: ecamp/ecamp3-frontend:dev
+     container_name: 'ecamp3-frontend'
+     ports:
+       - '3000:3000'
+       - '9229:9229' # jest debug
+     stdin_open: true
+     tty: true
+-    user: ${USER_ID:-1000}
+     volumes:
 ```
 > :bulb: Make sure to remove the `user:` line, because on the deployment, currently all containers run as root.
 
