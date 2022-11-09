@@ -25,7 +25,7 @@ Then, modify `docker-compose.yml` to use your built image instead of the normal 
        - ./common:/common:delegated
        - ./.cache/npm:/home/node/.npm
        - ./.cache/cypress:/home/node/.cache/Cypress
--    command: ./docker-setup.sh
+     command: ./docker-setup.sh
      working_dir: /app
      environment:
 ```
