@@ -107,9 +107,11 @@ Next, still in the _given_ section, we need to find our button:
    })
  })
 ```
-To learn about all the possible ways to find elements on the page, see the corresponding page in the [Vue Testing Library docs](https://testing-library.com/docs/vue-testing-library/cheatsheet#queries).
+To learn about all the possible ways to find elements on the page, see the corresponding page in the [Vue Testing Library docs](https://testing-library.com/docs/vue-testing-library/cheatsheet#queries). Vue testing library intentionally does not provide an easy option for e.g. querying by CSS selectors, because we should write tests which rely on what the user sees instead of what is technically going on in the HTML code.
 
-Note that we write the German translation of the button directly into the test. This is [recommended](https://testing-library.com/docs/example-react-intl/#translated-components-testing-stategy) by the author of Testing Library, because this way, if someone changes the translation, we are forced to have a look at the test and explicitly confirm that the new translation is suitable for our feature.
+Vue testing library also helps us find accessibility problems to some extent: For example imagine our button wouldn't have text written on it, but only an icon. The easiest option Vue testing library offers us is to add an `aria-label="Confirm"` on the button, and use the `screen.findByLabelText('Confirm')` call to locate that button. The reason is that people using assistive technology such as screen readers maybe couldn't see the icon on an icon-only button either, so it is important to add an `aria-label` so that the screen reader can read the purpose of the button to the user.
+
+Note that in the above test, we write the German translation of the button directly into the test. This is [recommended](https://testing-library.com/docs/example-react-intl/#translated-components-testing-stategy) by the author of Testing Library, because this way, if someone changes the translation, we are forced to have a look at the test and explicitly confirm that the new translation is suitable for our feature.
 
 In the _when_ section, we fill in a single action which is also usually described in the test name. Sometimes the action requires multiple lines, but often it's just one line of code.
 ```diff
@@ -193,19 +195,22 @@ Now we have the problem that clicking the button will always store the current d
    })
  })
 ```
+Again, to find the correct way to query the elements on the page, see the corresponding page in the [Vue Testing Library docs](https://testing-library.com/docs/vue-testing-library/cheatsheet#queries).
 
 You may also repeat the _when_ and _then_ sections, as long as you don't overdo it:
 ```js
-// given
-prepare()
-// when
-action1()
-// then
-expectations1()
-// when
-action2()
-// then
-expectations2()
+it('test', () => {
+  // given
+  prepare()
+  // when
+  action1()
+  // then
+  expectations1()
+  // when
+  action2()
+  // then
+  expectations2()
+})
 ```
 If a test gets too long, it might be better to split it up into two separate tests which can in the future fail independently and therefore give us more information on what exactly went wrong:
 ```js
