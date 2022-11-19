@@ -9,7 +9,7 @@ Let's say we have the following component:
   <div>
     <ApiTextField uri="/something/1a2b3c4d" fieldname="nickname" :label="$tc('components.inputWithConfirmation.nickname')" />
     <v-btn @click="updateValue">{{ $tc('components.inputWithConfirmation.confirm') }}</v-btn>
-    <span>{{ value }} (last confirmed on {{ lastChangeAt.format('LT') }})</span>
+    <span>{{ value }} (last confirmed on {{ lastChangeAt.format('L') }})</span>
   </div>
 </template>
 <script>
@@ -35,12 +35,12 @@ export default {
 </script>
 ```
 
-This component...
+This component may seem complex to test because it...
 * Includes Vuetify components (inside ApiTextField)
 * Uses translations (for the label)
 * Uses day.js (for calculating and displaying the last change date)
 * Displays some dynamic content (the value) after clicking a button
-* Emits some events (when clicking the button)
+* Emits some events when clicking the button, which is something the user doesn't always immediately see
 * Performs API calls when editing the field value
 
 If you use the `render` function from our `renderWithVuetify.js` helper, the first three points are already solved for you. Let's look at how to solve the other points.
@@ -81,7 +81,7 @@ In the _given_ section, we fill in any preparation for the test. First, we have 
    })
  })
 ```
-See the [Vue Testing Library docs](https://testing-library.com/docs/vue-testing-library/api#rendercomponent-options) for more info on all the available options.
+See the [Vue Testing Library docs](https://testing-library.com/docs/vue-testing-library/api#rendercomponent-options) for more info on all the available options for the `render` call. Note that we imported the `render` function from our `renderWithVuetify.js` code, but the options are exactly the same.
 
 Next, still in the _given_ section, we need to find our button:
 ```diff
@@ -89,9 +89,9 @@ Next, still in the _given_ section, we need to find our button:
  import InputWithConfirmation from '@/components/InputWithConfirmation.vue'
  import dayjs from '@/common/helpers/dayjs.js'
 +import { screen } from '@testing-library/vue'
-+describe('InputWithConfirmation', async () => {
--describe('InputWithConfirmation', () => {
-   it('displays the input value after clicking the button', () => {
+ describe('InputWithConfirmation', () => {
++  it('displays the input value after clicking the button', async () => {
+-  it('displays the input value after clicking the button', () => {
      // given
      render(InputWithConfirmation, {
        props: {
@@ -111,7 +111,129 @@ To learn about all the possible ways to find elements on the page, see the corre
 
 Note that we write the German translation of the button directly into the test. This is [recommended](https://testing-library.com/docs/example-react-intl/#translated-components-testing-stategy) by the author of Testing Library, because this way, if someone changes the translation, we are forced to have a look at the test and explicitly confirm that the new translation is suitable for our feature.
 
-> TODO continue
+In the _when_ section, we fill in a single action which is also usually described in the test name. Sometimes the action requires multiple lines, but often it's just one line of code.
+```diff
+ import { render } from '@/test/renderWithVuetify.js'
+ import InputWithConfirmation from '@/components/InputWithConfirmation.vue'
+ import dayjs from '@/common/helpers/dayjs.js'
+ import { screen } from '@testing-library/vue'
++import user from '@testing-library/user-event'
+ describe('InputWithConfirmation', () => {
+   it('displays the input value after clicking the button', async () => {
+     // given
+     render(InputWithConfirmation, {
+       props: {
+         lastChanged: dayjs(new Date(2018, 8, 18)),
+       },
+     })
+     const button = await screen.findByText('Bestätigen')
+ 
+     // when
++    await user.click(button)
+
+     // then
+     
+   })
+ })
+```
+
+Finally, we can assert on the state of the UI in the _then_ section:
+```diff
+ import { render } from '@/test/renderWithVuetify.js'
+ import InputWithConfirmation from '@/components/InputWithConfirmation.vue'
+ import dayjs from '@/common/helpers/dayjs.js'
+ import { screen } from '@testing-library/vue'
+ import user from '@testing-library/user-event'
+ describe('InputWithConfirmation', () => {
+   it('displays the input value after clicking the button', async () => {
+     // given
+     render(InputWithConfirmation, {
+       props: {
+         lastChanged: dayjs(new Date(2018, 8, 18)),
+       },
+     })
+     const button = await screen.findByText('Bestätigen')
+ 
+     // when
+     await user.click(button)
+
+     // then
++    expect(await screen.findByText('01.01.2022')).toBeInTheDocument()
++    expect(screen.queryByText('18.08.2022')).not.toBeInTheDocument()
+   })
+ })
+```
+
+Now we have the problem that clicking the button will always store the current date and display it. But in the test we want to be as specific as possible about the expected behaviour, and avoid tests which change their behaviour depending on the day on which they are run. To solve this, we can mock the `this.$date()` function in the tested component. This results in the final version of our test:
+```diff
+ import { render } from '@/test/renderWithVuetify.js'
+ import InputWithConfirmation from '@/components/InputWithConfirmation.vue'
+ import dayjs from '@/common/helpers/dayjs.js'
+ import { screen } from '@testing-library/vue'
+ import user from '@testing-library/user-event'
+ describe('InputWithConfirmation', () => {
+   it('displays the input value after clicking the button', async () => {
+     // given
+     render(InputWithConfirmation, {
+       props: {
+         lastChanged: dayjs(new Date(2018, 8, 18)),
+       },
++      mocks: {
++        $date: () => dayjs(new Date(2022, 1, 1)),
++      },
+     })
+     const button = await screen.findByText('Bestätigen')
+ 
+     // when
+     await user.click(button)
+
+     // then
+     expect(await screen.findByText('01.01.2022')).toBeInTheDocument()
+     expect(screen.queryByText('18.08.2022')).not.toBeInTheDocument()
+   })
+ })
+```
+
+You may also repeat the _when_ and _then_ sections, as long as you don't overdo it:
+```js
+// given
+prepare()
+// when
+action1()
+// then
+expectations1()
+// when
+action2()
+// then
+expectations2()
+```
+If a test gets too long, it might be better to split it up into two separate tests which can in the future fail independently and therefore give us more information on what exactly went wrong:
+```js
+it('test1', () => {
+  // given
+  prepare()
+  // when
+  action1()
+  // then
+  expectations1()
+})
+
+it('test2', () => {
+  // given
+  prepare()
+  action1()
+  // when
+  action2()
+  // then
+  expectations2()
+})
+```
+
+### Testing emitted events of a component
+> TODO
+
+### Testing API calls performed by a component
+> TODO
 
 ## Writing tests for a plain javascript file
 When extracting helpers and "business logic" into separate plain javascript files, we write extensive unit tests for these files. The reason is that extracting code into a separate file is often intended to make the code re-usable in multiple places, and so we can benefit a lot from writing good tests for this logic.
