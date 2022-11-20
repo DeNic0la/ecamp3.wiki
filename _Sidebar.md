@@ -12,7 +12,7 @@
   * [Backend](architecture-backend)
 * [Testing guide](testing-guide)
   * API testing (TBD)
-  * Frontend testing (TBD)
+  * [Frontend testing](frontend-testing)
   * E2E testing (TBD)
 * [Deployment](deployment)
 * Debugging
