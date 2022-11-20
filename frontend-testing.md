@@ -323,4 +323,4 @@ describe('kebabToCamelCase', () => {
 })
 ```
 
-> TODO continue
+> TODO parameterized tests, such as https://github.com/ecamp/ecamp3/blob/devel/common/helpers/__tests__/colors.spec.js
