@@ -234,6 +234,8 @@ it('test2', () => {
 })
 ```
 
+> TODO mention the [debugging options](https://testing-library.com/docs/queries/about/#debugging)
+
 ### Testing emitted events of a component
 > TODO
 
