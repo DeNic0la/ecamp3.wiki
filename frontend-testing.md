@@ -325,4 +325,45 @@ Finally, in the _then_ section, we make assertions using the `expect` function f
  })
 ```
 
-> TODO parameterized tests, such as https://github.com/ecamp/ecamp3/blob/devel/common/helpers/__tests__/colors.spec.js
+### Writing parameterized tests
+For functions which simply take some input and return some output, it can be a lot of setup to copy and paste the same 10+ lines from above many times to make sure many input-output combinations are tested. In such cases, we can write parameterized tests, which allow us to write the 10 lines only once, and pass in an array of input-output combinations, which are each executed as a separate test. Here is what such a parameterized test could look like for our `kebabToCamelCase` function:
+```js
+import { kebabToCamelCase } from '../stringUtils.js'
+
+describe('kebabToCamelCase', () => {
+  it.each([
+    [[undefined], undefined],
+    [[null], null],
+    [[false], false],
+    [[''], ''],
+    [['abc-123-test'], 'abc123Test'],
+    [['test-string'], 'testString'],
+    [['alreadyCamelCase'], 'alreadyCamelCase'],
+    [['can-it-handle_special.characters$fine?'], 'canItHandle_sepcial.characters$fine?'],
+    [['how-about-emoji-😉-characters'], 'howAboutEmoji😉Characters'],
+  ], (input, expected) => {
+    // given
+
+    // when
+    const result = kebabToCamelCase(...input)
+
+    // then
+    expect(result).toBe(expected)
+  })
+
+  // Of course, we can still add separate, single run it(...) statements
+  // for very special cases which don't fit into our parameterized test:
+  it('throws an exception when passed a number', () => {
+    // given
+    const input = 1
+
+    // when
+    expect(() => {
+      kebabToCamelCase(input)
+    })
+    
+    // then
+    .toThrow(/yuck/)
+  })
+})
+```
