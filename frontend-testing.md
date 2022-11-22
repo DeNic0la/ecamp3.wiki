@@ -2,7 +2,7 @@ Writing tests for the frontend can seem like a daunting task at first. Fortunate
 
 Vue testing library is the vue specific version of the broader "testing library" project. A good place to start reading about it are the [guiding principles](https://testing-library.com/docs/guiding-principles/).
 
-## Writing tests for a component
+## Writing tests for a Vue component
 Let's say we have the a component inside a directory in our project, and we want to create a test for it:
 ```
 src/
