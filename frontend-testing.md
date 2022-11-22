@@ -274,55 +274,55 @@ describe('kebabToCamelCase', () => {
 ```
 
 In the _given_ section, we fill in any preparation for the test:
-```js
-describe('kebabToCamelCase', () => {
-  it('converts kebab to camel case', () => {
-    // given
-    const input = 'abc-123-test'
-
-    // when
-    
-    // then
-    
-  })
-})
+```diff
+ describe('kebabToCamelCase', () => {
+   it('converts kebab to camel case', () => {
+     // given
++    const input = 'abc-123-test'
+ 
+     // when
+     
+     // then
+     
+   })
+ })
 ```
 
 In the _when_ section, we perform a (single) action:
 ```js
-import { kebabToCamelCase } from '../stringUtils.js'
-
-describe('kebabToCamelCase', () => {
-  it('converts kebab to camel case', () => {
-    // given
-    const input = 'abc-123-test'
-
-    // when
-    const result = kebabToCamelCase(input)
-
-    // then
-    
-  })
-})
++ import { kebabToCamelCase } from '../stringUtils.js'
++
+ describe('kebabToCamelCase', () => {
+   it('converts kebab to camel case', () => {
+     // given
+     const input = 'abc-123-test'
+ 
+     // when
++    const result = kebabToCamelCase(input)
+ 
+     // then
+     
+   })
+ })
 ```
 
 Finally, in the _then_ section, we make assertions using the `expect` function from jest:
 ```js
-import { kebabToCamelCase } from '../stringUtils.js'
-
-describe('kebabToCamelCase', () => {
-  it('converts kebab to camel case', () => {
-    // given
-    const input = 'abc-123-test'
-
-    // when
-    const result = kebabToCamelCase(input)
-
-    // then
-    expect(result.length).toBeLessThanOrEqual(input.length)
-    expect(result).toBe('abc123Test')
-  })
-})
+ import { kebabToCamelCase } from '../stringUtils.js'
+ 
+ describe('kebabToCamelCase', () => {
+   it('converts kebab to camel case', () => {
+     // given
+     const input = 'abc-123-test'
+ 
+     // when
+     const result = kebabToCamelCase(input)
+ 
+     // then
++    expect(result.length).toBeLessThanOrEqual(input.length)
++    expect(result).toBe('abc123Test')
+   })
+ })
 ```
 
 > TODO parameterized tests, such as https://github.com/ecamp/ecamp3/blob/devel/common/helpers/__tests__/colors.spec.js
