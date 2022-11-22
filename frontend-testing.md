@@ -3,7 +3,16 @@ Writing tests for the frontend can seem like a daunting task at first. Fortunate
 Vue testing library is the vue specific version of the broader "testing library" project. A good place to start reading about it are the [guiding principles](https://testing-library.com/docs/guiding-principles/).
 
 ## Writing tests for a component
-Let's say we have the following component:
+Let's say we have the a component inside a directory in our project, and we want to create a test for it:
+```
+src/
+  components/
+    InputWithConfirmation.vue
+    __tests__/
+      InputWithConfirmation.spec.js
+```
+
+The `InputWithConfirmation.vue` component file contains something like this:
 ```vue
 <template>
   <div>
@@ -245,7 +254,12 @@ it('test2', () => {
 ## Writing tests for a plain javascript file
 When extracting helpers and "business logic" into separate plain javascript files, we write extensive unit tests for these files. The reason is that extracting code into a separate file is often intended to make the code re-usable in multiple places, and so we can benefit a lot from writing good tests for this logic.
 
-For testing plain javascript files, Vue Testing Library is not used. Instead, we write plain Jest unit tests.
+For testing plain javascript files, Vue Testing Library is not used. Instead, we write plain Jest unit tests. These are also placed in a `__tests__` directory next to the actual business logic:
+```
+myLogic.js
+__tests__/
+  myLogic.spec.js
+```
 
 Imagine we want to write a unit test for this javascript function (we'll ignore the fact that lodash already provides a much more advanced implementation of such a function for us):
 ```js
