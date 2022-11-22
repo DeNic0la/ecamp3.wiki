@@ -289,7 +289,7 @@ In the _given_ section, we fill in any preparation for the test:
 ```
 
 In the _when_ section, we perform a (single) action:
-```js
+```diff
 + import { kebabToCamelCase } from '../stringUtils.js'
 +
  describe('kebabToCamelCase', () => {
@@ -307,7 +307,7 @@ In the _when_ section, we perform a (single) action:
 ```
 
 Finally, in the _then_ section, we make assertions using the `expect` function from jest:
-```js
+```diff
  import { kebabToCamelCase } from '../stringUtils.js'
  
  describe('kebabToCamelCase', () => {
