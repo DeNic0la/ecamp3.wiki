@@ -355,7 +355,7 @@ describe('kebabToCamelCase', () => {
     [['alreadyCamelCase'], 'alreadyCamelCase'],
     [['can-it-handle_special.characters$fine?'], 'canItHandle_sepcial.characters$fine?'],
     [['how-about-emoji-😉-characters'], 'howAboutEmoji😉Characters'],
-  ], (input, expected) => {
+  ])('maps %p to %p', (input, expected) => {
     // given
 
     // when
