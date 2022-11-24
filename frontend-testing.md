@@ -174,6 +174,7 @@ Finally, we can assert on the state of the UI in the _then_ section:
    })
  })
 ```
+Again, to find the correct way to query the elements on the page, see the corresponding page in the [Vue Testing Library docs](https://testing-library.com/docs/vue-testing-library/cheatsheet#queries).
 
 Now we have the problem that clicking the button will always store the current date and display it. But in the test we want to be as specific as possible about the expected behaviour, and avoid tests which change their behaviour depending on the day (or time of day) on which they are run. In other words, we want our tests to be deterministic, i.e. to behave the same no matter where and when and under which circumstances they are run. To solve this, we can mock the `this.$date()` function in the tested component. This results in the final version of our test:
 ```diff
@@ -204,7 +205,6 @@ Now we have the problem that clicking the button will always store the current d
    })
  })
 ```
-Again, to find the correct way to query the elements on the page, see the corresponding page in the [Vue Testing Library docs](https://testing-library.com/docs/vue-testing-library/cheatsheet#queries).
 
 You may also repeat the _when_ and _then_ sections, as long as you don't overdo it:
 ```js
