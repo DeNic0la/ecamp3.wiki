@@ -175,7 +175,7 @@ Finally, we can assert on the state of the UI in the _then_ section:
  })
 ```
 
-Now we have the problem that clicking the button will always store the current date and display it. But in the test we want to be as specific as possible about the expected behaviour, and avoid tests which change their behaviour depending on the day on which they are run. To solve this, we can mock the `this.$date()` function in the tested component. This results in the final version of our test:
+Now we have the problem that clicking the button will always store the current date and display it. But in the test we want to be as specific as possible about the expected behaviour, and avoid tests which change their behaviour depending on the day (or time of day) on which they are run. In other words, we want our tests to be deterministic, i.e. to behave the same no matter where and when and under which circumstances they are run. To solve this, we can mock the `this.$date()` function in the tested component. This results in the final version of our test:
 ```diff
  import { render } from '@/test/renderWithVuetify.js'
  import InputWithConfirmation from '@/components/InputWithConfirmation.vue'
