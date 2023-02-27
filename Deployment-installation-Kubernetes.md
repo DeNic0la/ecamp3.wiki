@@ -56,6 +56,17 @@ echo "$jwt_passphrase" | openssl pkey -in private.pem -passin stdin -out public.
 ```
 The key pair is now stored in the files `public.pem` and `private.pem`, and the passphrase in `jwt-passphrase.txt`. You will need these three values in these files for the deployment, as described below.
 
+### Setting up the database
+If you don't want the helm chart to automatically create your database, you need to provide one.
+With postgres v15 we came across some problems on DigitalOcean.
+To allow the specified user to migrate the schema, you need to grant the following permissions.
+```
+GRANT ALL PRIVILEGES ON DATABASE "$DATABASE" TO "$USER";
+GRANT ALL PRIVILEGES ON SCHEMA public TO "$USER";
+```
+Connect with the user doadmin to your cluster to set the privileges.
+Make sure you are connected to $DATABASE when granting the privileges on SCHEMA public.
+
 ### Deploying ecamp3 to the cluster
 eCamp3 comes with a helm chart, which can be thought of like a package that is installed using `apt` or `npm` or `composer`, but for installing software on a kubernetes cluster. The helm chart is based on the [one coming with API platform](https://github.com/api-platform/api-platform/tree/main/helm/api-platform), but was extended to include all the services that ecamp3 consists of.
 
