@@ -18,7 +18,7 @@ Um den öffentlich verfügbaren Programmcode von eCamp v3 auf deinen Computer he
 
 Guides to install git on Linux, Mac OS and Windows are available here: [https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
-For Docker (and the included tool docker compose), you can follow this guide: [https://docs.docker.com/desktop/install/linux-install/](https://docs.docker.com/desktop/install/linux-install/).
+For Docker (and the included tool docker compose), you can follow this guide: [https://docs.docker.com/engine/install/#server](https://docs.docker.com/engine/install/#server). We recommend **not to install Docker Desktop** on Linux, but install only the Docker Engine (the server version), because Docker Desktop on Linux runs inside a VM which slows things down and was not stable in our tests (as of March 2023). If you already have Docker Desktop installed on Linux, you can keep using it, but the recommended way is to use Docker Engine.
 
 Once you have these two requirements, we can install eCamp itself. That is, we will download the source code from the internet ([GitHub](https://github.com/ecamp/ecamp3)) using git, and run the Docker containers which are defined in the source code.
 
@@ -73,7 +73,7 @@ Um den öffentlich verfügbaren Programmcode von eCamp v3 auf deinen Computer he
 
 Anleitungen um Git auf Linux, Mac OS und Windows zu installieren findest du hier: [https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
-Für Docker (und das dazugehörige Tool docker compose) kannst du dieser Anleitung folgen: [https://docs.docker.com/desktop/install/linux-install/](https://docs.docker.com/desktop/install/linux-install/).
+Für Docker (und das dazugehörige Tool docker compose) kannst du dieser Anleitung folgen: [https://docs.docker.com/desktop/install/linux-install/](https://docs.docker.com/desktop/install/linux-install/). Wir empfehlen, **nicht Docker Desktop** auf Linux zu verwenden, sondern Docker Engine (die Server-Version). Grund ist, dass Docker Desktop auf Linux in einer VM läuft, was das Ganze deutlich langsamer macht und in unseren Tests im März 2023 nicht stabil lief. Falls du bereits Docker Desktop auf deinem Linux installiert hast, kannst du es weiter verwenden, aber der empfohlene Weg ist es, Docker Engine zu verwenden.
 
 Wenn du diese beiden Voraussetzungen hast, können wir eCamp selber installieren. Das heisst, wir laden den Quellcode mithilfe von Git aus dem Internet ([GitHub](https://github.com/ecamp/ecamp3)) herunter und lassen die darin definierten Docker container laufen.
 
