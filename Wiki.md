@@ -2,4 +2,4 @@
 
 ---
 
-**eCamp** ist ein Tool, um J&S Lager, J&S Kurse und andere Kurse für die Pfadi, oder auch sonst, zu organisieren.
+**eCamp** ist ein Tool, um J+S Lager, J+S Kurse und andere Kurse für die Pfadi, oder auch sonst, zu organisieren.
