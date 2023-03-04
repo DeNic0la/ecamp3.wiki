@@ -19,11 +19,11 @@ services:
 ```
 > :bulb: Make sure to remove the `user:` line, because on the deployment, currently all containers run as root.
 
-Finally, run the project normally using `docker-compose up`.
+Finally, run the project normally using `docker compose up`.
 
 After adjusting code, you need to rebuild the container image using the `docker build` command from above again, and then replace the running container with a new one:
 ```bash
-docker-compose stop frontend && docker-compose up -d --no-deps frontend
+docker compose stop frontend && docker compose up -d --no-deps frontend
 ```
 
 This will take some time and manual effort on every code change, which is the reason we normally use a completely separate development setup with hot reloading.
