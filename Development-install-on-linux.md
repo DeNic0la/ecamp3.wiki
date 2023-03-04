@@ -10,11 +10,11 @@ Docker ist ein Tool, das dabei hilft, die gleiche Software auf ganz verschiedene
 Um den öffentlich verfügbaren Programmcode von eCamp v3 auf deinen Computer herunterzuladen, brauchen wir das Tool Git. Git hilft uns dabei, wenn wir den Code ändern und verbessern, den Überblick nicht zu verlieren und behält immer Backups von allen Versionen.
 
 ## Umfang
-Um eCamp bei dir laufen zu lassen musst du nur Docker (inklusive docker-compose) und Git auf deinem Computer haben.
+Um eCamp bei dir laufen zu lassen musst du nur Docker (inklusive docker compose) und Git auf deinem Computer haben.
 
 Anleitungen um Git auf Linux, Mac OS und Windows zu installieren findest du hier: [https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
-Für Docker (und das dazugehörige Tool docker-compose) kannst du dieser Anleitung folgen: [https://docs.docker.com/compose/install/](https://docs.docker.com/compose/install/). Wenn du auf Linux arbeitest, musst du zuerst noch separat [Docker für Linux](https://docs.docker.com/install/#server) installieren, und du solltest Docker so [einrichten](https://docs.docker.com/engine/install/linux-postinstall) dass du ihn also non-root User bedienen kannst (also ohne `sudo`).
+Für Docker (und das dazugehörige Tool docker compose) kannst du dieser Anleitung folgen: [https://docs.docker.com/compose/install/](https://docs.docker.com/compose/install/). Wenn du auf Linux arbeitest, musst du zuerst noch separat [Docker für Linux](https://docs.docker.com/install/#server) installieren, und du solltest Docker so [einrichten](https://docs.docker.com/engine/install/linux-postinstall) dass du ihn also non-root User bedienen kannst (also ohne `sudo`).
 
 Wenn du diese beiden Voraussetzungen hast, können wir eCamp selber installieren. Das heisst, wir laden den Quellcode mithilfe von Git aus dem Internet ([GitHub](https://github.com/ecamp/ecamp3)) herunter und lassen die darin definierten Docker container laufen.
 
@@ -36,7 +36,7 @@ Das eCamp3 Repository enthält ein docker-compose.yml File, welches die benötig
 
 Du kannst die ganze Applikation mit einem Befehl installieren und starten:
 ```
-docker-compose up
+docker compose up
 ```
 
 Das braucht eine Internetverbindung und kann einige Minuten dauern, da alle Software von anderen Herstellern die eCamp benötigt noch heruntergeladen werden muss. Wenn sich das ganze beruhigt hat, läuft eCamp v3 auf deinem Computer. Du kannst es unter [http://localhost:3000](http://localhost:3000) aufrufen, dich registrieren oder dich mit dem automatisch erstellten User `test-user` / `test` einloggen. Das Backend, welches die Daten für die Webseite aus der Datenbank holt, kannst du unter [http://localhost:3001](http://localhost:3001) anschauen. E-Mails, welche dein lokales eCamp3 versendet, werden nicht wirklich ausgeliefert, sondern landen alle im MailHog unter [http://localhost:3007](http://localhost:3007).
@@ -47,11 +47,11 @@ Gratuliere. Du hast es geschafft!
 ## Composer und NPM bedienen
 Für die Installation und Verwaltung von benötigter Drittsoftware verwenden wir in eCamp v3 im Backend Composer und im Frontend NPM. Während der Entwicklung muss man manchmal Drittsoftware updaten oder neu installieren. Dafür muss man Composer und NPM in den Containern bedienen. Dies sieht z.B. so aus:
 ```
-docker-compose exec php composer update
-docker-compose exec frontend npm update
+docker compose exec php composer update
+docker compose exec frontend npm update
 ```
 
-Die Tools funktionieren also grundsätzlich genau gleich wie wenn man sie ausserhalb des Containers installiert hat, nur dass man den Befehl in einen Container hinein absetzen muss (mit `docker-compose exec <service-name>`). So stellen wir sicher, dass wir alle beim Entwickeln dieselben Versionen von composer und npm verwenden.
+Die Tools funktionieren also grundsätzlich genau gleich wie wenn man sie ausserhalb des Containers installiert hat, nur dass man den Befehl in einen Container hinein absetzen muss (mit `docker compose exec <service-name>`). So stellen wir sicher, dass wir alle beim Entwickeln dieselben Versionen von composer und npm verwenden.
 
 ## VS Code
 Falls du VS Code als deinen Editor einsetzen möchtest, haben wir ein paar Informationen dazu im [wiki](https://github.com/ecamp/ecamp3/wiki/Getting-started-on-Windows#setting-up-the-ide) zusammengetragen (nur englisch).
