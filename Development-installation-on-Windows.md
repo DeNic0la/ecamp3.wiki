@@ -56,7 +56,7 @@ In case git is not preinstalled, run `sudo apt-get update && sudo apt-get instal
 ## Run docker for the first time
 The simplest way to jump-start all containers is by running docker compose:
 ```console
-docker-compose up
+docker compose up
 ```
 Docker compose will build & start all necessary containers, download & install dependencies and setup & seed the database. This routine can take a while when you start it for the first time. Grab a coffee ☕ and wait for the terminal to calm down!
 
