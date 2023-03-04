@@ -1,10 +1,12 @@
 We use branches that point to a commit which should be deployed.
-Currently we have the following branches, which point to the environment with the same name:
-* [alpha](https://github.com/ecamp/ecamp3/tree/alpha), deployed with [alpha-deployment.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/alpha-deployment.yml)
+Currently we have the following branches, which point to environments:
+* [devel](https://github.com/ecamp/ecamp3/tree/devel) (main branch of the repo), deployed with [continuous-deployment.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/continuous-deployment.yml) to https://dev.ecamp3.ch
+* [staging](https://github.com/ecamp/ecamp3/tree/staging), deployed with [deployment.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/deployment.yml) to https://staging.ecamp3.ch
+* [prod](https://github.com/ecamp/ecamp3/tree/prod) deployed with [deployment.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/deployment.yml) to https://app.ecamp3.ch
 
-To deploy a new version to an environment, we create a PR from devel to the respective environment.  
-After the checks ran through and the required approvals are given,  
-we use the [fast-forward.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/fast-forward.yml) action by adding a comment with the content: '/fast-forward'.
+Devel is automatically deployed every 30 minutes, if there has been any change on the devel branch.
+To deploy a new version to the staging or prod environments, we create a PR from devel to staging, or from staging to prod.
+After the checks ran through and the required approvals are given, we use the [fast-forward.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/fast-forward.yml) action by adding a comment with the content: '/fast-forward'.
 
 For the fast-forward action to work, we need the repository secret FAST_FORWARD_TOKEN which contains a
 "Fine grained personal access token" which is attached to a person (currently @BacLuc).  
