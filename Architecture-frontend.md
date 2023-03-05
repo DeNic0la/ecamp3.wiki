@@ -18,7 +18,6 @@ All frontend code lies inside the `frontend/` directory. This directory is a sta
   * `App.vue` is the main single file component which includes all other view code
   * `main.js` is the entry script which includes all plugins and renders `src/App.vue`
   * `router.js` contains the configuration of all frontend URLs and tells the application what to display under a given URL
-* `test/e2e` contains the end-to-end tests based on [Cypress.io](https://www.cypress.io/)
 * `vue.config.js` contains some settings for Vue.js
 
 As a rule of thumb, .vue files should go into `src/views/` if they are only ever referenced in the router. Otherwise, they should go into `src/components/`. We do not currently have a clear policy about the directory structure inside `src/components/`.
