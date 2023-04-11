@@ -12,8 +12,6 @@ services:
   frontend:
     image: ecamp/ecamp3-frontend:dev
     container_name: 'ecamp3-frontend'
-    ports:
-      - '3000:3000'
     volumes:
       - ./frontend/public/environment.js:/app/environment.js
 ```
