@@ -53,7 +53,11 @@ And its anyway good if bitnami/external-dns only deletes the entries it created.
 ### Optional: Monitoring using Prometheus and Grafana
 We used a one-click installation of digitalocean to install a [Prometheus-Grafana-Alertmanager stack](https://marketplace.digitalocean.com/apps/kubernetes-monitoring-stack) for monitoring the resource usage of the pods on the cluster.
 
-To access the Grafana dashboards, you can forward the HTTP port to your localhost: `kubectl port-forward svc/kube-prometheus-stack-grafana 9000:80 -n kube-prometheus-stack` and then access Grafana at [localhost:9000](http://localhost:9000). Login is `admin` / `prom-operator`. Note: All our application pods are in the `default` namespace, the other namespaces are for system services.
+To access the Grafana dashboards, you can forward the HTTP port to your localhost:
+```bash
+kubectl port-forward svc/kube-prometheus-stack-grafana 9000:80 -n kube-prometheus-stack
+```
+Then, access Grafana at [localhost:9000](http://localhost:9000) (yes, really at localhost!). Login is `admin` / `prom-operator`. Note: All our application pods are in the `default` namespace, the other namespaces are for system services.
 
 ### Generating a JWT signing key pair
 Run the following commands to generate a public/private key pair for signing JWT tokens. For optimal compatibility, these commands can also be run inside the php container: `docker-compose run --entrypoint sh -v ${PWD}/:/app php`
