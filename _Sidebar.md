@@ -1,5 +1,6 @@
 * [Home](home)
   * [Contribute](home-contribute)
+    * [Schema migrations](Schema-migrations)
 * [Installation](installation)
   * [Development on Linux](Development-install-on-linux)
   * [Development on Windows + WSL 2](Development-installation-on-Windows)
