@@ -21,4 +21,6 @@ psql -U ecamp3 --host localhost --port 5432 ecamp3dev < ./prod-dump.sql
 
 There might be some errors due to indexes and foreign keys which are already present in your database. You can safely ignore these.
 
+Your login from production will not work (I think it is because some application secrets are not the same on prod and on your local machine, haven't investigated though). As an easy workaround, you can reset your password and receive the reset email at http://localhost:3000/mail.
+
 Make sure to delete any production data dumps when you are finished!
