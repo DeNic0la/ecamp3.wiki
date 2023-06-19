@@ -6,7 +6,7 @@ The tests are run automatically on every pull request and on every branch that w
 * API: `docker-compose exec php composer test`
 * Frontend: `docker-compose exec frontend npm run test:unit`
 * Print service: `docker-compose exec print npm run test`
-* End-to-end tests: `docker run -v $PWD:/e2e -w /e2e --network host cypress/included:12.7.0`
+* End-to-end tests: `docker run -v $PWD:/e2e -w /e2e --network host cypress/included:12.14.0`
 
 ## Writing tests
 
