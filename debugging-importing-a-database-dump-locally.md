@@ -6,7 +6,7 @@ Sometimes it is necessary to import a database dump on a local machine, e.g. to 
 
 Make sure that the database migration files on your local computer match the migrations in the environment which you got the dump from. Start your local ecamp3 normally.
 
-Then, import the modified dump using `psql`:
+Then, import the dump using `psql`. This will clean out your database and completely replace it with the data from the dump:
 ```bash
 psql -U ecamp3 --host localhost --port 5432 ecamp3dev < /path/to/dump.sql
 ```
