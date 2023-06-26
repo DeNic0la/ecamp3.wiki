@@ -1,7 +1,7 @@
 Sometimes it is necessary to import a database dump on a local machine, e.g. to debug problems which only happen in production. Here is one way to do that.
 
 ```bash
-/usr/bin/pg_dump --inserts --file=/path/to/save/dump.sql --dbname=<insert-db-name-here> --username=<insert-db-user-here> --host=<insert-db-host-here> --port=<insert-db-port-here>
+/usr/bin/pg_dump --inserts --file=/path/to/dump.sql --dbname=<insert-db-name-here> --username=<insert-db-user-here> --host=<insert-db-host-here> --port=<insert-db-port-here>
 ```
 
 Start your local ecamp3 normally.
@@ -16,7 +16,7 @@ SET session_replication_role = 'origin';
 
 Then, import the modified dump using `psql`:
 ```bash
-psql -U ecamp3 --host localhost --port 5432 ecamp3dev < ./prod-dump.sql
+psql -U ecamp3 --host localhost --port 5432 ecamp3dev < /path/to/dump.sql
 ```
 
 As password, enter `ecamp3`
