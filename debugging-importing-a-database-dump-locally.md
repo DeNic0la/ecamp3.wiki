@@ -1,18 +1,10 @@
 Sometimes it is necessary to import a database dump on a local machine, e.g. to debug problems which only happen in production. Here is one way to do that.
 
 ```bash
-/usr/bin/pg_dump --inserts --file=/path/to/dump.sql --dbname=<insert-db-name-here> --username=<insert-db-user-here> --host=<insert-db-host-here> --port=<insert-db-port-here>
+/usr/bin/pg_dump --clean --if-exists --file=/path/to/dump.sql --dbname=<insert-db-name-here> --username=<insert-db-user-here> --host=<insert-db-host-here> --port=<insert-db-port-here>
 ```
 
 Make sure that the database migration files on your local computer match the migrations in the environment which you got the dump from. Start your local ecamp3 normally.
-
-To import the dumped data, we need to temporarily disable all foreign key checks. This can be done by inserting the following lines into the dump.sql:
-```sql
-# Insert this line at the very top:
-SET session_replication_role = 'replica';
-# and this line at the very bottom:
-SET session_replication_role = 'origin';
-```
 
 Then, import the modified dump using `psql`:
 ```bash
