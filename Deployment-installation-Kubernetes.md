@@ -9,7 +9,7 @@ Locally: an up-to-date version of [kubectl](https://kubernetes.io/docs/tasks/too
 For our instance https://dev.ecamp3.ch and the feature branch deployments, we created a kubernetes cluster on digitalocean.com, with the second-to-cheapest settings (two nodes instead of one). Once the cluster runs out of CPU or Memory, we simply increase it at digitalocean (adding more nodes for example).
 
 ### Connecting to the cluster
-Whereever you are hosting your kubernetes cluster, there should be some information on how to connect to it. On digitalocean, we can download the "config file" and place it in `~/.kube/config`. Or if that file already exists and is in use, one can also save it in e.g. `~/.kube/ecamp3.yaml` and execute `export KUBECONFIG=~/.kube/ecamp3.yaml` once in the terminal before using kubectl or helm.
+Wherever you are hosting your kubernetes cluster, there should be some information on how to connect to it. On digitalocean, we can download the "config file" and place it in `~/.kube/config`. Or if that file already exists and is in use, one can also save it in e.g. `~/.kube/ecamp3.yaml` and execute `export KUBECONFIG=~/.kube/ecamp3.yaml` once in the terminal before using kubectl or helm.
 
 You can test whether the connection to the cluster works using `kubectl cluster-info` or `kubectl get nodes`.
 
@@ -51,7 +51,7 @@ If you want to use multiple clusters on the same Domain, you need to have a txtO
 And its anyway good if bitnami/external-dns only deletes the entries it created.
 
 ### Optional: Monitoring using Prometheus and Grafana
-We used a one-click installation of digitalocean to install a [Prometheus-Grafana-Alertmanager stack](https://marketplace.digitalocean.com/apps/kubernetes-monitoring-stack) for monitoring the resource usage of the pods on the cluster.
+We use the 'Kubernetes Monitoring Stack' one-click app provided by DigitalOcean for monitoring the resource usage of the pods on the cluster. For installation instructions see [Kubernetes Monitoring Stack](Observability#kubernetes-monitoring-stack).
 
 To access the Grafana dashboards, you can forward the HTTP port to your localhost:
 ```bash
